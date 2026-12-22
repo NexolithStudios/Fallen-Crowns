@@ -1,0 +1,122 @@
+package com.nexolith.fallencrowns.combat;
+
+import com.nexolith.fallencrowns.FallenCrowns;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+@EventBusSubscriber(modid = FallenCrowns.MOD_ID)
+public final class Stagger {
+  private static final int STAGGER_TICKS = 30;
+  private static final int POISE_RESET_TICKS = 100;
+
+  public static final DeferredRegister<MobEffect> EFFECTS =
+    DeferredRegister.create(Registries.MOB_EFFECT, FallenCrowns.MOD_ID);
+
+  public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+    DeferredRegister.create(
+      NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
+      FallenCrowns.MOD_ID
+    );
+
+  public static final DeferredHolder<MobEffect, MobEffect> STAGGERED =
+    EFFECTS.register("staggered", () ->
+      new StaggeredEffect().addAttributeModifier(
+        Attributes.MOVEMENT_SPEED,
+        FallenCrowns.id("staggered"),
+        -1.0,
+        AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+      )
+    );
+
+  public static final DeferredHolder<
+    AttachmentType<?>,
+    AttachmentType<Boolean>
+  > CHARGED_SWING = ATTACHMENTS.register("charged_swing", () ->
+    AttachmentType.builder(() -> false).build()
+  );
+
+  private static final DeferredHolder<
+    AttachmentType<?>,
+    AttachmentType<Poise>
+  > POISE = ATTACHMENTS.register("poise", () ->
+    AttachmentType.builder(() -> new Poise(0, 0)).build()
+  );
+
+  /** Adds poise damage. Staggers the target once it reaches half its max health. */
+  public static void hit(LivingEntity target, float amount) {
+    if (
+      target.level().isClientSide ||
+      !target.isAlive() ||
+      target.hasEffect(STAGGERED)
+    ) return;
+
+    long now = target.level().getGameTime();
+    Poise poise = target.getData(POISE);
+    float previous =
+      now - poise.lastHit() > POISE_RESET_TICKS ? 0 : poise.damage();
+    float total = previous + amount;
+
+    if (total < target.getMaxHealth() * 0.5F) {
+      target.setData(POISE, new Poise(total, now));
+      return;
+    }
+
+    target.setData(POISE, new Poise(0, now));
+    target.addEffect(new MobEffectInstance(STAGGERED, STAGGER_TICKS));
+    target
+      .level()
+      .playSound(
+        null,
+        target.blockPosition(),
+        SoundEvents.SHIELD_BREAK,
+        SoundSource.PLAYERS,
+        1.0F,
+        0.7F
+      );
+  }
+
+  // Fires before the attack cooldown resets, so the charge is still readable.
+  @SubscribeEvent
+  static void onAttack(AttackEntityEvent event) {
+    event
+      .getEntity()
+      .setData(
+        CHARGED_SWING,
+        event.getEntity().getAttackStrengthScale(0.5F) > 0.9F
+      );
+  }
+
+  // Staggered attackers can't land melee hits.
+  @SubscribeEvent
+  static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    if (
+      event.getSource().getDirectEntity() instanceof LivingEntity attacker &&
+      attacker.hasEffect(STAGGERED)
+    ) event.setCanceled(true);
+  }
+
+  private record Poise(float damage, long lastHit) {}
+
+  private static final class StaggeredEffect extends MobEffect {
+    private StaggeredEffect() {
+      super(MobEffectCategory.HARMFUL, 0xE0B040);
+    }
+  }
+
+  private Stagger() {}
+}
