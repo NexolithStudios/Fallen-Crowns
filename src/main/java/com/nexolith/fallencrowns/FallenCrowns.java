@@ -1,5 +1,8 @@
 package com.nexolith.fallencrowns;
 
+import com.nexolith.fallencrowns.combat.Stagger;
+import com.nexolith.fallencrowns.item.ModCreativeTabs;
+import com.nexolith.fallencrowns.item.ModItems;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -9,7 +12,10 @@ public class FallenCrowns {
   public static final String MOD_ID = "fallencrowns";
 
   public FallenCrowns(IEventBus modBus) {
-    // register
+    ModItems.ITEMS.register(modBus);
+    ModCreativeTabs.TABS.register(modBus);
+    Stagger.EFFECTS.register(modBus);
+    Stagger.ATTACHMENTS.register(modBus);
   }
 
   public static ResourceLocation id(String path) {
