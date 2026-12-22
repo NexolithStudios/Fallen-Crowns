@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "fallencrowns:block/frost_tiles",
+    "top": "fallencrowns:block/frost_tiles",
+    "side": "fallencrowns:block/frost_tiles"
+  }
+}

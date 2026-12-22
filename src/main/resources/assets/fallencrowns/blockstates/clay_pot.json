@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/clay_pot" },
+    "facing=east": { "model": "fallencrowns:block/clay_pot", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/clay_pot", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/clay_pot", "y": 270 }
+  }
+}

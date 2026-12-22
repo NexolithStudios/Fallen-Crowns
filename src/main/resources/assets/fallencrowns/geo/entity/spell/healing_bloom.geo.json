@@ -1,0 +1,495 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.healing_bloom",
+        "texture_width": 128,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.0,
+        "visible_bounds_offset": [0, 1.0, 0]
+      },
+      "bones": [
+        { "name": "root", "pivot": [0, 0, 0] },
+        {
+          "name": "stem",
+          "parent": "root",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-1.2, 0, -1.2],
+              "size": [2.4, 14, 2.4],
+              "uv": {
+                "up": { "uv": [3, 0], "uv_size": [3, 3] },
+                "down": { "uv": [6, 0], "uv_size": [3, 3] },
+                "east": { "uv": [0, 3], "uv_size": [3, 14] },
+                "north": { "uv": [3, 3], "uv_size": [3, 14] },
+                "west": { "uv": [6, 3], "uv_size": [3, 14] },
+                "south": { "uv": [9, 3], "uv_size": [3, 14] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "leafy1",
+          "parent": "stem",
+          "pivot": [0, 3, 0],
+          "rotation": [60, -20, 0],
+          "cubes": [
+            {
+              "origin": [-3, 3, 0],
+              "size": [6, 13, 0],
+              "uv": {
+                "north": { "uv": [0, 17], "uv_size": [6, 13] },
+                "south": { "uv": [6, 17], "uv_size": [-6, 13] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "leafy2",
+          "parent": "stem",
+          "pivot": [0, 3, 0],
+          "rotation": [60, -110, 0],
+          "cubes": [
+            {
+              "origin": [-3, 3, 0],
+              "size": [6, 13, 0],
+              "uv": {
+                "north": { "uv": [6, 17], "uv_size": [6, 13] },
+                "south": { "uv": [12, 17], "uv_size": [-6, 13] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "leafy3",
+          "parent": "stem",
+          "pivot": [0, 3, 0],
+          "rotation": [60, -200, 0],
+          "cubes": [
+            {
+              "origin": [-3, 3, 0],
+              "size": [6, 13, 0],
+              "uv": {
+                "north": { "uv": [60, 29], "uv_size": [6, 13] },
+                "south": { "uv": [66, 29], "uv_size": [-6, 13] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "leafy4",
+          "parent": "stem",
+          "pivot": [0, 3, 0],
+          "rotation": [60, -290, 0],
+          "cubes": [
+            {
+              "origin": [-3, 3, 0],
+              "size": [6, 13, 0],
+              "uv": {
+                "north": { "uv": [66, 29], "uv_size": [6, 13] },
+                "south": { "uv": [72, 29], "uv_size": [-6, 13] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "flower",
+          "parent": "stem",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-2.5, 13, -2.5],
+              "size": [5, 3, 5],
+              "uv": {
+                "up": { "uv": [77, 39], "uv_size": [5, 5] },
+                "down": { "uv": [82, 39], "uv_size": [5, 5] },
+                "east": { "uv": [72, 44], "uv_size": [5, 3] },
+                "north": { "uv": [77, 44], "uv_size": [5, 3] },
+                "west": { "uv": [82, 44], "uv_size": [5, 3] },
+                "south": { "uv": [87, 44], "uv_size": [5, 3] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "heart",
+          "parent": "flower",
+          "pivot": [0, 17, 0],
+          "cubes": [
+            {
+              "origin": [-2.2, 15.8, -2.2],
+              "size": [4.4, 4.4, 4.4],
+              "pivot": [0, 18, 0],
+              "rotation": [-35.264, 0, 45],
+              "uv": {
+                "up": { "uv": [77, 29], "uv_size": [5, 5] },
+                "down": { "uv": [82, 29], "uv_size": [5, 5] },
+                "east": { "uv": [72, 34], "uv_size": [5, 5] },
+                "north": { "uv": [77, 34], "uv_size": [5, 5] },
+                "west": { "uv": [82, 34], "uv_size": [5, 5] },
+                "south": { "uv": [87, 34], "uv_size": [5, 5] }
+              }
+            },
+            {
+              "origin": [-3.5, 14.5, -3.5],
+              "size": [7, 7, 7],
+              "pivot": [0, 18, 0],
+              "rotation": [-20, -45, 10],
+              "uv": {
+                "up": { "uv": [39, 16], "uv_size": [7, 7] },
+                "down": { "uv": [46, 16], "uv_size": [7, 7] },
+                "east": { "uv": [32, 23], "uv_size": [7, 7] },
+                "north": { "uv": [39, 23], "uv_size": [7, 7] },
+                "west": { "uv": [46, 23], "uv_size": [7, 7] },
+                "south": { "uv": [53, 23], "uv_size": [7, 7] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal1_1",
+          "parent": "flower",
+          "pivot": [0, 15, -2],
+          "rotation": [70, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4.5, 15, -2.4],
+              "size": [9, 15, 0.8],
+              "uv": {
+                "up": { "uv": [13, 0], "uv_size": [9, 1] },
+                "down": { "uv": [22, 0], "uv_size": [9, 1] },
+                "east": { "uv": [12, 1], "uv_size": [1, 15] },
+                "north": { "uv": [13, 1], "uv_size": [9, 15] },
+                "west": { "uv": [22, 1], "uv_size": [1, 15] },
+                "south": { "uv": [23, 1], "uv_size": [9, 15] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal1_2",
+          "parent": "flower",
+          "pivot": [1.732, 15, -1],
+          "rotation": [70, -60, 0],
+          "cubes": [
+            {
+              "origin": [-2.768, 15, -1.4],
+              "size": [9, 15, 0.8],
+              "uv": {
+                "up": { "uv": [33, 0], "uv_size": [9, 1] },
+                "down": { "uv": [42, 0], "uv_size": [9, 1] },
+                "east": { "uv": [32, 1], "uv_size": [1, 15] },
+                "north": { "uv": [33, 1], "uv_size": [9, 15] },
+                "west": { "uv": [42, 1], "uv_size": [1, 15] },
+                "south": { "uv": [43, 1], "uv_size": [9, 15] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal1_3",
+          "parent": "flower",
+          "pivot": [1.732, 15, 1],
+          "rotation": [70, -120, 0],
+          "cubes": [
+            {
+              "origin": [-2.768, 15, 0.6],
+              "size": [9, 15, 0.8],
+              "uv": {
+                "up": { "uv": [53, 0], "uv_size": [9, 1] },
+                "down": { "uv": [62, 0], "uv_size": [9, 1] },
+                "east": { "uv": [52, 1], "uv_size": [1, 15] },
+                "north": { "uv": [53, 1], "uv_size": [9, 15] },
+                "west": { "uv": [62, 1], "uv_size": [1, 15] },
+                "south": { "uv": [63, 1], "uv_size": [9, 15] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal1_4",
+          "parent": "flower",
+          "pivot": [0, 15, 2],
+          "rotation": [70, -180, 0],
+          "cubes": [
+            {
+              "origin": [-4.5, 15, 1.6],
+              "size": [9, 15, 0.8],
+              "uv": {
+                "up": { "uv": [73, 0], "uv_size": [9, 1] },
+                "down": { "uv": [82, 0], "uv_size": [9, 1] },
+                "east": { "uv": [72, 1], "uv_size": [1, 15] },
+                "north": { "uv": [73, 1], "uv_size": [9, 15] },
+                "west": { "uv": [82, 1], "uv_size": [1, 15] },
+                "south": { "uv": [83, 1], "uv_size": [9, 15] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal1_5",
+          "parent": "flower",
+          "pivot": [-1.732, 15, 1],
+          "rotation": [70, -240, 0],
+          "cubes": [
+            {
+              "origin": [-6.232, 15, 0.6],
+              "size": [9, 15, 0.8],
+              "uv": {
+                "up": { "uv": [93, 0], "uv_size": [9, 1] },
+                "down": { "uv": [102, 0], "uv_size": [9, 1] },
+                "east": { "uv": [92, 1], "uv_size": [1, 15] },
+                "north": { "uv": [93, 1], "uv_size": [9, 15] },
+                "west": { "uv": [102, 1], "uv_size": [1, 15] },
+                "south": { "uv": [103, 1], "uv_size": [9, 15] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal1_6",
+          "parent": "flower",
+          "pivot": [-1.732, 15, -1],
+          "rotation": [70, -300, 0],
+          "cubes": [
+            {
+              "origin": [-6.232, 15, -1.4],
+              "size": [9, 15, 0.8],
+              "uv": {
+                "up": { "uv": [13, 16], "uv_size": [9, 1] },
+                "down": { "uv": [22, 16], "uv_size": [9, 1] },
+                "east": { "uv": [12, 17], "uv_size": [1, 15] },
+                "north": { "uv": [13, 17], "uv_size": [9, 15] },
+                "west": { "uv": [22, 17], "uv_size": [1, 15] },
+                "south": { "uv": [23, 17], "uv_size": [9, 15] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal2_1",
+          "parent": "flower",
+          "pivot": [1, 15, -1.732],
+          "rotation": [44, -30, 0],
+          "cubes": [
+            {
+              "origin": [-2.5, 15, -2.132],
+              "size": [7, 12, 0.8],
+              "uv": {
+                "up": { "uv": [113, 0], "uv_size": [7, 1] },
+                "down": { "uv": [120, 0], "uv_size": [7, 1] },
+                "east": { "uv": [112, 1], "uv_size": [1, 12] },
+                "north": { "uv": [113, 1], "uv_size": [7, 12] },
+                "west": { "uv": [120, 1], "uv_size": [1, 12] },
+                "south": { "uv": [121, 1], "uv_size": [7, 12] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal2_2",
+          "parent": "flower",
+          "pivot": [2, 15, 0],
+          "rotation": [44, -90, 0],
+          "cubes": [
+            {
+              "origin": [-1.5, 15, -0.4],
+              "size": [7, 12, 0.8],
+              "uv": {
+                "up": { "uv": [113, 13], "uv_size": [7, 1] },
+                "down": { "uv": [120, 13], "uv_size": [7, 1] },
+                "east": { "uv": [112, 14], "uv_size": [1, 12] },
+                "north": { "uv": [113, 14], "uv_size": [7, 12] },
+                "west": { "uv": [120, 14], "uv_size": [1, 12] },
+                "south": { "uv": [121, 14], "uv_size": [7, 12] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal2_3",
+          "parent": "flower",
+          "pivot": [1, 15, 1.732],
+          "rotation": [44, -150, 0],
+          "cubes": [
+            {
+              "origin": [-2.5, 15, 1.332],
+              "size": [7, 12, 0.8],
+              "uv": {
+                "up": { "uv": [61, 16], "uv_size": [7, 1] },
+                "down": { "uv": [68, 16], "uv_size": [7, 1] },
+                "east": { "uv": [60, 17], "uv_size": [1, 12] },
+                "north": { "uv": [61, 17], "uv_size": [7, 12] },
+                "west": { "uv": [68, 17], "uv_size": [1, 12] },
+                "south": { "uv": [69, 17], "uv_size": [7, 12] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal2_4",
+          "parent": "flower",
+          "pivot": [-1, 15, 1.732],
+          "rotation": [44, -210, 0],
+          "cubes": [
+            {
+              "origin": [-4.5, 15, 1.332],
+              "size": [7, 12, 0.8],
+              "uv": {
+                "up": { "uv": [77, 16], "uv_size": [7, 1] },
+                "down": { "uv": [84, 16], "uv_size": [7, 1] },
+                "east": { "uv": [76, 17], "uv_size": [1, 12] },
+                "north": { "uv": [77, 17], "uv_size": [7, 12] },
+                "west": { "uv": [84, 17], "uv_size": [1, 12] },
+                "south": { "uv": [85, 17], "uv_size": [7, 12] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal2_5",
+          "parent": "flower",
+          "pivot": [-2, 15, 0],
+          "rotation": [44, -270, 0],
+          "cubes": [
+            {
+              "origin": [-5.5, 15, -0.4],
+              "size": [7, 12, 0.8],
+              "uv": {
+                "up": { "uv": [93, 16], "uv_size": [7, 1] },
+                "down": { "uv": [100, 16], "uv_size": [7, 1] },
+                "east": { "uv": [92, 17], "uv_size": [1, 12] },
+                "north": { "uv": [93, 17], "uv_size": [7, 12] },
+                "west": { "uv": [100, 17], "uv_size": [1, 12] },
+                "south": { "uv": [101, 17], "uv_size": [7, 12] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal2_6",
+          "parent": "flower",
+          "pivot": [-1, 15, -1.732],
+          "rotation": [44, -330, 0],
+          "cubes": [
+            {
+              "origin": [-4.5, 15, -2.132],
+              "size": [7, 12, 0.8],
+              "uv": {
+                "up": { "uv": [109, 26], "uv_size": [7, 1] },
+                "down": { "uv": [116, 26], "uv_size": [7, 1] },
+                "east": { "uv": [108, 27], "uv_size": [1, 12] },
+                "north": { "uv": [109, 27], "uv_size": [7, 12] },
+                "west": { "uv": [116, 27], "uv_size": [1, 12] },
+                "south": { "uv": [117, 27], "uv_size": [7, 12] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal3_1",
+          "parent": "flower",
+          "pivot": [1.732, 15, -1],
+          "rotation": [18, -60, 0],
+          "cubes": [
+            {
+              "origin": [-0.968, 15, -1.4],
+              "size": [5.4, 9, 0.8],
+              "uv": {
+                "up": { "uv": [93, 29], "uv_size": [6, 1] },
+                "down": { "uv": [99, 29], "uv_size": [6, 1] },
+                "east": { "uv": [92, 30], "uv_size": [1, 9] },
+                "north": { "uv": [93, 30], "uv_size": [6, 9] },
+                "west": { "uv": [99, 30], "uv_size": [1, 9] },
+                "south": { "uv": [100, 30], "uv_size": [6, 9] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal3_2",
+          "parent": "flower",
+          "pivot": [1.486, 15, 1.338],
+          "rotation": [18, -132, 0],
+          "cubes": [
+            {
+              "origin": [-1.214, 15, 0.938],
+              "size": [5.4, 9, 0.8],
+              "uv": {
+                "up": { "uv": [33, 30], "uv_size": [6, 1] },
+                "down": { "uv": [39, 30], "uv_size": [6, 1] },
+                "east": { "uv": [32, 31], "uv_size": [1, 9] },
+                "north": { "uv": [33, 31], "uv_size": [6, 9] },
+                "west": { "uv": [39, 31], "uv_size": [1, 9] },
+                "south": { "uv": [40, 31], "uv_size": [6, 9] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal3_3",
+          "parent": "flower",
+          "pivot": [-0.813, 15, 1.827],
+          "rotation": [18, -204, 0],
+          "cubes": [
+            {
+              "origin": [-3.513, 15, 1.427],
+              "size": [5.4, 9, 0.8],
+              "uv": {
+                "up": { "uv": [47, 30], "uv_size": [6, 1] },
+                "down": { "uv": [53, 30], "uv_size": [6, 1] },
+                "east": { "uv": [46, 31], "uv_size": [1, 9] },
+                "north": { "uv": [47, 31], "uv_size": [6, 9] },
+                "west": { "uv": [53, 31], "uv_size": [1, 9] },
+                "south": { "uv": [54, 31], "uv_size": [6, 9] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal3_4",
+          "parent": "flower",
+          "pivot": [-1.989, 15, -0.209],
+          "rotation": [18, -276, 0],
+          "cubes": [
+            {
+              "origin": [-4.689, 15, -0.609],
+              "size": [5.4, 9, 0.8],
+              "uv": {
+                "up": { "uv": [1, 32], "uv_size": [6, 1] },
+                "down": { "uv": [7, 32], "uv_size": [6, 1] },
+                "east": { "uv": [0, 33], "uv_size": [1, 9] },
+                "north": { "uv": [1, 33], "uv_size": [6, 9] },
+                "west": { "uv": [7, 33], "uv_size": [1, 9] },
+                "south": { "uv": [8, 33], "uv_size": [6, 9] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "petal3_5",
+          "parent": "flower",
+          "pivot": [-0.416, 15, -1.956],
+          "rotation": [18, -348, 0],
+          "cubes": [
+            {
+              "origin": [-3.116, 15, -2.356],
+              "size": [5.4, 9, 0.8],
+              "uv": {
+                "up": { "uv": [15, 32], "uv_size": [6, 1] },
+                "down": { "uv": [21, 32], "uv_size": [6, 1] },
+                "east": { "uv": [14, 33], "uv_size": [1, 9] },
+                "north": { "uv": [15, 33], "uv_size": [6, 9] },
+                "west": { "uv": [21, 33], "uv_size": [1, 9] },
+                "south": { "uv": [22, 33], "uv_size": [6, 9] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

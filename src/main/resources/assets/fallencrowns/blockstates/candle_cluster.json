@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/candle_cluster" },
+    "facing=east": { "model": "fallencrowns:block/candle_cluster", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/candle_cluster", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/candle_cluster", "y": 270 }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/knight_statue" },
+    "facing=east": { "model": "fallencrowns:block/knight_statue", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/knight_statue", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/knight_statue", "y": 270 }
+  }
+}

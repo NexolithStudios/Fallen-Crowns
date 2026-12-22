@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fallencrowns:block/hollow_pillar_top",
+    "side": "fallencrowns:block/hollow_pillar"
+  }
+}

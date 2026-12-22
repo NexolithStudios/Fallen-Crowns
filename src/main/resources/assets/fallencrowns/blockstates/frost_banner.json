@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/frost_banner" },
+    "facing=east": { "model": "fallencrowns:block/frost_banner", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/frost_banner", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/frost_banner", "y": 270 }
+  }
+}

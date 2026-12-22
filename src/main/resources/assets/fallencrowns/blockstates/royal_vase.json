@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/royal_vase" },
+    "facing=east": { "model": "fallencrowns:block/royal_vase", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/royal_vase", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/royal_vase", "y": 270 }
+  }
+}

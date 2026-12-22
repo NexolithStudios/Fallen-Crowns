@@ -6,6 +6,7 @@ license="${mod_license}"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+logoUrl="fallencrowns_logo.png"
 authors="Nexolith Studios"
 description='''Take power from fallen kings and become a legend.'''
 

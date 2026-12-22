@@ -1,0 +1,49 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": { "parent": "fallencrowns:item/weapon/cindersteel_bow" },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": { "layer0": "fallencrowns:item/cindersteel_bow" }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": { "minecraft:pulling": 1 },
+      "model": "fallencrowns:item/cindersteel_bow_pulling_0"
+    },
+    {
+      "predicate": { "minecraft:pulling": 1, "minecraft:pull": 0.65 },
+      "model": "fallencrowns:item/cindersteel_bow_pulling_1"
+    },
+    {
+      "predicate": { "minecraft:pulling": 1, "minecraft:pull": 0.9 },
+      "model": "fallencrowns:item/cindersteel_bow_pulling_2"
+    },
+    {
+      "predicate": { "fallencrowns:awakened": 1 },
+      "model": "fallencrowns:item/cindersteel_bow_awakened"
+    },
+    {
+      "predicate": { "fallencrowns:awakened": 1, "minecraft:pulling": 1 },
+      "model": "fallencrowns:item/cindersteel_bow_awakened_pulling_0"
+    },
+    {
+      "predicate": {
+        "fallencrowns:awakened": 1,
+        "minecraft:pulling": 1,
+        "minecraft:pull": 0.65
+      },
+      "model": "fallencrowns:item/cindersteel_bow_awakened_pulling_1"
+    },
+    {
+      "predicate": {
+        "fallencrowns:awakened": 1,
+        "minecraft:pulling": 1,
+        "minecraft:pull": 0.9
+      },
+      "model": "fallencrowns:item/cindersteel_bow_awakened_pulling_2"
+    }
+  ]
+}

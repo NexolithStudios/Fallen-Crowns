@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "fallencrowns:block/briar_tiles",
+    "top": "fallencrowns:block/briar_tiles",
+    "side": "fallencrowns:block/briar_tiles"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "fallencrowns:block/sun_tile_slab" },
+    "type=double": { "model": "fallencrowns:block/sun_tiles" },
+    "type=top": { "model": "fallencrowns:block/sun_tile_slab_top" }
+  }
+}

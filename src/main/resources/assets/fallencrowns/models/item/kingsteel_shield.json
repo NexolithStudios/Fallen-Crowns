@@ -1,0 +1,25 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": { "parent": "fallencrowns:item/weapon/kingsteel_shield" },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": { "layer0": "fallencrowns:item/kingsteel_shield" }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": { "minecraft:blocking": 1 },
+      "model": "fallencrowns:item/kingsteel_shield_blocking"
+    },
+    {
+      "predicate": { "fallencrowns:awakened": 1 },
+      "model": "fallencrowns:item/kingsteel_shield_awakened"
+    },
+    {
+      "predicate": { "fallencrowns:awakened": 1, "minecraft:blocking": 1 },
+      "model": "fallencrowns:item/kingsteel_shield_awakened_blocking"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fallencrowns:block/briar_pillar_top",
+    "side": "fallencrowns:block/briar_pillar"
+  }
+}

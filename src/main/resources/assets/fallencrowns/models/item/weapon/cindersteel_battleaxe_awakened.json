@@ -1,0 +1,408 @@
+{
+  "credit": "Nexolith Studios",
+  "texture_size": [64, 32],
+  "gui_light": "front",
+  "textures": {
+    "0": "fallencrowns:item/weapon/cindersteel_battleaxe_awakened",
+    "particle": "fallencrowns:item/weapon/cindersteel_battleaxe_awakened",
+    "glow": "fallencrowns:item/weapon/cindersteel_battleaxe_awakened_glow"
+  },
+  "elements": [
+    {
+      "name": "dark wood",
+      "from": [7.15, -8.25, 7.15],
+      "to": [8.85, 21.75, 8.85],
+      "faces": {
+        "up": { "uv": [1, 1, 0.5, 0], "texture": "#0" },
+        "down": { "uv": [1.5, 1, 1, 0], "texture": "#0" },
+        "east": { "uv": [0, 1, 0.5, 16], "texture": "#0" },
+        "north": { "uv": [0.5, 1, 1, 16], "texture": "#0" },
+        "west": { "uv": [1, 1, 1.5, 16], "texture": "#0" },
+        "south": { "uv": [1.5, 1, 2, 16], "texture": "#0" }
+      }
+    },
+    {
+      "name": "dark wrap",
+      "from": [6.9, -4.25, 6.9],
+      "to": [9.1, 4.75, 9.1],
+      "faces": {
+        "up": { "uv": [3.5, 1.5, 2.75, 0], "texture": "#0" },
+        "down": { "uv": [4.25, 1.5, 3.5, 0], "texture": "#0" },
+        "east": { "uv": [2, 1.5, 2.75, 6], "texture": "#0" },
+        "north": { "uv": [2.75, 1.5, 3.5, 6], "texture": "#0" },
+        "west": { "uv": [3.5, 1.5, 4.25, 6], "texture": "#0" },
+        "south": { "uv": [4.25, 1.5, 5, 6], "texture": "#0" }
+      }
+    },
+    {
+      "name": "copper",
+      "from": [6.7, -9.65, 6.7],
+      "to": [9.3, -7.25, 9.3],
+      "faces": {
+        "up": { "uv": [9.5, 5.5, 8.75, 4], "texture": "#0" },
+        "down": { "uv": [10.25, 5.5, 9.5, 4], "texture": "#0" },
+        "east": { "uv": [8, 5.5, 8.75, 7], "texture": "#0" },
+        "north": { "uv": [8.75, 5.5, 9.5, 7], "texture": "#0" },
+        "west": { "uv": [9.5, 5.5, 10.25, 7], "texture": "#0" },
+        "south": { "uv": [10.25, 5.5, 11, 7], "texture": "#0" }
+      }
+    },
+    {
+      "name": "copper",
+      "from": [6.9, 9.35, 6.9],
+      "to": [9.1, 10.55, 9.1],
+      "faces": {
+        "up": { "uv": [3.5, 10, 2.75, 8.5], "texture": "#0" },
+        "down": { "uv": [4.25, 10, 3.5, 8.5], "texture": "#0" },
+        "east": { "uv": [2, 10, 2.75, 11], "texture": "#0" },
+        "north": { "uv": [2.75, 10, 3.5, 11], "texture": "#0" },
+        "west": { "uv": [3.5, 10, 4.25, 11], "texture": "#0" },
+        "south": { "uv": [4.25, 10, 5, 11], "texture": "#0" }
+      }
+    },
+    {
+      "name": "copper",
+      "from": [6.5, 12.35, 6.6],
+      "to": [9.5, 20.75, 9.4],
+      "faces": {
+        "up": { "uv": [6.5, 1.5, 5.75, 0], "texture": "#0" },
+        "down": { "uv": [7.25, 1.5, 6.5, 0], "texture": "#0" },
+        "east": { "uv": [5, 1.5, 5.75, 6], "texture": "#0" },
+        "north": { "uv": [5.75, 1.5, 6.5, 6], "texture": "#0" },
+        "west": { "uv": [6.5, 1.5, 7.25, 6], "texture": "#0" },
+        "south": { "uv": [7.25, 1.5, 8, 6], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [3.485, 13.95, 7.2],
+      "to": [7.055, 19.2, 8.8],
+      "faces": {
+        "up": { "uv": [9.5, 1, 8.5, 0], "texture": "#0" },
+        "down": { "uv": [10.5, 1, 9.5, 0], "texture": "#0" },
+        "east": { "uv": [8, 1, 8.5, 4], "texture": "#0" },
+        "north": { "uv": [8.5, 1, 9.5, 4], "texture": "#0" },
+        "west": { "uv": [9.5, 1, 10, 4], "texture": "#0" },
+        "south": { "uv": [10, 1, 11, 4], "texture": "#0" }
+      }
+    },
+    {
+      "name": "glow ember",
+      "from": [2.96, 15.75, 6.88],
+      "to": [7.16, 16.75, 9.12],
+      "shade": false,
+      "light_emission": 15,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [9.5, 13, 8.25, 11.5], "texture": "#0" },
+        "down": { "uv": [10.75, 13, 9.5, 11.5], "texture": "#0" },
+        "east": { "uv": [7.5, 13, 8.25, 13.5], "texture": "#0" },
+        "north": { "uv": [8.25, 13, 9.5, 13.5], "texture": "#0" },
+        "west": { "uv": [9.5, 13, 10.25, 13.5], "texture": "#0" },
+        "south": { "uv": [10.25, 13, 11.5, 13.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [1.49, 11.55, 7.28],
+      "to": [4.01, 14.05, 8.72],
+      "faces": {
+        "up": { "uv": [10.25, 10, 9.5, 9], "texture": "#0" },
+        "down": { "uv": [11, 10, 10.25, 9], "texture": "#0" },
+        "east": { "uv": [9, 10, 9.5, 11.5], "texture": "#0" },
+        "north": { "uv": [9.5, 10, 10.25, 11.5], "texture": "#0" },
+        "west": { "uv": [10.25, 10, 10.75, 11.5], "texture": "#0" },
+        "south": { "uv": [10.75, 10, 11.5, 11.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [-0.21, 13.93, 7.26],
+      "to": [4.03, 16.47, 8.74],
+      "faces": {
+        "up": { "uv": [12.75, 5, 11.5, 4], "texture": "#0" },
+        "down": { "uv": [14, 5, 12.75, 4], "texture": "#0" },
+        "east": { "uv": [11, 5, 11.5, 6.5], "texture": "#0" },
+        "north": { "uv": [11.5, 5, 12.75, 6.5], "texture": "#0" },
+        "west": { "uv": [12.75, 5, 13.25, 6.5], "texture": "#0" },
+        "south": { "uv": [13.25, 5, 14.5, 6.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [1.49, 16.35, 7.28],
+      "to": [4.01, 18.85, 8.72],
+      "faces": {
+        "up": { "uv": [12.75, 10, 12, 9], "texture": "#0" },
+        "down": { "uv": [13.5, 10, 12.75, 9], "texture": "#0" },
+        "east": { "uv": [11.5, 10, 12, 11.5], "texture": "#0" },
+        "north": { "uv": [12, 10, 12.75, 11.5], "texture": "#0" },
+        "west": { "uv": [12.75, 10, 13.25, 11.5], "texture": "#0" },
+        "south": { "uv": [13.25, 10, 14, 11.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [-0.19, 18.75, 7.28],
+      "to": [4.01, 21.25, 8.72],
+      "faces": {
+        "up": { "uv": [3.75, 7, 2.5, 6], "texture": "#0" },
+        "down": { "uv": [5, 7, 3.75, 6], "texture": "#0" },
+        "east": { "uv": [2, 7, 2.5, 8.5], "texture": "#0" },
+        "north": { "uv": [2.5, 7, 3.75, 8.5], "texture": "#0" },
+        "west": { "uv": [3.75, 7, 4.25, 8.5], "texture": "#0" },
+        "south": { "uv": [4.25, 7, 5.5, 8.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [8.945, 13.95, 7.2],
+      "to": [12.515, 19.2, 8.8],
+      "faces": {
+        "up": { "uv": [12.5, 1, 11.5, 0], "texture": "#0" },
+        "down": { "uv": [13.5, 1, 12.5, 0], "texture": "#0" },
+        "east": { "uv": [11, 1, 11.5, 4], "texture": "#0" },
+        "north": { "uv": [11.5, 1, 12.5, 4], "texture": "#0" },
+        "west": { "uv": [12.5, 1, 13, 4], "texture": "#0" },
+        "south": { "uv": [13, 1, 14, 4], "texture": "#0" }
+      }
+    },
+    {
+      "name": "glow ember",
+      "from": [8.84, 15.75, 6.88],
+      "to": [13.04, 16.75, 9.12],
+      "shade": false,
+      "light_emission": 15,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [13.5, 13, 12.25, 11.5], "texture": "#0" },
+        "down": { "uv": [14.75, 13, 13.5, 11.5], "texture": "#0" },
+        "east": { "uv": [11.5, 13, 12.25, 13.5], "texture": "#0" },
+        "north": { "uv": [12.25, 13, 13.5, 13.5], "texture": "#0" },
+        "west": { "uv": [13.5, 13, 14.25, 13.5], "texture": "#0" },
+        "south": { "uv": [14.25, 13, 15.5, 13.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [11.99, 11.55, 7.28],
+      "to": [14.51, 14.05, 8.72],
+      "faces": {
+        "up": { "uv": [6.25, 10.5, 5.5, 9.5], "texture": "#0" },
+        "down": { "uv": [7, 10.5, 6.25, 9.5], "texture": "#0" },
+        "east": { "uv": [5, 10.5, 5.5, 12], "texture": "#0" },
+        "north": { "uv": [5.5, 10.5, 6.25, 12], "texture": "#0" },
+        "west": { "uv": [6.25, 10.5, 6.75, 12], "texture": "#0" },
+        "south": { "uv": [6.75, 10.5, 7.5, 12], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [11.97, 13.93, 7.26],
+      "to": [16.21, 16.47, 8.74],
+      "faces": {
+        "up": { "uv": [12.75, 7.5, 11.5, 6.5], "texture": "#0" },
+        "down": { "uv": [14, 7.5, 12.75, 6.5], "texture": "#0" },
+        "east": { "uv": [11, 7.5, 11.5, 9], "texture": "#0" },
+        "north": { "uv": [11.5, 7.5, 12.75, 9], "texture": "#0" },
+        "west": { "uv": [12.75, 7.5, 13.25, 9], "texture": "#0" },
+        "south": { "uv": [13.25, 7.5, 14.5, 9], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [11.99, 16.35, 7.28],
+      "to": [14.51, 18.85, 8.72],
+      "faces": {
+        "up": { "uv": [3.25, 12, 2.5, 11], "texture": "#0" },
+        "down": { "uv": [4, 12, 3.25, 11], "texture": "#0" },
+        "east": { "uv": [2, 12, 2.5, 13.5], "texture": "#0" },
+        "north": { "uv": [2.5, 12, 3.25, 13.5], "texture": "#0" },
+        "west": { "uv": [3.25, 12, 3.75, 13.5], "texture": "#0" },
+        "south": { "uv": [3.75, 12, 4.5, 13.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [11.99, 18.75, 7.28],
+      "to": [16.19, 21.25, 8.72],
+      "faces": {
+        "up": { "uv": [7.25, 8, 6, 7], "texture": "#0" },
+        "down": { "uv": [8.5, 8, 7.25, 7], "texture": "#0" },
+        "east": { "uv": [5.5, 8, 6, 9.5], "texture": "#0" },
+        "north": { "uv": [6, 8, 7.25, 9.5], "texture": "#0" },
+        "west": { "uv": [7.25, 8, 7.75, 9.5], "texture": "#0" },
+        "south": { "uv": [7.75, 8, 9, 9.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "glow crystal ember",
+      "from": [6.9, 15.45, 5.8],
+      "to": [9.1, 17.65, 6.6],
+      "rotation": { "angle": 45, "axis": "z", "origin": [8, 16.55, 6.2] },
+      "shade": false,
+      "light_emission": 15,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [5.5, 12.5, 4.75, 12], "texture": "#0" },
+        "down": { "uv": [6.25, 12.5, 5.5, 12], "texture": "#0" },
+        "east": { "uv": [4.5, 12.5, 4.75, 14], "texture": "#0" },
+        "north": { "uv": [4.75, 12.5, 5.5, 14], "texture": "#0" },
+        "west": { "uv": [5.5, 12.5, 5.75, 14], "texture": "#0" },
+        "south": { "uv": [5.75, 12.5, 6.5, 14], "texture": "#0" }
+      }
+    },
+    {
+      "name": "glow crystal ember",
+      "from": [6.9, 15.45, 9.4],
+      "to": [9.1, 17.65, 10.2],
+      "rotation": { "angle": 45, "axis": "z", "origin": [8, 16.55, 9.8] },
+      "shade": false,
+      "light_emission": 15,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [3, 14, 2.25, 13.5], "texture": "#0" },
+        "down": { "uv": [3.75, 14, 3, 13.5], "texture": "#0" },
+        "east": { "uv": [2, 14, 2.25, 15.5], "texture": "#0" },
+        "north": { "uv": [2.25, 14, 3, 15.5], "texture": "#0" },
+        "west": { "uv": [3, 14, 3.25, 15.5], "texture": "#0" },
+        "south": { "uv": [3.25, 14, 4, 15.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [7.1, 20.75, 7.1],
+      "to": [8.9, 23.75, 8.9],
+      "faces": {
+        "up": { "uv": [15, 10, 14.5, 9], "texture": "#0" },
+        "down": { "uv": [15.5, 10, 15, 9], "texture": "#0" },
+        "east": { "uv": [14, 10, 14.5, 11.5], "texture": "#0" },
+        "north": { "uv": [14.5, 10, 15, 11.5], "texture": "#0" },
+        "west": { "uv": [15, 10, 15.5, 11.5], "texture": "#0" },
+        "south": { "uv": [15.5, 10, 16, 11.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "cindersteel",
+      "from": [7.505, 23.5, 7.505],
+      "to": [8.495, 25.75, 8.495],
+      "faces": {
+        "up": { "uv": [7, 12.5, 6.75, 12], "texture": "#0" },
+        "down": { "uv": [7.25, 12.5, 7, 12], "texture": "#0" },
+        "east": { "uv": [6.5, 12.5, 6.75, 14], "texture": "#0" },
+        "north": { "uv": [6.75, 12.5, 7, 14], "texture": "#0" },
+        "west": { "uv": [7, 12.5, 7.25, 14], "texture": "#0" },
+        "south": { "uv": [7.25, 12.5, 7.5, 14], "texture": "#0" }
+      }
+    },
+    {
+      "from": [3.465, 13.93, 7.18],
+      "to": [7.075, 19.22, 8.82],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [9.5, 1, 8.5, 0], "texture": "#glow" },
+        "east": { "uv": [8, 1, 8.5, 4], "texture": "#glow" },
+        "north": { "uv": [8.5, 1, 9.5, 4], "texture": "#glow" },
+        "south": { "uv": [10, 1, 11, 4], "texture": "#glow" }
+      }
+    },
+    {
+      "from": [1.47, 11.53, 7.26],
+      "to": [4.03, 14.07, 8.74],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "east": { "uv": [9, 10, 9.5, 11.5], "texture": "#glow" },
+        "south": { "uv": [10.75, 10, 11.5, 11.5], "texture": "#glow" }
+      }
+    },
+    {
+      "from": [-0.21, 18.73, 7.26],
+      "to": [4.03, 21.27, 8.74],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": { "east": { "uv": [2, 7, 2.5, 8.5], "texture": "#glow" } }
+    },
+    {
+      "from": [8.925, 13.93, 7.18],
+      "to": [12.535, 19.22, 8.82],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [12.5, 1, 11.5, 0], "texture": "#glow" },
+        "north": { "uv": [11.5, 1, 12.5, 4], "texture": "#glow" },
+        "west": { "uv": [12.5, 1, 13, 4], "texture": "#glow" },
+        "south": { "uv": [13, 1, 14, 4], "texture": "#glow" }
+      }
+    },
+    {
+      "from": [11.97, 18.73, 7.26],
+      "to": [16.21, 21.27, 8.74],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [7.25, 8, 6, 7], "texture": "#glow" },
+        "west": { "uv": [7.25, 8, 7.75, 9.5], "texture": "#glow" },
+        "south": { "uv": [7.75, 8, 9, 9.5], "texture": "#glow" }
+      }
+    },
+    {
+      "from": [7.08, 20.73, 7.08],
+      "to": [8.92, 23.77, 8.92],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [15, 10, 14.5, 9], "texture": "#glow" },
+        "down": { "uv": [15.5, 10, 15, 9], "texture": "#glow" },
+        "north": { "uv": [14.5, 10, 15, 11.5], "texture": "#glow" },
+        "west": { "uv": [15, 10, 15.5, 11.5], "texture": "#glow" },
+        "south": { "uv": [15.5, 10, 16, 11.5], "texture": "#glow" }
+      }
+    },
+    {
+      "from": [7.485, 23.48, 7.485],
+      "to": [8.515, 25.77, 8.515],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "east": { "uv": [6.5, 12.5, 6.75, 14], "texture": "#glow" },
+        "north": { "uv": [6.75, 12.5, 7, 14], "texture": "#glow" },
+        "west": { "uv": [7, 12.5, 7.25, 14], "texture": "#glow" },
+        "south": { "uv": [7.25, 12.5, 7.5, 14], "texture": "#glow" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, -90, 10],
+      "translation": [0, 5.597, 0.178],
+      "scale": [1.05, 1.05, 1.05]
+    },
+    "firstperson_righthand": {
+      "rotation": [-24, -54, -12],
+      "translation": [0.967, 2.864, -4.133],
+      "scale": [0.64, 0.64, 0.64]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "fixed": {
+      "rotation": [0, 180, 45],
+      "translation": [0, 0, -1],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "gui": {
+      "rotation": [0, 180, 45],
+      "translation": [0, 0, 0],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "head": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 14, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}

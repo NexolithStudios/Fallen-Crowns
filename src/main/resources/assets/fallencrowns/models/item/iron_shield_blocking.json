@@ -1,0 +1,11 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": { "parent": "fallencrowns:item/weapon/iron_shield_blocking" },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": { "layer0": "fallencrowns:item/iron_shield" }
+    }
+  }
+}

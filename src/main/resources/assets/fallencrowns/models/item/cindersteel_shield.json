@@ -1,0 +1,25 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": { "parent": "fallencrowns:item/weapon/cindersteel_shield" },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": { "layer0": "fallencrowns:item/cindersteel_shield" }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": { "minecraft:blocking": 1 },
+      "model": "fallencrowns:item/cindersteel_shield_blocking"
+    },
+    {
+      "predicate": { "fallencrowns:awakened": 1 },
+      "model": "fallencrowns:item/cindersteel_shield_awakened"
+    },
+    {
+      "predicate": { "fallencrowns:awakened": 1, "minecraft:blocking": 1 },
+      "model": "fallencrowns:item/cindersteel_shield_awakened_blocking"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "fallencrowns:block/sun_tiles",
+    "top": "fallencrowns:block/sun_tiles",
+    "side": "fallencrowns:block/sun_tiles"
+  }
+}

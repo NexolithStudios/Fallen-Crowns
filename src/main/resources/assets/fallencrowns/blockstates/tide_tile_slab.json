@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "fallencrowns:block/tide_tile_slab" },
+    "type=double": { "model": "fallencrowns:block/tide_tiles" },
+    "type=top": { "model": "fallencrowns:block/tide_tile_slab_top" }
+  }
+}

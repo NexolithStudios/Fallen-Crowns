@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/supply_crate" },
+    "facing=east": { "model": "fallencrowns:block/supply_crate", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/supply_crate", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/supply_crate", "y": 270 }
+  }
+}

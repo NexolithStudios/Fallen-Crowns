@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/royal_forge" },
+    "facing=east": { "model": "fallencrowns:block/royal_forge", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/royal_forge", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/royal_forge", "y": 270 }
+  }
+}

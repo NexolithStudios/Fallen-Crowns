@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "fallencrowns:block/briar_tile_slab" },
+    "type=double": { "model": "fallencrowns:block/briar_tiles" },
+    "type=top": { "model": "fallencrowns:block/briar_tile_slab_top" }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "fallencrowns:block/tide_bricks",
+    "top": "fallencrowns:block/tide_bricks",
+    "side": "fallencrowns:block/tide_bricks"
+  }
+}

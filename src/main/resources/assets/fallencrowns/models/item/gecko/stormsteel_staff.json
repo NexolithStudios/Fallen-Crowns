@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "front",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [78, 0, 0],
+      "translation": [0, -5.26, -14.307],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "firstperson_righthand": {
+      "rotation": [4, 0, -8],
+      "translation": [-1.126, -13.249, -3.257],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, -7, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "fixed": {
+      "rotation": [0, 180, 45],
+      "translation": [-7.071, -7.071, -1],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "gui": {
+      "rotation": [0, 180, 45],
+      "translation": [-4.808, -4.808, 0],
+      "scale": [0.34, 0.34, 0.34]
+    },
+    "head": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 14, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}

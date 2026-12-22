@@ -1,0 +1,17 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": { "parent": "fallencrowns:item/weapon/winterhorn_scythe" },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": { "layer0": "fallencrowns:item/winterhorn_scythe" }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": { "fallencrowns:awakened": 1 },
+      "model": "fallencrowns:item/winterhorn_scythe_awakened"
+    }
+  ]
+}

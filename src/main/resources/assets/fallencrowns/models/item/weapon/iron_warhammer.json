@@ -1,0 +1,173 @@
+{
+  "credit": "Nexolith Studios",
+  "texture_size": [64, 32],
+  "gui_light": "front",
+  "textures": {
+    "0": "fallencrowns:item/weapon/iron_warhammer",
+    "particle": "fallencrowns:item/weapon/iron_warhammer"
+  },
+  "elements": [
+    {
+      "name": "wood",
+      "from": [7.1, -5.5, 7.1],
+      "to": [8.9, 22.5, 8.9],
+      "faces": {
+        "up": { "uv": [1, 1, 0.5, 0], "texture": "#0" },
+        "down": { "uv": [1.5, 1, 1, 0], "texture": "#0" },
+        "east": { "uv": [0, 1, 0.5, 15], "texture": "#0" },
+        "north": { "uv": [0.5, 1, 1, 15], "texture": "#0" },
+        "west": { "uv": [1, 1, 1.5, 15], "texture": "#0" },
+        "south": { "uv": [1.5, 1, 2, 15], "texture": "#0" }
+      }
+    },
+    {
+      "name": "dark wrap",
+      "from": [6.85, -1.5, 6.85],
+      "to": [9.15, 7.5, 9.15],
+      "faces": {
+        "up": { "uv": [10, 8, 9.25, 6.5], "texture": "#0" },
+        "down": { "uv": [10.75, 8, 10, 6.5], "texture": "#0" },
+        "east": { "uv": [8.5, 8, 9.25, 12.5], "texture": "#0" },
+        "north": { "uv": [9.25, 8, 10, 12.5], "texture": "#0" },
+        "west": { "uv": [10, 8, 10.75, 12.5], "texture": "#0" },
+        "south": { "uv": [10.75, 8, 11.5, 12.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "iron",
+      "from": [6.6, -7.1, 6.6],
+      "to": [9.4, -4.5, 9.4],
+      "faces": {
+        "up": { "uv": [3.5, 13, 2.75, 11.5], "texture": "#0" },
+        "down": { "uv": [4.25, 13, 3.5, 11.5], "texture": "#0" },
+        "east": { "uv": [2, 13, 2.75, 14.5], "texture": "#0" },
+        "north": { "uv": [2.75, 13, 3.5, 14.5], "texture": "#0" },
+        "west": { "uv": [3.5, 13, 4.25, 14.5], "texture": "#0" },
+        "south": { "uv": [4.25, 13, 5, 14.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "iron",
+      "from": [6.7, 12.5, 6.7],
+      "to": [9.3, 13.9, 9.3],
+      "faces": {
+        "up": { "uv": [6.5, 13, 5.75, 11.5], "texture": "#0" },
+        "down": { "uv": [7.25, 13, 6.5, 11.5], "texture": "#0" },
+        "east": { "uv": [5, 13, 5.75, 14], "texture": "#0" },
+        "north": { "uv": [5.75, 13, 6.5, 14], "texture": "#0" },
+        "west": { "uv": [6.5, 13, 7.25, 14], "texture": "#0" },
+        "south": { "uv": [7.25, 13, 8, 14], "texture": "#0" }
+      }
+    },
+    {
+      "name": "iron",
+      "from": [4.5, 14.9, 5],
+      "to": [11.5, 21.9, 11],
+      "faces": {
+        "up": { "uv": [11.75, 3, 10, 0], "texture": "#0" },
+        "down": { "uv": [13.5, 3, 11.75, 0], "texture": "#0" },
+        "east": { "uv": [8.5, 3, 10, 6.5], "texture": "#0" },
+        "north": { "uv": [10, 3, 11.75, 6.5], "texture": "#0" },
+        "west": { "uv": [11.75, 3, 13.25, 6.5], "texture": "#0" },
+        "south": { "uv": [13.25, 3, 15, 6.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "iron",
+      "from": [11.2, 14.3, 4.3],
+      "to": [15.6, 22.5, 11.7],
+      "faces": {
+        "up": { "uv": [5.25, 4, 4, 0], "texture": "#0" },
+        "down": { "uv": [6.5, 4, 5.25, 0], "texture": "#0" },
+        "east": { "uv": [2, 4, 4, 8.5], "texture": "#0" },
+        "north": { "uv": [4, 4, 5.25, 8.5], "texture": "#0" },
+        "west": { "uv": [5.25, 4, 7.25, 8.5], "texture": "#0" },
+        "south": { "uv": [7.25, 4, 8.5, 8.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "iron",
+      "from": [0.4, 14.3, 4.3],
+      "to": [4.8, 22.5, 11.7],
+      "faces": {
+        "up": { "uv": [4, 4, 5.25, 0], "texture": "#0" },
+        "down": { "uv": [5.25, 4, 6.5, 0], "texture": "#0" },
+        "west": { "uv": [4, 4, 2, 8.5], "texture": "#0" },
+        "north": { "uv": [5.25, 4, 4, 8.5], "texture": "#0" },
+        "east": { "uv": [7.25, 4, 5.25, 8.5], "texture": "#0" },
+        "south": { "uv": [8.5, 4, 7.25, 8.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "iron",
+      "from": [15.4, 15.5, 5.5],
+      "to": [16.4, 21.3, 10.5],
+      "faces": {
+        "up": { "uv": [13, 9, 12.75, 6.5], "texture": "#0" },
+        "down": { "uv": [13.25, 9, 13, 6.5], "texture": "#0" },
+        "east": { "uv": [11.5, 9, 12.75, 12], "texture": "#0" },
+        "north": { "uv": [12.75, 9, 13, 12], "texture": "#0" },
+        "west": { "uv": [13, 9, 14.25, 12], "texture": "#0" },
+        "south": { "uv": [14.25, 9, 14.5, 12], "texture": "#0" }
+      }
+    },
+    {
+      "name": "iron",
+      "from": [-0.4, 15.5, 5.5],
+      "to": [0.6, 21.3, 10.5],
+      "faces": {
+        "up": { "uv": [12.75, 9, 13, 6.5], "texture": "#0" },
+        "down": { "uv": [13, 9, 13.25, 6.5], "texture": "#0" },
+        "west": { "uv": [12.75, 9, 11.5, 12], "texture": "#0" },
+        "north": { "uv": [13, 9, 12.75, 12], "texture": "#0" },
+        "east": { "uv": [14.25, 9, 13, 12], "texture": "#0" },
+        "south": { "uv": [14.5, 9, 14.25, 12], "texture": "#0" }
+      }
+    },
+    {
+      "name": "iron",
+      "from": [6.3, 21.7, 6.3],
+      "to": [9.7, 23.3, 9.7],
+      "faces": {
+        "up": { "uv": [4, 10.5, 3, 8.5], "texture": "#0" },
+        "down": { "uv": [5, 10.5, 4, 8.5], "texture": "#0" },
+        "east": { "uv": [2, 10.5, 3, 11.5], "texture": "#0" },
+        "north": { "uv": [3, 10.5, 4, 11.5], "texture": "#0" },
+        "west": { "uv": [4, 10.5, 5, 11.5], "texture": "#0" },
+        "south": { "uv": [5, 10.5, 6, 11.5], "texture": "#0" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, -90, 10],
+      "translation": [0, 2.753, 0.68],
+      "scale": [1.05, 1.05, 1.05]
+    },
+    "firstperson_righthand": {
+      "rotation": [-24, -54, -12],
+      "translation": [0.741, 1.084, -3.681],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "fixed": {
+      "rotation": [0, 180, 45],
+      "translation": [0, 0, -1],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "gui": {
+      "rotation": [0, 180, 45],
+      "translation": [0, 0, 0],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "head": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 14, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}

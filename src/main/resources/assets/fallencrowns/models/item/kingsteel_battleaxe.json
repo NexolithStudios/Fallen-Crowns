@@ -1,0 +1,17 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": { "parent": "fallencrowns:item/weapon/kingsteel_battleaxe" },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": { "layer0": "fallencrowns:item/kingsteel_battleaxe" }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": { "fallencrowns:awakened": 1 },
+      "model": "fallencrowns:item/kingsteel_battleaxe_awakened"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "sway2": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.75": { "vector": [-4, 0, 2], "easing": "easeOutSine" },
+            "2.25": { "vector": [4, 0, -2], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        }
+      }
+    }
+  }
+}

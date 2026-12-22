@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/gravestone" },
+    "facing=east": { "model": "fallencrowns:block/gravestone", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/gravestone", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/gravestone", "y": 270 }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/wall_sconce" },
+    "facing=east": { "model": "fallencrowns:block/wall_sconce", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/wall_sconce", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/wall_sconce", "y": 270 }
+  }
+}

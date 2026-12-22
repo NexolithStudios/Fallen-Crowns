@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/chandelier" },
+    "facing=east": { "model": "fallencrowns:block/chandelier", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/chandelier", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/chandelier", "y": 270 }
+  }
+}

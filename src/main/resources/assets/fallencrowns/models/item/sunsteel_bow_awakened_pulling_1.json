@@ -1,0 +1,13 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "fallencrowns:item/weapon/sunsteel_bow_pulling_1_awakened"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": { "layer0": "fallencrowns:item/sunsteel_bow_awakened" }
+    }
+  }
+}

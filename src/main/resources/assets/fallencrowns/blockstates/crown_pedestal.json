@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/crown_pedestal" },
+    "facing=east": { "model": "fallencrowns:block/crown_pedestal", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/crown_pedestal", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/crown_pedestal", "y": 270 }
+  }
+}

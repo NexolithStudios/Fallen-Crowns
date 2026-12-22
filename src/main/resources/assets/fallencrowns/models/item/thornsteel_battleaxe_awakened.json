@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "fallencrowns:item/weapon/thornsteel_battleaxe_awakened"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "fallencrowns:item/thornsteel_battleaxe_awakened"
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.meteor",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 5.0,
+        "visible_bounds_offset": [0, 2.0, 0]
+      },
+      "bones": [
+        { "name": "root", "pivot": [0, 0, 0] },
+        {
+          "name": "core",
+          "parent": "root",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-9, 4, -9],
+              "size": [18, 18, 18],
+              "pivot": [0, 13, 0],
+              "rotation": [-20, -30, 10],
+              "uv": {
+                "up": { "uv": [18, 40], "uv_size": [18, 18] },
+                "down": { "uv": [36, 40], "uv_size": [18, 18] },
+                "east": { "uv": [0, 58], "uv_size": [18, 18] },
+                "north": { "uv": [18, 58], "uv_size": [18, 18] },
+                "west": { "uv": [36, 58], "uv_size": [18, 18] },
+                "south": { "uv": [54, 58], "uv_size": [18, 18] }
+              }
+            },
+            {
+              "origin": [0.5, 9, -0.5],
+              "size": [11, 11, 11],
+              "pivot": [6, 14.5, 5],
+              "rotation": [-40, -10, 30],
+              "uv": {
+                "up": { "uv": [83, 0], "uv_size": [11, 11] },
+                "down": { "uv": [94, 0], "uv_size": [11, 11] },
+                "east": { "uv": [72, 11], "uv_size": [11, 11] },
+                "north": { "uv": [83, 11], "uv_size": [11, 11] },
+                "west": { "uv": [94, 11], "uv_size": [11, 11] },
+                "south": { "uv": [105, 11], "uv_size": [11, 11] }
+              }
+            },
+            {
+              "origin": [-11, 5, -10],
+              "size": [10, 10, 10],
+              "pivot": [-6, 10, -5],
+              "rotation": [-10, -50, 20],
+              "uv": {
+                "up": { "uv": [82, 22], "uv_size": [10, 10] },
+                "down": { "uv": [92, 22], "uv_size": [10, 10] },
+                "east": { "uv": [72, 32], "uv_size": [10, 10] },
+                "north": { "uv": [82, 32], "uv_size": [10, 10] },
+                "west": { "uv": [92, 32], "uv_size": [10, 10] },
+                "south": { "uv": [102, 32], "uv_size": [10, 10] }
+              }
+            },
+            {
+              "origin": [-7, 14, 0],
+              "size": [8, 8, 8],
+              "pivot": [-3, 18, 4],
+              "rotation": [-30, -20, 50],
+              "uv": {
+                "up": { "uv": [80, 42], "uv_size": [8, 8] },
+                "down": { "uv": [88, 42], "uv_size": [8, 8] },
+                "east": { "uv": [72, 50], "uv_size": [8, 8] },
+                "north": { "uv": [80, 50], "uv_size": [8, 8] },
+                "west": { "uv": [88, 50], "uv_size": [8, 8] },
+                "south": { "uv": [96, 50], "uv_size": [8, 8] }
+              }
+            },
+            {
+              "origin": [-10, 6, -7],
+              "size": [20, 14, 14],
+              "pivot": [0, 13, 0],
+              "rotation": [-20, -30, 10],
+              "uv": {
+                "up": { "uv": [14, 76], "uv_size": [20, 14] },
+                "down": { "uv": [34, 76], "uv_size": [20, 14] },
+                "east": { "uv": [0, 90], "uv_size": [14, 14] },
+                "north": { "uv": [14, 90], "uv_size": [20, 14] },
+                "west": { "uv": [34, 90], "uv_size": [14, 14] },
+                "south": { "uv": [48, 90], "uv_size": [20, 14] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "trail1",
+          "parent": "root",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-6, 17.89, -3.909],
+              "size": [12, 40, 0],
+              "pivot": [0, 37.89, -3.909],
+              "rotation": [-6, 0, 0],
+              "uv": {
+                "north": { "uv": [0, 0], "uv_size": [12, 40] },
+                "south": { "uv": [12, 0], "uv_size": [-12, 40] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "trail2",
+          "parent": "root",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-2.614, 17.89, -1.955],
+              "size": [12, 40, 0],
+              "pivot": [3.386, 37.89, -1.955],
+              "rotation": [-6, -60, 0],
+              "uv": {
+                "north": { "uv": [12, 0], "uv_size": [12, 40] },
+                "south": { "uv": [24, 0], "uv_size": [-12, 40] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "trail3",
+          "parent": "root",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-2.614, 17.89, 1.955],
+              "size": [12, 40, 0],
+              "pivot": [3.386, 37.89, 1.955],
+              "rotation": [174, -60, 180],
+              "uv": {
+                "north": { "uv": [24, 0], "uv_size": [12, 40] },
+                "south": { "uv": [36, 0], "uv_size": [-12, 40] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "trail4",
+          "parent": "root",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-6, 17.89, 3.909],
+              "size": [12, 40, 0],
+              "pivot": [0, 37.89, 3.909],
+              "rotation": [174, 0, 180],
+              "uv": {
+                "north": { "uv": [36, 0], "uv_size": [12, 40] },
+                "south": { "uv": [48, 0], "uv_size": [-12, 40] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "trail5",
+          "parent": "root",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-9.386, 17.89, 1.955],
+              "size": [12, 40, 0],
+              "pivot": [-3.386, 37.89, 1.955],
+              "rotation": [174, 60, 180],
+              "uv": {
+                "north": { "uv": [48, 0], "uv_size": [12, 40] },
+                "south": { "uv": [60, 0], "uv_size": [-12, 40] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "trail6",
+          "parent": "root",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-9.386, 17.89, -1.955],
+              "size": [12, 40, 0],
+              "pivot": [-3.386, 37.89, -1.955],
+              "rotation": [-6, 60, 0],
+              "uv": {
+                "north": { "uv": [60, 0], "uv_size": [12, 40] },
+                "south": { "uv": [72, 0], "uv_size": [-12, 40] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

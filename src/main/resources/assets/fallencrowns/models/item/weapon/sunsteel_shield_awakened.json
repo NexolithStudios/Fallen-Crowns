@@ -1,0 +1,219 @@
+{
+  "credit": "Nexolith Studios",
+  "texture_size": [64, 32],
+  "gui_light": "front",
+  "textures": {
+    "0": "fallencrowns:item/weapon/sunsteel_shield_awakened",
+    "particle": "fallencrowns:item/weapon/sunsteel_shield_awakened",
+    "glow": "fallencrowns:item/weapon/sunsteel_shield_awakened_glow"
+  },
+  "elements": [
+    {
+      "name": "sunsteel",
+      "from": [0, 0, 7.2],
+      "to": [16, 16, 8.8],
+      "faces": {
+        "up": { "uv": [11, 1, 7, 0], "texture": "#0" },
+        "down": { "uv": [15, 1, 11, 0], "texture": "#0" },
+        "east": { "uv": [6.5, 1, 7, 9], "texture": "#0" },
+        "north": { "uv": [7, 1, 11, 9], "texture": "#0" },
+        "west": { "uv": [11, 1, 11.5, 9], "texture": "#0" },
+        "south": { "uv": [11.5, 1, 15.5, 9], "texture": "#0" }
+      }
+    },
+    {
+      "name": "sunsteel",
+      "from": [2.5, -2, 7.25],
+      "to": [13.5, 18, 8.75],
+      "faces": {
+        "up": { "uv": [3.25, 1, 0.5, 0], "texture": "#0" },
+        "down": { "uv": [6, 1, 3.25, 0], "texture": "#0" },
+        "east": { "uv": [0, 1, 0.5, 11], "texture": "#0" },
+        "north": { "uv": [0.5, 1, 3.25, 11], "texture": "#0" },
+        "west": { "uv": [3.25, 1, 3.75, 11], "texture": "#0" },
+        "south": { "uv": [3.75, 1, 6.5, 11], "texture": "#0" }
+      }
+    },
+    {
+      "name": "gold",
+      "from": [5.2, 5.2, 6],
+      "to": [10.8, 10.8, 7.4],
+      "rotation": { "angle": 45, "axis": "z", "origin": [8, 8, 6.7] },
+      "faces": {
+        "up": { "uv": [11, 10, 9.5, 9], "texture": "#0" },
+        "down": { "uv": [12.5, 10, 11, 9], "texture": "#0" },
+        "east": { "uv": [9, 10, 9.5, 13], "texture": "#0" },
+        "north": { "uv": [9.5, 10, 11, 13], "texture": "#0" },
+        "west": { "uv": [11, 10, 11.5, 13], "texture": "#0" },
+        "south": { "uv": [11.5, 10, 13, 13], "texture": "#0" }
+      }
+    },
+    {
+      "name": "glow crystal turquoise",
+      "from": [6.3, 6.3, 5.5],
+      "to": [9.7, 9.7, 6.5],
+      "rotation": { "angle": 45, "axis": "z", "origin": [8, 8, 6] },
+      "shade": false,
+      "light_emission": 15,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [1.25, 11.5, 0.25, 11], "texture": "#0" },
+        "down": { "uv": [2.25, 11.5, 1.25, 11], "texture": "#0" },
+        "east": { "uv": [0, 11.5, 0.25, 13.5], "texture": "#0" },
+        "north": { "uv": [0.25, 11.5, 1.25, 13.5], "texture": "#0" },
+        "west": { "uv": [1.25, 11.5, 1.5, 13.5], "texture": "#0" },
+        "south": { "uv": [1.5, 11.5, 2.5, 13.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "gold",
+      "from": [6.8, 18, 7.3],
+      "to": [9.2, 21, 8.7],
+      "faces": {
+        "up": { "uv": [3.75, 12, 3, 11], "texture": "#0" },
+        "down": { "uv": [4.5, 12, 3.75, 11], "texture": "#0" },
+        "east": { "uv": [2.5, 12, 3, 13.5], "texture": "#0" },
+        "north": { "uv": [3, 12, 3.75, 13.5], "texture": "#0" },
+        "west": { "uv": [3.75, 12, 4.25, 13.5], "texture": "#0" },
+        "south": { "uv": [4.25, 12, 5, 13.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "gold",
+      "from": [6.8, -5, 7.3],
+      "to": [9.2, -2, 8.7],
+      "faces": {
+        "up": { "uv": [10.25, 14, 9.5, 13], "texture": "#0" },
+        "down": { "uv": [11, 14, 10.25, 13], "texture": "#0" },
+        "east": { "uv": [9, 14, 9.5, 15.5], "texture": "#0" },
+        "north": { "uv": [9.5, 14, 10.25, 15.5], "texture": "#0" },
+        "west": { "uv": [10.25, 14, 10.75, 15.5], "texture": "#0" },
+        "south": { "uv": [10.75, 14, 11.5, 15.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "gold",
+      "from": [15.8, 6.5, 7.3],
+      "to": [17.8, 9.5, 8.7],
+      "faces": {
+        "up": { "uv": [12.5, 14, 12, 13], "texture": "#0" },
+        "down": { "uv": [13, 14, 12.5, 13], "texture": "#0" },
+        "east": { "uv": [11.5, 14, 12, 15.5], "texture": "#0" },
+        "north": { "uv": [12, 14, 12.5, 15.5], "texture": "#0" },
+        "west": { "uv": [12.5, 14, 13, 15.5], "texture": "#0" },
+        "south": { "uv": [13, 14, 13.5, 15.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "gold",
+      "from": [-1.8, 6.5, 7.3],
+      "to": [0.2, 9.5, 8.7],
+      "faces": {
+        "up": { "uv": [12, 14, 12.5, 13], "texture": "#0" },
+        "down": { "uv": [12.5, 14, 13, 13], "texture": "#0" },
+        "west": { "uv": [12, 14, 11.5, 15.5], "texture": "#0" },
+        "north": { "uv": [12.5, 14, 12, 15.5], "texture": "#0" },
+        "east": { "uv": [13, 14, 12.5, 15.5], "texture": "#0" },
+        "south": { "uv": [13.5, 14, 13, 15.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "leather",
+      "from": [7.2, 5, 8.7],
+      "to": [8.8, 11, 10.9],
+      "faces": {
+        "up": { "uv": [7.75, 10.5, 7.25, 9], "texture": "#0" },
+        "down": { "uv": [8.25, 10.5, 7.75, 9], "texture": "#0" },
+        "east": { "uv": [6.5, 10.5, 7.25, 13.5], "texture": "#0" },
+        "north": { "uv": [7.25, 10.5, 7.75, 13.5], "texture": "#0" },
+        "west": { "uv": [7.75, 10.5, 8.5, 13.5], "texture": "#0" },
+        "south": { "uv": [8.5, 10.5, 9, 13.5], "texture": "#0" }
+      }
+    },
+    {
+      "name": "dark leather",
+      "from": [10.3, 5.4, 8.8],
+      "to": [11.7, 10.6, 10],
+      "faces": {
+        "up": { "uv": [14, 10, 13.5, 9], "texture": "#0" },
+        "down": { "uv": [14.5, 10, 14, 9], "texture": "#0" },
+        "east": { "uv": [13, 10, 13.5, 13], "texture": "#0" },
+        "north": { "uv": [13.5, 10, 14, 13], "texture": "#0" },
+        "west": { "uv": [14, 10, 14.5, 13], "texture": "#0" },
+        "south": { "uv": [14.5, 10, 15, 13], "texture": "#0" }
+      }
+    },
+    {
+      "name": "dark leather",
+      "from": [4.3, 5.4, 8.8],
+      "to": [5.7, 10.6, 10],
+      "faces": {
+        "up": { "uv": [13.5, 10, 14, 9], "texture": "#0" },
+        "down": { "uv": [14, 10, 14.5, 9], "texture": "#0" },
+        "west": { "uv": [13.5, 10, 13, 13], "texture": "#0" },
+        "north": { "uv": [14, 10, 13.5, 13], "texture": "#0" },
+        "east": { "uv": [14.5, 10, 14, 13], "texture": "#0" },
+        "south": { "uv": [15, 10, 14.5, 13], "texture": "#0" }
+      }
+    },
+    {
+      "from": [-0.02, -0.02, 7.18],
+      "to": [16.02, 16.02, 8.82],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "up": { "uv": [11, 1, 7, 0], "texture": "#glow" },
+        "down": { "uv": [15, 1, 11, 0], "texture": "#glow" },
+        "east": { "uv": [6.5, 1, 7, 9], "texture": "#glow" },
+        "north": { "uv": [7, 1, 11, 9], "texture": "#glow" },
+        "west": { "uv": [11, 1, 11.5, 9], "texture": "#glow" },
+        "south": { "uv": [11.5, 1, 15.5, 9], "texture": "#glow" }
+      }
+    },
+    {
+      "from": [2.48, -2.02, 7.23],
+      "to": [13.52, 18.02, 8.77],
+      "shade": false,
+      "neoforge_data": { "block_light": 15, "sky_light": 15 },
+      "faces": {
+        "down": { "uv": [6, 1, 3.25, 0], "texture": "#glow" },
+        "east": { "uv": [0, 1, 0.5, 11], "texture": "#glow" },
+        "north": { "uv": [0.5, 1, 3.25, 11], "texture": "#glow" },
+        "west": { "uv": [3.25, 1, 3.75, 11], "texture": "#glow" },
+        "south": { "uv": [3.75, 1, 6.5, 11], "texture": "#glow" }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [90, -90, 0],
+      "translation": [3, 0, 3],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, -20, -4],
+      "translation": [2.782, -1.6, -3.049],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 0, -1],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "gui": {
+      "rotation": [14, 200, 4],
+      "translation": [0, 0, 0],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "head": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 14, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}

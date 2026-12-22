@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fallencrowns:block/soul_grave" },
+    "facing=east": { "model": "fallencrowns:block/soul_grave", "y": 90 },
+    "facing=south": { "model": "fallencrowns:block/soul_grave", "y": 180 },
+    "facing=west": { "model": "fallencrowns:block/soul_grave", "y": 270 }
+  }
+}

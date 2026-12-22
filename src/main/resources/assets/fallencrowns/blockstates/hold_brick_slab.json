@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "fallencrowns:block/hold_brick_slab" },
+    "type=double": { "model": "fallencrowns:block/hold_bricks" },
+    "type=top": { "model": "fallencrowns:block/hold_brick_slab_top" }
+  }
+}
