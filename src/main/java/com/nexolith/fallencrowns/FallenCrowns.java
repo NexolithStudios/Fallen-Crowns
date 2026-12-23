@@ -25,6 +25,7 @@ import net.neoforged.fml.common.Mod;
 
 @Mod(FallenCrowns.MOD_ID)
 public class FallenCrowns {
+
   public static final String MOD_ID = "fallencrowns";
 
   public FallenCrowns(IEventBus modBus) {

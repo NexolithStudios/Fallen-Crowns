@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Castles, the town and camps are all the same type. See data/worldgen. */
 public final class ModStructures {
+
   public static final DeferredRegister<StructureType<?>> TYPES =
     DeferredRegister.create(Registries.STRUCTURE_TYPE, FallenCrowns.MOD_ID);
 

@@ -18,6 +18,7 @@ import net.minecraft.world.effect.MobEffects;
  * then what happens on which tick.
  */
 public final class MobKinds {
+
   private static final Map<String, MobKind> ALL = new LinkedHashMap<>();
 
   /** What each boss plays when it gets angry at half health. */

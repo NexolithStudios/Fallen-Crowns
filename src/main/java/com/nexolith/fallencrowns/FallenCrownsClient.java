@@ -46,6 +46,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 @Mod(value = FallenCrowns.MOD_ID, dist = Dist.CLIENT)
 public class FallenCrownsClient {
+
   public FallenCrownsClient(IEventBus modBus, ModContainer mod) {
     mod.registerConfig(ModConfig.Type.CLIENT, ClientSettings.SPEC);
     mod.registerExtensionPoint(
