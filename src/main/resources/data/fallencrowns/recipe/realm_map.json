@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "fallencrowns:spectral_essence"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:realm_map",
+    "count": 1
+  }
+}

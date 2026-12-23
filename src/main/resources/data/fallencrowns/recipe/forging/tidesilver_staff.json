@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:tidesilver_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:black_pearl",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:tidesilver_staff",
+    "count": 1
+  },
+  "time": 200
+}

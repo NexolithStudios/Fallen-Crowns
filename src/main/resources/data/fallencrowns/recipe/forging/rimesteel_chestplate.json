@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_chestplate",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:rimesteel_ingot",
+      "count": 7
+    },
+    {
+      "item": "fallencrowns:frost_fur",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:rimesteel_chestplate",
+    "count": 1
+  },
+  "time": 220
+}

@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:kingsteel_tome",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.magic.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.magic.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fallencrowns:kingsteel_staff",
+              "fallencrowns:kingsteel_tome",
+              "fallencrowns:cindersteel_staff",
+              "fallencrowns:cindersteel_tome",
+              "fallencrowns:tidesilver_staff",
+              "fallencrowns:tidesilver_tome",
+              "fallencrowns:rimesteel_staff",
+              "fallencrowns:rimesteel_tome",
+              "fallencrowns:thornsteel_staff",
+              "fallencrowns:thornsteel_tome",
+              "fallencrowns:sunsteel_staff",
+              "fallencrowns:sunsteel_tome",
+              "fallencrowns:stormsteel_staff",
+              "fallencrowns:stormsteel_tome",
+              "fallencrowns:voidsteel_staff",
+              "fallencrowns:voidsteel_tome"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:forge"
+}

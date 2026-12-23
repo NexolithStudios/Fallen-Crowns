@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:common_whetstone"
+    },
+    {
+      "item": "fallencrowns:kingsteel_nugget"
+    },
+    {
+      "item": "fallencrowns:kingsteel_nugget"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:fine_whetstone",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" M ", " C ", "MM "],
+  "key": {
+    "M": {
+      "item": "fallencrowns:cindersteel_ingot"
+    },
+    "C": {
+      "item": "fallencrowns:crown_shard"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:ember_key",
+    "count": 1
+  }
+}

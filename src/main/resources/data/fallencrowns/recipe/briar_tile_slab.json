@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB"],
+  "key": {
+    "B": {
+      "item": "fallencrowns:briar_tiles"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:briar_tile_slab",
+    "count": 6
+  }
+}

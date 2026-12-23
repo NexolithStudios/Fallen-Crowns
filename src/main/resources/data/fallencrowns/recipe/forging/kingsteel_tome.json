@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:book",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:kingsteel_ingot",
+      "count": 3
+    },
+    {
+      "item": "fallencrowns:spectral_essence",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:kingsteel_tome",
+    "count": 1
+  },
+  "time": 160
+}

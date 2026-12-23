@@ -1,8 +1,24 @@
 package com.nexolith.fallencrowns;
 
+import com.nexolith.fallencrowns.block.ModBlocks;
+import com.nexolith.fallencrowns.block.entity.ModBlockEntities;
+import com.nexolith.fallencrowns.combat.Dodge;
 import com.nexolith.fallencrowns.combat.Stagger;
+import com.nexolith.fallencrowns.combat.Stamina;
+import com.nexolith.fallencrowns.combat.Swing;
+import com.nexolith.fallencrowns.effect.ModEffects;
+import com.nexolith.fallencrowns.entity.ModEntities;
+import com.nexolith.fallencrowns.item.ArmorSets;
+import com.nexolith.fallencrowns.item.ModComponents;
 import com.nexolith.fallencrowns.item.ModCreativeTabs;
 import com.nexolith.fallencrowns.item.ModItems;
+import com.nexolith.fallencrowns.menu.ModMenus;
+import com.nexolith.fallencrowns.net.ModNetwork;
+import com.nexolith.fallencrowns.particle.ModParticles;
+import com.nexolith.fallencrowns.power.Powers;
+import com.nexolith.fallencrowns.quest.Quests;
+import com.nexolith.fallencrowns.recipe.ModRecipes;
+import com.nexolith.fallencrowns.world.ModStructures;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -13,9 +29,30 @@ public class FallenCrowns {
 
   public FallenCrowns(IEventBus modBus) {
     ModItems.ITEMS.register(modBus);
+    ModBlocks.BLOCKS.register(modBus);
+    ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+    ModEntities.ENTITIES.register(modBus);
     ModCreativeTabs.TABS.register(modBus);
+    ModComponents.COMPONENTS.register(modBus);
+    ModMenus.MENUS.register(modBus);
+    ModRecipes.TYPES.register(modBus);
+    ModRecipes.SERIALIZERS.register(modBus);
+    ModParticles.PARTICLES.register(modBus);
+    ModEffects.EFFECTS.register(modBus);
+    ModStructures.TYPES.register(modBus);
+    ArmorSets.MATERIALS.register(modBus);
+
     Stagger.EFFECTS.register(modBus);
     Stagger.ATTACHMENTS.register(modBus);
+    Stamina.ATTACHMENTS.register(modBus);
+    Dodge.ATTACHMENTS.register(modBus);
+    Swing.ATTACHMENTS.register(modBus);
+    Powers.ATTACHMENTS.register(modBus);
+    Quests.ATTACHMENTS.register(modBus);
+
+    modBus.addListener(ModNetwork::register);
+    modBus.addListener(ModEntities::registerAttributes);
+    modBus.addListener(ModEntities::registerSpawns);
   }
 
   public static ResourceLocation id(String path) {

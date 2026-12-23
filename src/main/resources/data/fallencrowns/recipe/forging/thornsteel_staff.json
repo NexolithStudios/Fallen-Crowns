@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:thornsteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:heart_seed",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:thornsteel_staff",
+    "count": 1
+  },
+  "time": 240
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB", "BNB", "BBB"],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_bricks"
+    },
+    "N": {
+      "item": "fallencrowns:kingsteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:hold_bricks",
+    "count": 8
+  }
+}

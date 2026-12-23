@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:stormsteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:charged_core",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:stormsteel_staff",
+    "count": 1
+  },
+  "time": 280
+}

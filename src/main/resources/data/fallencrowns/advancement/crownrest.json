@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:quest_board",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.crownrest.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.crownrest.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "fallencrowns:crownrest"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:root"
+}

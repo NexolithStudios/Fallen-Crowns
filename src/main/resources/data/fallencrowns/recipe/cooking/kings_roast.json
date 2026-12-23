@@ -1,0 +1,26 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop",
+      "count": 2
+    },
+    {
+      "item": "minecraft:apple",
+      "count": 1
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:honey_bottle",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:kings_roast",
+    "count": 1
+  },
+  "time": 300
+}

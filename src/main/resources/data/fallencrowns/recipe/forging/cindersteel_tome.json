@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:book",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:cindersteel_ingot",
+      "count": 3
+    },
+    {
+      "item": "fallencrowns:molten_core",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:cindersteel_tome",
+    "count": 1
+  },
+  "time": 180
+}

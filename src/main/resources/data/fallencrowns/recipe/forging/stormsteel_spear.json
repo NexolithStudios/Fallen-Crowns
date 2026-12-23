@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_spear",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:stormsteel_ingot",
+      "count": 3
+    },
+    {
+      "item": "fallencrowns:storm_feather",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:stormsteel_spear",
+    "count": 1
+  },
+  "time": 280
+}

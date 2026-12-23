@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["NBN", "BCB", "NBN"],
+  "key": {
+    "N": {
+      "item": "fallencrowns:thornsteel_nugget"
+    },
+    "B": {
+      "item": "fallencrowns:briar_bricks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:briar_chest",
+    "count": 1
+  }
+}

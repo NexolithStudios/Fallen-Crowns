@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/sun_ruin",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:sun_ruin",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 8,
+  "foundation": {
+    "Name": "minecraft:sandstone"
+  }
+}

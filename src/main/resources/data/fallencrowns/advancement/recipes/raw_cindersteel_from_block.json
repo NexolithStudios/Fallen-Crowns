@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fallencrowns:raw_cindersteel_block"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fallencrowns:raw_cindersteel_from_block"
+      }
+    }
+  },
+  "requirements": [["has_the_recipe", "has_item"]],
+  "rewards": {
+    "recipes": ["fallencrowns:raw_cindersteel_from_block"]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:kingsteel_greatsword",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.realm_weapon.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.realm_weapon.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fallencrowns:kingsteel_sword",
+              "fallencrowns:kingsteel_dagger",
+              "fallencrowns:kingsteel_spear",
+              "fallencrowns:kingsteel_battleaxe",
+              "fallencrowns:kingsteel_warhammer",
+              "fallencrowns:kingsteel_greatsword",
+              "fallencrowns:kingsteel_bow",
+              "fallencrowns:cindersteel_sword",
+              "fallencrowns:cindersteel_dagger",
+              "fallencrowns:cindersteel_spear",
+              "fallencrowns:cindersteel_battleaxe",
+              "fallencrowns:cindersteel_warhammer",
+              "fallencrowns:cindersteel_greatsword",
+              "fallencrowns:cindersteel_bow",
+              "fallencrowns:tidesilver_sword",
+              "fallencrowns:tidesilver_dagger",
+              "fallencrowns:tidesilver_spear",
+              "fallencrowns:tidesilver_battleaxe",
+              "fallencrowns:tidesilver_warhammer",
+              "fallencrowns:tidesilver_greatsword",
+              "fallencrowns:tidesilver_bow",
+              "fallencrowns:rimesteel_sword",
+              "fallencrowns:rimesteel_dagger",
+              "fallencrowns:rimesteel_spear",
+              "fallencrowns:rimesteel_battleaxe",
+              "fallencrowns:rimesteel_warhammer",
+              "fallencrowns:rimesteel_greatsword",
+              "fallencrowns:rimesteel_bow",
+              "fallencrowns:thornsteel_sword",
+              "fallencrowns:thornsteel_dagger",
+              "fallencrowns:thornsteel_spear",
+              "fallencrowns:thornsteel_battleaxe",
+              "fallencrowns:thornsteel_warhammer",
+              "fallencrowns:thornsteel_greatsword",
+              "fallencrowns:thornsteel_bow",
+              "fallencrowns:sunsteel_sword",
+              "fallencrowns:sunsteel_dagger",
+              "fallencrowns:sunsteel_spear",
+              "fallencrowns:sunsteel_battleaxe",
+              "fallencrowns:sunsteel_warhammer",
+              "fallencrowns:sunsteel_greatsword",
+              "fallencrowns:sunsteel_bow",
+              "fallencrowns:stormsteel_sword",
+              "fallencrowns:stormsteel_dagger",
+              "fallencrowns:stormsteel_spear",
+              "fallencrowns:stormsteel_battleaxe",
+              "fallencrowns:stormsteel_warhammer",
+              "fallencrowns:stormsteel_greatsword",
+              "fallencrowns:stormsteel_bow",
+              "fallencrowns:voidsteel_sword",
+              "fallencrowns:voidsteel_dagger",
+              "fallencrowns:voidsteel_spear",
+              "fallencrowns:voidsteel_battleaxe",
+              "fallencrowns:voidsteel_warhammer",
+              "fallencrowns:voidsteel_greatsword",
+              "fallencrowns:voidsteel_bow"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:forge"
+}

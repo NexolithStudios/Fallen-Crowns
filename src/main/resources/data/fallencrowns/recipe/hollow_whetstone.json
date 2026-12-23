@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:royal_whetstone"
+    },
+    {
+      "item": "fallencrowns:voidsteel_nugget"
+    },
+    {
+      "item": "fallencrowns:rift_dust"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:hollow_whetstone",
+    "count": 1
+  }
+}

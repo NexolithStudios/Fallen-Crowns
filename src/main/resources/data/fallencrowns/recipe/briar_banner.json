@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["WWW", "WNW", " S "],
+  "key": {
+    "W": {
+      "item": "minecraft:green_wool"
+    },
+    "N": {
+      "item": "fallencrowns:thornsteel_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:briar_banner",
+    "count": 2
+  }
+}

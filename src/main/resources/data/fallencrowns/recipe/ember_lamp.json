@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [" B ", "BGB", " N "],
+  "key": {
+    "B": {
+      "item": "fallencrowns:ember_bricks"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "N": {
+      "item": "fallencrowns:cindersteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:ember_lamp",
+    "count": 4
+  }
+}

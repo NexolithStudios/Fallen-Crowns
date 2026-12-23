@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB", "BNB", "BBB"],
+  "key": {
+    "B": {
+      "item": "minecraft:mossy_stone_bricks"
+    },
+    "N": {
+      "item": "fallencrowns:thornsteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:briar_bricks",
+    "count": 8
+  }
+}

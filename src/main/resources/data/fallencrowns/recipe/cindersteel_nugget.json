@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:cindersteel_ingot"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:cindersteel_nugget",
+    "count": 9
+  }
+}

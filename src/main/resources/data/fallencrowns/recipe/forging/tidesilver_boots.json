@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_boots",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:tidesilver_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:reef_shell",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:tidesilver_boots",
+    "count": 1
+  },
+  "time": 200
+}

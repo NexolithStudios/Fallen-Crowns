@@ -1,0 +1,90 @@
+package com.nexolith.fallencrowns.client.render;
+
+import com.nexolith.fallencrowns.FallenCrowns;
+import com.nexolith.fallencrowns.entity.MobKind;
+import com.nexolith.fallencrowns.entity.MobKind.Rank;
+import com.nexolith.fallencrowns.entity.RealmMob;
+import java.util.Set;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.model.DefaultedEntityGeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
+
+public class MobRenderer extends GeoEntityRenderer<RealmMob> {
+
+  private static final Set<String> SEE_THROUGH = Set.of(
+    "ember_imp",
+    "abyssal_angler",
+    "drowned_queen",
+    "frost_wraith",
+    "rime_colossus",
+    "dune_scarab",
+    "sand_wraith",
+    "sun_tyrant",
+    "hollow_acolyte",
+    "hollow_sovereign"
+  );
+
+  public MobRenderer(EntityRendererProvider.Context context, MobKind kind) {
+    super(context, new Model(kind));
+    shadowRadius = kind.width * 0.55F;
+    addRenderLayer(new GlowLayer<>(this));
+  }
+
+  // They have their own death animation, so they don't tip over.
+  @Override
+  protected float getDeathMaxRotation(RealmMob mob) {
+    return 0;
+  }
+
+  @Override
+  public int getPackedOverlay(RealmMob mob, float u, float partialTick) {
+    return OverlayTexture.pack(
+      OverlayTexture.u(u),
+      OverlayTexture.v(mob.hurtTime > 0 && mob.deathTime == 0)
+    );
+  }
+
+  private static final class Model extends DefaultedEntityGeoModel<RealmMob> {
+
+    private final ResourceLocation enraged;
+    private final float headTurn;
+    private final boolean seeThrough;
+
+    Model(MobKind kind) {
+      super(FallenCrowns.id(kind.id));
+      enraged = buildFormattedTexturePath(
+        FallenCrowns.id(kind.id + "_enraged")
+      );
+      headTurn = kind.rank == Rank.MOB ? 1 : 0.6F;
+      seeThrough = SEE_THROUGH.contains(kind.id);
+    }
+
+    @Override
+    public RenderType getRenderType(RealmMob mob, ResourceLocation texture) {
+      return seeThrough
+        ? RenderType.entityTranslucent(texture)
+        : super.getRenderType(mob, texture);
+    }
+
+    @Override
+    public ResourceLocation getTextureResource(RealmMob mob) {
+      return mob.isEnraged() && GlowLayer.exists(enraged)
+        ? enraged
+        : super.getTextureResource(mob);
+    }
+
+    @Override
+    public void setCustomAnimations(
+      RealmMob mob,
+      long id,
+      AnimationState<RealmMob> state
+    ) {
+      if (mob.isAttacking() || mob.isDormant() || mob.isDeadOrDying()) return;
+      HeadTurn.apply(getAnimationProcessor().getBone("head"), state, headTurn);
+    }
+  }
+}

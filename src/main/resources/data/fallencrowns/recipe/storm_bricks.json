@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB", "BNB", "BBB"],
+  "key": {
+    "B": {
+      "item": "minecraft:tuff_bricks"
+    },
+    "N": {
+      "item": "fallencrowns:stormsteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:storm_bricks",
+    "count": 8
+  }
+}

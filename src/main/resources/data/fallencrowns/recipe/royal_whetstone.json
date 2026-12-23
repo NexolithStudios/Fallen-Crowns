@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:fine_whetstone"
+    },
+    {
+      "item": "fallencrowns:rimesteel_nugget"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:royal_whetstone",
+    "count": 1
+  }
+}

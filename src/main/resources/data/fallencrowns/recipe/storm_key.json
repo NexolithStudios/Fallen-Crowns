@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" M ", " C ", "MM "],
+  "key": {
+    "M": {
+      "item": "fallencrowns:stormsteel_ingot"
+    },
+    "C": {
+      "item": "fallencrowns:crown_shard"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:storm_key",
+    "count": 1
+  }
+}

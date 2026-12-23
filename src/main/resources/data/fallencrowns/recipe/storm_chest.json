@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["NBN", "BCB", "NBN"],
+  "key": {
+    "N": {
+      "item": "fallencrowns:stormsteel_nugget"
+    },
+    "B": {
+      "item": "fallencrowns:storm_bricks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:storm_chest",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["III", "III", "III"],
+  "key": {
+    "I": {
+      "item": "fallencrowns:sunsteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:sunsteel_ingot",
+    "count": 1
+  }
+}

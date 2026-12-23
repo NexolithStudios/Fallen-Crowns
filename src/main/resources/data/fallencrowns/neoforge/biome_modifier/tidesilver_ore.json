@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#fallencrowns:realm/tide",
+  "features": "fallencrowns:tidesilver_ore",
+  "step": "underground_ores"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB", "BNB", "BBB"],
+  "key": {
+    "B": {
+      "item": "minecraft:end_stone_bricks"
+    },
+    "N": {
+      "item": "fallencrowns:voidsteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:hollow_bricks",
+    "count": 8
+  }
+}

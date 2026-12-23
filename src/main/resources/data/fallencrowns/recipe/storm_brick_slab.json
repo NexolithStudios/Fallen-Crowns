@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB"],
+  "key": {
+    "B": {
+      "item": "fallencrowns:storm_bricks"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:storm_brick_slab",
+    "count": 6
+  }
+}

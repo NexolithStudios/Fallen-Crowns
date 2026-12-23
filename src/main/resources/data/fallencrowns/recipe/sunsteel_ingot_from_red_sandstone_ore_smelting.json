@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.3,
+  "ingredient": {
+    "item": "fallencrowns:red_sandstone_sunsteel_ore"
+  },
+  "result": {
+    "id": "fallencrowns:sunsteel_ingot"
+  }
+}

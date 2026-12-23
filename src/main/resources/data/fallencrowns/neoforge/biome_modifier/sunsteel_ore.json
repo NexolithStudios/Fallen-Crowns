@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#fallencrowns:realm/sun",
+  "features": "fallencrowns:sunsteel_ore",
+  "step": "underground_ores"
+}

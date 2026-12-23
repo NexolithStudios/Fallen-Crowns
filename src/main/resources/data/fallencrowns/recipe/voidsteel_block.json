@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["III", "III", "III"],
+  "key": {
+    "I": {
+      "item": "fallencrowns:voidsteel_ingot"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:voidsteel_block",
+    "count": 1
+  }
+}

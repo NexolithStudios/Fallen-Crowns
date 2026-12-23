@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_chestplate",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:voidsteel_ingot",
+      "count": 7
+    },
+    {
+      "item": "fallencrowns:hollow_mask_shard",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:voidsteel_chestplate",
+    "count": 1
+  },
+  "time": 300
+}

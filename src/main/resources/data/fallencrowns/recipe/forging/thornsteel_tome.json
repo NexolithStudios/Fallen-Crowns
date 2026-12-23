@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:book",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:thornsteel_ingot",
+      "count": 3
+    },
+    {
+      "item": "fallencrowns:heart_seed",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:thornsteel_tome",
+    "count": 1
+  },
+  "time": 240
+}

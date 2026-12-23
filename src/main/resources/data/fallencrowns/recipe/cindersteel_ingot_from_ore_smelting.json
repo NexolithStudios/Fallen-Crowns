@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.8999999999999999,
+  "ingredient": {
+    "item": "fallencrowns:cindersteel_ore"
+  },
+  "result": {
+    "id": "fallencrowns:cindersteel_ingot"
+  }
+}

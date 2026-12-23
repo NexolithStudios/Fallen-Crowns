@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_helmet",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:cindersteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:imp_horn",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:cindersteel_helmet",
+    "count": 1
+  },
+  "time": 180
+}

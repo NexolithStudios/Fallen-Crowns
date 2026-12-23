@@ -1,0 +1,58 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:fallen_hold",
+      "weight": 6
+    },
+    {
+      "structure": "fallencrowns:winterkeep",
+      "weight": 9
+    },
+    {
+      "structure": "fallencrowns:briar_court",
+      "weight": 7
+    },
+    {
+      "structure": "fallencrowns:sunken_tomb",
+      "weight": 12
+    },
+    {
+      "structure": "fallencrowns:stormspire",
+      "weight": 9
+    },
+    {
+      "structure": "fallencrowns:crownrest",
+      "weight": 5
+    },
+    {
+      "structure": "fallencrowns:hold_camp",
+      "weight": 6
+    },
+    {
+      "structure": "fallencrowns:frost_camp",
+      "weight": 4
+    },
+    {
+      "structure": "fallencrowns:sun_ruin",
+      "weight": 4
+    },
+    {
+      "structure": "fallencrowns:briar_ruin",
+      "weight": 4
+    },
+    {
+      "structure": "fallencrowns:storm_shrine",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 71040211,
+    "spacing": 13,
+    "separation": 7,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 8
+    }
+  }
+}

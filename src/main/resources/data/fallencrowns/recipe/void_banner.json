@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["WWW", "WNW", " S "],
+  "key": {
+    "W": {
+      "item": "minecraft:black_wool"
+    },
+    "N": {
+      "item": "fallencrowns:voidsteel_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:void_banner",
+    "count": 2
+  }
+}

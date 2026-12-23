@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:bread",
+      "count": 1
+    },
+    {
+      "item": "minecraft:sweet_berries",
+      "count": 2
+    },
+    {
+      "item": "minecraft:dried_kelp",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:travelers_rations",
+    "count": 3
+  },
+  "time": 80
+}

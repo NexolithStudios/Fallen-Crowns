@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:tide_bricks",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.sunken_palace.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.sunken_palace.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "fallencrowns:sunken_palace"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:crown_ashen"
+}

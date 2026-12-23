@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:awakening_altar",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.awakened.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.awakened.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "fallencrowns:awakened": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:realm_weapon"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_shield",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:kingsteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:tattered_crest",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:kingsteel_shield",
+    "count": 1
+  },
+  "time": 160
+}

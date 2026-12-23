@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fallencrowns:hollow_tiles"
+  },
+  "result": {
+    "id": "fallencrowns:hollow_tile_stairs",
+    "count": 1
+  }
+}

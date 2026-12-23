@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["SGS", " B ", "BBB"],
+  "key": {
+    "S": {
+      "item": "fallencrowns:hold_brick_slab"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "fallencrowns:hold_bricks"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:crown_pedestal",
+    "count": 1
+  }
+}

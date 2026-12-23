@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_leggings",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:kingsteel_ingot",
+      "count": 6
+    },
+    {
+      "item": "fallencrowns:tattered_crest",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:kingsteel_leggings",
+    "count": 1
+  },
+  "time": 160
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.3,
+  "ingredient": {
+    "item": "fallencrowns:stone_sunsteel_ore"
+  },
+  "result": {
+    "id": "fallencrowns:sunsteel_ingot"
+  }
+}

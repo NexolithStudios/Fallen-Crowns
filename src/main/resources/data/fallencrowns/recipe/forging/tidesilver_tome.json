@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:book",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:tidesilver_ingot",
+      "count": 3
+    },
+    {
+      "item": "fallencrowns:black_pearl",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:tidesilver_tome",
+    "count": 1
+  },
+  "time": 200
+}

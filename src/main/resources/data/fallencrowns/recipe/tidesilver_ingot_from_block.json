@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:tidesilver_block"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:tidesilver_ingot",
+    "count": 9
+  }
+}

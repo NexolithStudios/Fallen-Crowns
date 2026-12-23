@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:stormsteel_ingot"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:stormsteel_nugget",
+    "count": 9
+  }
+}

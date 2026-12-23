@@ -1,0 +1,20 @@
+{
+  "values": [
+    "fallencrowns:briar_brick_stairs",
+    "fallencrowns:briar_tile_stairs",
+    "fallencrowns:ember_brick_stairs",
+    "fallencrowns:ember_tile_stairs",
+    "fallencrowns:frost_brick_stairs",
+    "fallencrowns:frost_tile_stairs",
+    "fallencrowns:hold_brick_stairs",
+    "fallencrowns:hold_tile_stairs",
+    "fallencrowns:hollow_brick_stairs",
+    "fallencrowns:hollow_tile_stairs",
+    "fallencrowns:storm_brick_stairs",
+    "fallencrowns:storm_tile_stairs",
+    "fallencrowns:sun_brick_stairs",
+    "fallencrowns:sun_tile_stairs",
+    "fallencrowns:tide_brick_stairs",
+    "fallencrowns:tide_tile_stairs"
+  ]
+}

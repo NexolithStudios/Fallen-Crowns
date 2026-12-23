@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.2,
+  "ingredient": {
+    "item": "fallencrowns:mossy_thornsteel_ore"
+  },
+  "result": {
+    "id": "fallencrowns:thornsteel_ingot"
+  }
+}

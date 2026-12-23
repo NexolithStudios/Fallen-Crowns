@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:rimesteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:wraith_silk",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:rimesteel_staff",
+    "count": 1
+  },
+  "time": 220
+}

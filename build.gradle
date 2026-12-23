@@ -26,6 +26,20 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven {
+        name = "GeckoLib"
+        url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+        content {
+            includeGroup("software.bernie.geckolib")
+        }
+    }
+    maven {
+        name = "Player Animation Library"
+        url = "https://repo.redlance.org/public"
+        content {
+            includeGroup("com.zigythebird.playeranim")
+        }
+    }
 }
 
 base {
@@ -114,6 +128,8 @@ configurations {
 }
 
 dependencies {
+    implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6"
+    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:1.1.6+mc.1.21.1") { transitive = false }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

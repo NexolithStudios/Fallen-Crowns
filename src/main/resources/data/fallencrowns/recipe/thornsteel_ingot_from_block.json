@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:thornsteel_block"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:thornsteel_ingot",
+    "count": 9
+  }
+}

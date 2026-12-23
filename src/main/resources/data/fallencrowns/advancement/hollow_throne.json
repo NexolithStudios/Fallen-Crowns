@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:hollow_bricks",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.hollow_throne.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.hollow_throne.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "fallencrowns:hollow_throne"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:crown_storm"
+}

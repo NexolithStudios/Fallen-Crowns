@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_dagger",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:sunsteel_ingot",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:scarab_shell",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:sunsteel_dagger",
+    "count": 1
+  },
+  "time": 260
+}

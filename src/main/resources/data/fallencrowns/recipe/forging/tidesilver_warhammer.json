@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_warhammer",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:tidesilver_ingot",
+      "count": 5
+    },
+    {
+      "item": "fallencrowns:reef_shell",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:tidesilver_warhammer",
+    "count": 1
+  },
+  "time": 200
+}

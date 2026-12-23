@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:voidsteel_ingot"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:voidsteel_nugget",
+    "count": 9
+  }
+}

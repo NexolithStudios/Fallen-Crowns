@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:chicken",
+      "count": 1
+    },
+    {
+      "item": "minecraft:red_mushroom",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:forest_skewer",
+    "count": 1
+  },
+  "time": 100
+}

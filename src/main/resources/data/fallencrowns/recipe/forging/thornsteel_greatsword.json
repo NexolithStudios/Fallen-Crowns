@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_greatsword",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:thornsteel_ingot",
+      "count": 5
+    },
+    {
+      "item": "fallencrowns:thorn_quill",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:thornsteel_greatsword",
+    "count": 1
+  },
+  "time": 240
+}

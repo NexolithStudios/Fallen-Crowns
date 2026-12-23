@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB", "BNB", "BBB"],
+  "key": {
+    "B": {
+      "item": "minecraft:cut_sandstone"
+    },
+    "N": {
+      "item": "fallencrowns:sunsteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:sun_bricks",
+    "count": 8
+  }
+}

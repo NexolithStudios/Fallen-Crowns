@@ -1,0 +1,27 @@
+{
+  "values": [
+    "fallencrowns:arcane_lectern",
+    "fallencrowns:briar_banner",
+    "fallencrowns:briar_chest",
+    "fallencrowns:ember_banner",
+    "fallencrowns:ember_chest",
+    "fallencrowns:expedition_campfire",
+    "fallencrowns:frost_banner",
+    "fallencrowns:frost_chest",
+    "fallencrowns:hold_banner",
+    "fallencrowns:hold_chest",
+    "fallencrowns:hollow_chest",
+    "fallencrowns:quest_board",
+    "fallencrowns:royal_throne",
+    "fallencrowns:storm_banner",
+    "fallencrowns:storm_chest",
+    "fallencrowns:sun_banner",
+    "fallencrowns:sun_chest",
+    "fallencrowns:supply_crate",
+    "fallencrowns:tide_banner",
+    "fallencrowns:tide_chest",
+    "fallencrowns:training_dummy",
+    "fallencrowns:void_banner",
+    "fallencrowns:weapon_rack"
+  ]
+}

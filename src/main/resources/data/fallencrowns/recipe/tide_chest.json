@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["NBN", "BCB", "NBN"],
+  "key": {
+    "N": {
+      "item": "fallencrowns:tidesilver_nugget"
+    },
+    "B": {
+      "item": "fallencrowns:tide_bricks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:tide_chest",
+    "count": 1
+  }
+}

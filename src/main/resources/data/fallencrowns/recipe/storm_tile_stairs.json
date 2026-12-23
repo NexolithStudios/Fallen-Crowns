@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["B  ", "BB ", "BBB"],
+  "key": {
+    "B": {
+      "item": "fallencrowns:storm_tiles"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:storm_tile_stairs",
+    "count": 4
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [" B ", "BGB", " N "],
+  "key": {
+    "B": {
+      "item": "fallencrowns:sun_bricks"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "N": {
+      "item": "fallencrowns:sunsteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:sun_lamp",
+    "count": 4
+  }
+}

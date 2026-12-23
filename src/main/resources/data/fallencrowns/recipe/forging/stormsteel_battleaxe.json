@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_battleaxe",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:stormsteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:storm_feather",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:stormsteel_battleaxe",
+    "count": 1
+  },
+  "time": 280
+}

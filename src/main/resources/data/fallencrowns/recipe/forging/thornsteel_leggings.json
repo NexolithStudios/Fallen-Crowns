@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_leggings",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:thornsteel_ingot",
+      "count": 6
+    },
+    {
+      "item": "fallencrowns:spore_cap",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:thornsteel_leggings",
+    "count": 1
+  },
+  "time": 240
+}

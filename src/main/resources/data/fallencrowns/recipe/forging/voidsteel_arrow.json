@@ -1,0 +1,18 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_arrow",
+      "count": 8
+    },
+    {
+      "item": "fallencrowns:voidsteel_nugget",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:voidsteel_arrow",
+    "count": 8
+  },
+  "time": 60
+}

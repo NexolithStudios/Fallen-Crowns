@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "fallencrowns:silver_coin"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:quest_scroll",
+    "count": 1
+  }
+}

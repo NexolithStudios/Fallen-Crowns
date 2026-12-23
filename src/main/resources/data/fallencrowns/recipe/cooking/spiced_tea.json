@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle",
+      "count": 1
+    },
+    {
+      "item": "minecraft:sugar",
+      "count": 1
+    },
+    {
+      "item": "minecraft:glow_berries",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:spiced_tea",
+    "count": 1
+  },
+  "time": 80
+}

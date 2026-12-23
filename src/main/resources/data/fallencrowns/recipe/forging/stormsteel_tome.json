@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:book",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:stormsteel_ingot",
+      "count": 3
+    },
+    {
+      "item": "fallencrowns:charged_core",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:stormsteel_tome",
+    "count": 1
+  },
+  "time": 280
+}

@@ -1,0 +1,26 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat",
+      "count": 2
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:apple",
+      "count": 1
+    },
+    {
+      "item": "minecraft:sugar",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:golden_tart",
+    "count": 1
+  },
+  "time": 200
+}

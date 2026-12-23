@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/briar_ruin",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:briar_ruin",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 8,
+  "foundation": {
+    "Name": "minecraft:mossy_cobblestone"
+  }
+}

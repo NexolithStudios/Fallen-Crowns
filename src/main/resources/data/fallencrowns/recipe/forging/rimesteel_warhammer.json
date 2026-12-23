@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_warhammer",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:rimesteel_ingot",
+      "count": 5
+    },
+    {
+      "item": "fallencrowns:rime_shard",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:rimesteel_warhammer",
+    "count": 1
+  },
+  "time": 220
+}

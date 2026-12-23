@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB", "BBB"],
+  "key": {
+    "B": {
+      "item": "fallencrowns:briar_bricks"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:briar_brick_wall",
+    "count": 6
+  }
+}

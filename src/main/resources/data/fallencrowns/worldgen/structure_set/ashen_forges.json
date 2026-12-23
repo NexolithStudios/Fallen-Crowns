@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:ashen_forge",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 71040213,
+    "spacing": 24,
+    "separation": 10,
+    "exclusion_zone": {
+      "other_set": "minecraft:nether_complexes",
+      "chunk_count": 6
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_helmet",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:kingsteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:tattered_crest",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:kingsteel_helmet",
+    "count": 1
+  },
+  "time": 160
+}

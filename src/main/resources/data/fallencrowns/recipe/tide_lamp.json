@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [" B ", "BGB", " N "],
+  "key": {
+    "B": {
+      "item": "fallencrowns:tide_bricks"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "N": {
+      "item": "fallencrowns:tidesilver_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:tide_lamp",
+    "count": 4
+  }
+}

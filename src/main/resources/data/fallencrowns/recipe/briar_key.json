@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" M ", " C ", "MM "],
+  "key": {
+    "M": {
+      "item": "fallencrowns:thornsteel_ingot"
+    },
+    "C": {
+      "item": "fallencrowns:crown_shard"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:briar_key",
+    "count": 1
+  }
+}

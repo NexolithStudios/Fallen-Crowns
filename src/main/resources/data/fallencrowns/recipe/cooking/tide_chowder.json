@@ -1,0 +1,26 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:cod",
+      "count": 1
+    },
+    {
+      "item": "minecraft:salmon",
+      "count": 1
+    },
+    {
+      "item": "minecraft:potato",
+      "count": 1
+    },
+    {
+      "item": "minecraft:kelp",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:tide_chowder",
+    "count": 2
+  },
+  "time": 200
+}

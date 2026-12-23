@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fallencrowns:storm_bricks"
+  },
+  "result": {
+    "id": "fallencrowns:chiseled_storm_bricks",
+    "count": 1
+  }
+}

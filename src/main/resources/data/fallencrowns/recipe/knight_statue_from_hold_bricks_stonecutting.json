@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fallencrowns:hold_bricks"
+  },
+  "result": {
+    "id": "fallencrowns:knight_statue",
+    "count": 1
+  }
+}

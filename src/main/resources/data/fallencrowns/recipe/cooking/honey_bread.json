@@ -1,0 +1,18 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat",
+      "count": 3
+    },
+    {
+      "item": "minecraft:honey_bottle",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:honey_bread",
+    "count": 3
+  },
+  "time": 120
+}

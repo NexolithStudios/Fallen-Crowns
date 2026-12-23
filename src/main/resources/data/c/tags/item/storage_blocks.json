@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:storage_blocks/cindersteel",
+    "#c:storage_blocks/kingsteel",
+    "#c:storage_blocks/rimesteel",
+    "#c:storage_blocks/stormsteel",
+    "#c:storage_blocks/sunsteel",
+    "#c:storage_blocks/thornsteel",
+    "#c:storage_blocks/tidesilver",
+    "#c:storage_blocks/voidsteel"
+  ]
+}

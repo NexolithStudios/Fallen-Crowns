@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#fallencrowns:has_structure/sunken_palace",
+  "spawners": [
+    {
+      "type": "fallencrowns:abyssal_angler",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

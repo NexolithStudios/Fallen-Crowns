@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:ember_bricks",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.ashen_forge.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.ashen_forge.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "fallencrowns:ashen_forge"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:crown_fallen"
+}

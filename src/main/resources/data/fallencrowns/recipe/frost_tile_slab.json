@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB"],
+  "key": {
+    "B": {
+      "item": "fallencrowns:frost_tiles"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:frost_tile_slab",
+    "count": 6
+  }
+}

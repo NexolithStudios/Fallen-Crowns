@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["NBN", "BCB", "NBN"],
+  "key": {
+    "N": {
+      "item": "fallencrowns:voidsteel_nugget"
+    },
+    "B": {
+      "item": "fallencrowns:hollow_bricks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:hollow_chest",
+    "count": 1
+  }
+}

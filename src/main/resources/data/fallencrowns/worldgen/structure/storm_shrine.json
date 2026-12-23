@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/storm_shrine",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:storm_shrine",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 20,
+  "foundation": {
+    "Name": "minecraft:stone"
+  }
+}

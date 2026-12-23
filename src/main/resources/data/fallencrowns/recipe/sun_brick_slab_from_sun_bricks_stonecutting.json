@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fallencrowns:sun_bricks"
+  },
+  "result": {
+    "id": "fallencrowns:sun_brick_slab",
+    "count": 2
+  }
+}

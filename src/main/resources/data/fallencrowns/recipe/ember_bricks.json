@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB", "BNB", "BBB"],
+  "key": {
+    "B": {
+      "item": "minecraft:polished_blackstone_bricks"
+    },
+    "N": {
+      "item": "fallencrowns:cindersteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:ember_bricks",
+    "count": 8
+  }
+}

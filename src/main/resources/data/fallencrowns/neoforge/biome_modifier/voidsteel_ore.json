@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#fallencrowns:realm/void",
+  "features": "fallencrowns:voidsteel_ore",
+  "step": "underground_ores"
+}

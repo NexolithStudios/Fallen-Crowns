@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:voidsteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:void_eye",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:voidsteel_staff",
+    "count": 1
+  },
+  "time": 300
+}

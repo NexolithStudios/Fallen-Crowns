@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fallencrowns:tide_bricks"
+  },
+  "result": {
+    "id": "fallencrowns:tide_pillar",
+    "count": 1
+  }
+}

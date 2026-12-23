@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:beef",
+      "count": 1
+    },
+    {
+      "item": "minecraft:carrot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:brown_mushroom",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:hunters_stew",
+    "count": 2
+  },
+  "time": 160
+}

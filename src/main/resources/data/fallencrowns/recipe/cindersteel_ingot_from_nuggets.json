@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["III", "III", "III"],
+  "key": {
+    "I": {
+      "item": "fallencrowns:cindersteel_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:cindersteel_ingot",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["GDG", "KEK", "BBB"],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "K": {
+      "item": "fallencrowns:kingsteel_ingot"
+    },
+    "E": {
+      "item": "fallencrowns:spectral_essence"
+    },
+    "B": {
+      "item": "fallencrowns:hold_bricks"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:awakening_altar",
+    "count": 1
+  }
+}

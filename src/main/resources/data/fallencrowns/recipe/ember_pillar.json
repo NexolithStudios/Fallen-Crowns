@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["B", "B"],
+  "key": {
+    "B": {
+      "item": "fallencrowns:ember_bricks"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:ember_pillar",
+    "count": 2
+  }
+}

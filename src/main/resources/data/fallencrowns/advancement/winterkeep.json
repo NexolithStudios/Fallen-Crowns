@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:frost_bricks",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.winterkeep.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.winterkeep.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "fallencrowns:winterkeep"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:crown_drowned"
+}

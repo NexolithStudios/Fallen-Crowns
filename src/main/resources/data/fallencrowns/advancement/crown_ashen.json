@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:crown_ashen",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.crown_ashen.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.crown_ashen.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_ashen"]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:forgemaster",
+  "rewards": {
+    "experience": 150
+  }
+}

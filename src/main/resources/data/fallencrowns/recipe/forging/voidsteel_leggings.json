@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_leggings",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:voidsteel_ingot",
+      "count": 6
+    },
+    {
+      "item": "fallencrowns:hollow_mask_shard",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:voidsteel_leggings",
+    "count": 1
+  },
+  "time": 300
+}

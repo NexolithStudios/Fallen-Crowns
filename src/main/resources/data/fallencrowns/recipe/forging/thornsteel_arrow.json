@@ -1,0 +1,18 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_arrow",
+      "count": 8
+    },
+    {
+      "item": "fallencrowns:thornsteel_nugget",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:thornsteel_arrow",
+    "count": 8
+  },
+  "time": 60
+}

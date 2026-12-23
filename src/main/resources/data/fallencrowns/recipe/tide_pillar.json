@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["B", "B"],
+  "key": {
+    "B": {
+      "item": "fallencrowns:tide_bricks"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:tide_pillar",
+    "count": 2
+  }
+}

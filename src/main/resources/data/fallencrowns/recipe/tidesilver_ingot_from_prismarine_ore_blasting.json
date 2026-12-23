@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": {
+    "item": "fallencrowns:prismarine_tidesilver_ore"
+  },
+  "result": {
+    "id": "fallencrowns:tidesilver_ingot"
+  }
+}

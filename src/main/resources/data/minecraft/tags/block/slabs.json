@@ -1,0 +1,20 @@
+{
+  "values": [
+    "fallencrowns:briar_brick_slab",
+    "fallencrowns:briar_tile_slab",
+    "fallencrowns:ember_brick_slab",
+    "fallencrowns:ember_tile_slab",
+    "fallencrowns:frost_brick_slab",
+    "fallencrowns:frost_tile_slab",
+    "fallencrowns:hold_brick_slab",
+    "fallencrowns:hold_tile_slab",
+    "fallencrowns:hollow_brick_slab",
+    "fallencrowns:hollow_tile_slab",
+    "fallencrowns:storm_brick_slab",
+    "fallencrowns:storm_tile_slab",
+    "fallencrowns:sun_brick_slab",
+    "fallencrowns:sun_tile_slab",
+    "fallencrowns:tide_brick_slab",
+    "fallencrowns:tide_tile_slab"
+  ]
+}

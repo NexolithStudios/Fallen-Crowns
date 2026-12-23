@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["III", "III", "III"],
+  "key": {
+    "I": {
+      "item": "fallencrowns:raw_sunsteel"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:raw_sunsteel_block",
+    "count": 1
+  }
+}

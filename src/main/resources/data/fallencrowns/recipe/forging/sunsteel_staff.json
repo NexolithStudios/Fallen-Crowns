@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:sunsteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:sun_gem",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:sunsteel_staff",
+    "count": 1
+  },
+  "time": 260
+}

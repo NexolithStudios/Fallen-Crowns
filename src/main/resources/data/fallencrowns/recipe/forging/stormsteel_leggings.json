@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_leggings",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:stormsteel_ingot",
+      "count": 6
+    },
+    {
+      "item": "fallencrowns:gargoyle_stone",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:stormsteel_leggings",
+    "count": 1
+  },
+  "time": 280
+}

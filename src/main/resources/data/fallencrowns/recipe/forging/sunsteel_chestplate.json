@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_chestplate",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:sunsteel_ingot",
+      "count": 7
+    },
+    {
+      "item": "fallencrowns:scarab_shell",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:sunsteel_chestplate",
+    "count": 1
+  },
+  "time": 260
+}

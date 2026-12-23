@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:iron_dagger",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:cindersteel_ingot",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:cinder_fang",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:cindersteel_dagger",
+    "count": 1
+  },
+  "time": 180
+}

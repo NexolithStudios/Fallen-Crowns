@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:crown_storm",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.crown_storm.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.crown_storm.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_storm"]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:storm_valkyrie",
+  "rewards": {
+    "experience": 400
+  }
+}

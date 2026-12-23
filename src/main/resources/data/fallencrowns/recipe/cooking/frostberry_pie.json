@@ -1,0 +1,26 @@
+{
+  "type": "fallencrowns:camp_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries",
+      "count": 4
+    },
+    {
+      "item": "minecraft:sugar",
+      "count": 1
+    },
+    {
+      "item": "minecraft:egg",
+      "count": 1
+    },
+    {
+      "item": "minecraft:snowball",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:frostberry_pie",
+    "count": 2
+  },
+  "time": 160
+}

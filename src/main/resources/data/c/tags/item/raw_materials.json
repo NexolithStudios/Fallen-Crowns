@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:raw_materials/cindersteel",
+    "#c:raw_materials/kingsteel",
+    "#c:raw_materials/rimesteel",
+    "#c:raw_materials/stormsteel",
+    "#c:raw_materials/sunsteel",
+    "#c:raw_materials/thornsteel",
+    "#c:raw_materials/tidesilver",
+    "#c:raw_materials/voidsteel"
+  ]
+}

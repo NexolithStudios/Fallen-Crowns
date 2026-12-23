@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "fallencrowns:cindersteel_ingot",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:molten_core",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:cindersteel_staff",
+    "count": 1
+  },
+  "time": 180
+}

@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:wayfarer_chestplate",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:kingsteel_ingot",
+      "count": 7
+    },
+    {
+      "item": "fallencrowns:tattered_crest",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:kingsteel_chestplate",
+    "count": 1
+  },
+  "time": 160
+}

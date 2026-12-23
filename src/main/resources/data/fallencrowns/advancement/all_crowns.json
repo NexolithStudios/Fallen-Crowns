@@ -1,0 +1,104 @@
+{
+  "display": {
+    "icon": {
+      "id": "fallencrowns:crown_hollow",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.all_crowns.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.all_crowns.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crown_fallen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_fallen"]
+          }
+        ]
+      }
+    },
+    "crown_ashen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_ashen"]
+          }
+        ]
+      }
+    },
+    "crown_drowned": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_drowned"]
+          }
+        ]
+      }
+    },
+    "crown_winter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_winter"]
+          }
+        ]
+      }
+    },
+    "crown_briar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_briar"]
+          }
+        ]
+      }
+    },
+    "crown_sun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_sun"]
+          }
+        ]
+      }
+    },
+    "crown_storm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_storm"]
+          }
+        ]
+      }
+    },
+    "crown_hollow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crown_hollow"]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fallencrowns:crown_hollow",
+  "rewards": {
+    "experience": 1000
+  }
+}

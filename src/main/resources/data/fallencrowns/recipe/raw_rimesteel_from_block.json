@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:raw_rimesteel_block"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:raw_rimesteel",
+    "count": 9
+  }
+}

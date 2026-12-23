@@ -1,7 +1,10 @@
 package com.nexolith.fallencrowns.combat;
 
 import com.nexolith.fallencrowns.FallenCrowns;
+import com.nexolith.fallencrowns.entity.RealmMob;
+import com.nexolith.fallencrowns.net.ModNetwork;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
@@ -14,13 +17,13 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 @EventBusSubscriber(modid = FallenCrowns.MOD_ID)
 public final class Stagger {
+
   private static final int STAGGER_TICKS = 30;
   private static final int POISE_RESET_TICKS = 100;
 
@@ -43,13 +46,6 @@ public final class Stagger {
       )
     );
 
-  public static final DeferredHolder<
-    AttachmentType<?>,
-    AttachmentType<Boolean>
-  > CHARGED_SWING = ATTACHMENTS.register("charged_swing", () ->
-    AttachmentType.builder(() -> false).build()
-  );
-
   private static final DeferredHolder<
     AttachmentType<?>,
     AttachmentType<Poise>
@@ -57,7 +53,7 @@ public final class Stagger {
     AttachmentType.builder(() -> new Poise(0, 0)).build()
   );
 
-  /** Adds poise damage. Staggers the target once it reaches half its max health. */
+  /** Adds poise damage. Staggers the target once its poise is used up. */
   public static void hit(LivingEntity target, float amount) {
     if (
       target.level().isClientSide ||
@@ -70,14 +66,30 @@ public final class Stagger {
     float previous =
       now - poise.lastHit() > POISE_RESET_TICKS ? 0 : poise.damage();
     float total = previous + amount;
+    float limit =
+      target instanceof RealmMob mob
+        ? mob.kind().poise()
+        : target.getMaxHealth() * 0.5F;
 
-    if (total < target.getMaxHealth() * 0.5F) {
+    if (total < limit) {
       target.setData(POISE, new Poise(total, now));
+      if (target instanceof RealmMob mob) mob.setPoiseLost(total / limit);
       return;
     }
+    stagger(target);
+  }
 
-    target.setData(POISE, new Poise(0, now));
-    target.addEffect(new MobEffectInstance(STAGGERED, STAGGER_TICKS));
+  public static void stagger(LivingEntity target) {
+    int ticks =
+      target instanceof RealmMob mob
+        ? mob.kind().staggerTicks()
+        : STAGGER_TICKS;
+    target.setData(POISE, new Poise(0, target.level().getGameTime()));
+    target.addEffect(new MobEffectInstance(STAGGERED, ticks));
+    if (target instanceof RealmMob mob) mob.onStaggered();
+    if (target instanceof ServerPlayer player) {
+      ModNetwork.animate(player, "stagger", 20, false);
+    }
     target
       .level()
       .playSound(
@@ -87,17 +99,6 @@ public final class Stagger {
         SoundSource.PLAYERS,
         1.0F,
         0.7F
-      );
-  }
-
-  // Fires before the attack cooldown resets, so the charge is still readable.
-  @SubscribeEvent
-  static void onAttack(AttackEntityEvent event) {
-    event
-      .getEntity()
-      .setData(
-        CHARGED_SWING,
-        event.getEntity().getAttackStrengthScale(0.5F) > 0.9F
       );
   }
 
@@ -113,6 +114,7 @@ public final class Stagger {
   private record Poise(float damage, long lastHit) {}
 
   private static final class StaggeredEffect extends MobEffect {
+
     private StaggeredEffect() {
       super(MobEffectCategory.HARMFUL, 0xE0B040);
     }

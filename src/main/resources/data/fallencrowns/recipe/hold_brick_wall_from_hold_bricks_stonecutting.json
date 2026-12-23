@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fallencrowns:hold_bricks"
+  },
+  "result": {
+    "id": "fallencrowns:hold_brick_wall",
+    "count": 1
+  }
+}

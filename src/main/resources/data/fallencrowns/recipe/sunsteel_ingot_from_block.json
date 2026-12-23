@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fallencrowns:sunsteel_block"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:sunsteel_ingot",
+    "count": 9
+  }
+}

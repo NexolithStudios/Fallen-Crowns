@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fallencrowns:storm_tiles"
+  },
+  "result": {
+    "id": "fallencrowns:storm_tile_stairs",
+    "count": 1
+  }
+}

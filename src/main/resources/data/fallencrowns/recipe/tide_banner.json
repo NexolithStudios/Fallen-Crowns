@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["WWW", "WNW", " S "],
+  "key": {
+    "W": {
+      "item": "minecraft:cyan_wool"
+    },
+    "N": {
+      "item": "fallencrowns:tidesilver_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:tide_banner",
+    "count": 2
+  }
+}

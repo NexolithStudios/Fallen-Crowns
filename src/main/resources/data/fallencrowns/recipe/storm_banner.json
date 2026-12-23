@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["WWW", "WNW", " S "],
+  "key": {
+    "W": {
+      "item": "minecraft:purple_wool"
+    },
+    "N": {
+      "item": "fallencrowns:stormsteel_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:storm_banner",
+    "count": 2
+  }
+}

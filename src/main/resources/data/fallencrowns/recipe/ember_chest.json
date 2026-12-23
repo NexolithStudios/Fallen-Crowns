@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["NBN", "BCB", "NBN"],
+  "key": {
+    "N": {
+      "item": "fallencrowns:cindersteel_nugget"
+    },
+    "B": {
+      "item": "fallencrowns:ember_bricks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:ember_chest",
+    "count": 1
+  }
+}

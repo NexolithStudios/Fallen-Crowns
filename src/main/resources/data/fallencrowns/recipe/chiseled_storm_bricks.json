@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["S", "S"],
+  "key": {
+    "S": {
+      "item": "fallencrowns:storm_brick_slab"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:chiseled_storm_bricks",
+    "count": 1
+  }
+}

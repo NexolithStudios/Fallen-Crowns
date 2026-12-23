@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["BBB", "BNB", "BBB"],
+  "key": {
+    "B": {
+      "item": "minecraft:prismarine_bricks"
+    },
+    "N": {
+      "item": "fallencrowns:tidesilver_nugget"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:tide_bricks",
+    "count": 8
+  }
+}

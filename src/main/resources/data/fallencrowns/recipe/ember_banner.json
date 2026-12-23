@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["WWW", "WNW", " S "],
+  "key": {
+    "W": {
+      "item": "minecraft:orange_wool"
+    },
+    "N": {
+      "item": "fallencrowns:cindersteel_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:ember_banner",
+    "count": 2
+  }
+}

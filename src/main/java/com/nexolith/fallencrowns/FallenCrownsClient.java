@@ -1,0 +1,184 @@
+package com.nexolith.fallencrowns;
+
+import com.nexolith.fallencrowns.block.entity.ModBlockEntities;
+import com.nexolith.fallencrowns.client.ChargeHud;
+import com.nexolith.fallencrowns.client.Keys;
+import com.nexolith.fallencrowns.client.MagicHud;
+import com.nexolith.fallencrowns.client.PlayerAnimations;
+import com.nexolith.fallencrowns.client.RealmParticle;
+import com.nexolith.fallencrowns.client.StaminaHud;
+import com.nexolith.fallencrowns.client.TargetHud;
+import com.nexolith.fallencrowns.client.render.GeoBlocks;
+import com.nexolith.fallencrowns.client.render.MobRenderer;
+import com.nexolith.fallencrowns.client.render.PedestalRenderer;
+import com.nexolith.fallencrowns.client.render.RealmArrowRenderer;
+import com.nexolith.fallencrowns.client.render.SpellRenderer;
+import com.nexolith.fallencrowns.client.render.TownsfolkRenderer;
+import com.nexolith.fallencrowns.client.screen.AltarScreen;
+import com.nexolith.fallencrowns.client.screen.RealmChestScreen;
+import com.nexolith.fallencrowns.client.screen.StationScreen;
+import com.nexolith.fallencrowns.entity.MobKinds;
+import com.nexolith.fallencrowns.entity.ModEntities;
+import com.nexolith.fallencrowns.item.ModItems;
+import com.nexolith.fallencrowns.item.RealmBowItem;
+import com.nexolith.fallencrowns.item.RealmShieldItem;
+import com.nexolith.fallencrowns.item.WeaponItem;
+import com.nexolith.fallencrowns.menu.ModMenus;
+import com.nexolith.fallencrowns.particle.ModParticles;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+
+@Mod(value = FallenCrowns.MOD_ID, dist = Dist.CLIENT)
+public class FallenCrownsClient {
+  public FallenCrownsClient(IEventBus modBus) {
+    modBus.addListener(FallenCrownsClient::setup);
+    modBus.addListener(FallenCrownsClient::registerLayers);
+    modBus.addListener(FallenCrownsClient::registerRenderers);
+    modBus.addListener(FallenCrownsClient::registerScreens);
+    modBus.addListener(FallenCrownsClient::registerParticles);
+    modBus.addListener(Keys::register);
+  }
+
+  private static void setup(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> {
+      PlayerAnimations.register();
+      ModItems.ITEMS.getEntries().forEach(item ->
+        registerProperties(item.get())
+      );
+    });
+  }
+
+  // These names are what the item models ask for.
+  private static void registerProperties(Item item) {
+    if (
+      item instanceof WeaponItem ||
+      item instanceof RealmBowItem ||
+      item instanceof RealmShieldItem
+    ) {
+      ItemProperties.register(
+        item,
+        FallenCrowns.id("awakened"),
+        (stack, level, holder, seed) -> WeaponItem.isAwakened(stack) ? 1 : 0
+      );
+    }
+    if (item instanceof RealmBowItem) {
+      ItemProperties.register(
+        item,
+        ResourceLocation.withDefaultNamespace("pulling"),
+        (stack, level, holder, seed) ->
+          holder != null && holder.isUsingItem() && holder.getUseItem() == stack
+            ? 1
+            : 0
+      );
+      ItemProperties.register(
+        item,
+        ResourceLocation.withDefaultNamespace("pull"),
+        (stack, level, holder, seed) ->
+          holder == null || holder.getUseItem() != stack
+            ? 0
+            : (stack.getUseDuration(holder) -
+                holder.getUseItemRemainingTicks()) /
+              20F
+      );
+    }
+    if (item instanceof RealmShieldItem) {
+      ItemProperties.register(
+        item,
+        ResourceLocation.withDefaultNamespace("blocking"),
+        (stack, level, holder, seed) ->
+          holder != null && holder.isUsingItem() && holder.getUseItem() == stack
+            ? 1
+            : 0
+      );
+    }
+  }
+
+  private static void registerLayers(RegisterGuiLayersEvent event) {
+    event.registerAbove(
+      VanillaGuiLayers.FOOD_LEVEL,
+      FallenCrowns.id("stamina"),
+      StaminaHud::render
+    );
+    event.registerAbove(
+      VanillaGuiLayers.CROSSHAIR,
+      FallenCrowns.id("charge"),
+      ChargeHud::render
+    );
+    event.registerAbove(
+      VanillaGuiLayers.CROSSHAIR,
+      FallenCrowns.id("target"),
+      TargetHud::render
+    );
+    event.registerAbove(
+      VanillaGuiLayers.HOTBAR,
+      FallenCrowns.id("magic"),
+      MagicHud::render
+    );
+  }
+
+  private static void registerRenderers(
+    EntityRenderersEvent.RegisterRenderers event
+  ) {
+    MobKinds.all().forEach(kind ->
+      event.registerEntityRenderer(ModEntities.mob(kind.id), context ->
+        new MobRenderer(context, kind)
+      )
+    );
+    ModEntities.TOWNSFOLK.forEach((role, type) ->
+      event.registerEntityRenderer(type.get(), context ->
+        new TownsfolkRenderer(context, role)
+      )
+    );
+    event.registerEntityRenderer(ModEntities.SPELL.get(), SpellRenderer::new);
+    event.registerEntityRenderer(
+      ModEntities.ARROW.get(),
+      RealmArrowRenderer::new
+    );
+    event.registerEntityRenderer(
+      ModEntities.FIRE_BOMB.get(),
+      ThrownItemRenderer::new
+    );
+
+    event.registerBlockEntityRenderer(ModBlockEntities.ALTAR.get(), context ->
+      GeoBlocks.altar()
+    );
+    event.registerBlockEntityRenderer(ModBlockEntities.CHEST.get(), context ->
+      GeoBlocks.chest()
+    );
+    event.registerBlockEntityRenderer(ModBlockEntities.GATE.get(), context ->
+      GeoBlocks.gate()
+    );
+    event.registerBlockEntityRenderer(ModBlockEntities.SPIKES.get(), context ->
+      GeoBlocks.spikes()
+    );
+    event.registerBlockEntityRenderer(
+      ModBlockEntities.PEDESTAL.get(),
+      PedestalRenderer::new
+    );
+  }
+
+  private static void registerScreens(RegisterMenuScreensEvent event) {
+    event.register(ModMenus.STATION.get(), StationScreen::new);
+    event.register(ModMenus.ALTAR.get(), AltarScreen::new);
+    event.register(ModMenus.CHEST.get(), RealmChestScreen::new);
+  }
+
+  private static void registerParticles(RegisterParticleProvidersEvent event) {
+    ModParticles.ALL.forEach((name, type) ->
+      event.registerSpriteSet(type.get(), sprites ->
+        RealmParticle.provider(name, sprites)
+      )
+    );
+  }
+}

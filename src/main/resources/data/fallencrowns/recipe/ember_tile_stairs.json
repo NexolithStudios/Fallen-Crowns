@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["B  ", "BB ", "BBB"],
+  "key": {
+    "B": {
+      "item": "fallencrowns:ember_tiles"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:ember_tile_stairs",
+    "count": 4
+  }
+}

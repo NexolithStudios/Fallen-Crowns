@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fallencrowns:frost_bricks"
+  },
+  "result": {
+    "id": "fallencrowns:frost_brick_wall",
+    "count": 1
+  }
+}
