@@ -1,0 +1,43 @@
+{
+  "type": "fallencrowns:arch",
+  "config": {
+    "block": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:sandstone"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:smooth_sandstone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:cut_sandstone"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "width": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 6,
+      "max_inclusive": 11
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 8,
+      "max_inclusive": 17
+    },
+    "thickness": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 3
+    }
+  }
+}

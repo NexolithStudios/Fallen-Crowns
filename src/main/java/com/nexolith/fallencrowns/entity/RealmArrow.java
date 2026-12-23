@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /** The nine metal arrows. */
@@ -18,6 +19,10 @@ public class RealmArrow extends AbstractArrow {
 
   private static final EntityDataAccessor<Integer> REALM =
     SynchedEntityData.defineId(RealmArrow.class, EntityDataSerializers.INT);
+
+  private static final int RAIN_LIES_FOR = 30;
+
+  private boolean falls;
 
   public RealmArrow(EntityType<? extends RealmArrow> type, Level level) {
     super(type, level);
@@ -34,6 +39,29 @@ public class RealmArrow extends AbstractArrow {
     if (realm == null) return;
     entityData.set(REALM, realm.ordinal());
     setBaseDamage(2.5 + realm.tier() * 0.4);
+  }
+
+  /** One of many that fall from the sky. Nobody gets to keep them. */
+  public static RealmArrow rain(LivingEntity owner, @Nullable Realm realm) {
+    String metal = realm == null ? "iron" : realm.metal;
+    ItemStack ammo = new ItemStack(ModItems.get(metal + "_arrow"));
+    RealmArrow arrow = new RealmArrow(owner.level(), owner, ammo, null, realm);
+    arrow.pickup = Pickup.CREATIVE_ONLY;
+    arrow.falls = true;
+    return arrow;
+  }
+
+  @Override
+  public void tick() {
+    super.tick();
+    if (falls && inGroundTime > RAIN_LIES_FOR) discard();
+  }
+
+  // Every one of them counts, however close together they come down.
+  @Override
+  protected void onHitEntity(EntityHitResult hit) {
+    if (falls) hit.getEntity().invulnerableTime = 0;
+    super.onHitEntity(hit);
   }
 
   @Nullable

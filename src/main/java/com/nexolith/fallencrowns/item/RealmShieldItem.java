@@ -4,6 +4,8 @@ import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.combat.Stagger;
 import com.nexolith.fallencrowns.net.ModNetwork;
+import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.skill.Skill;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -11,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.TooltipFlag;
@@ -41,7 +44,8 @@ public class RealmShieldItem extends ShieldItem {
       !event.getBlocked() ||
       !(event.getEntity() instanceof ServerPlayer player) ||
       !(player.getUseItem().getItem() instanceof RealmShieldItem shield) ||
-      player.getTicksUsingItem() > PARRY_TICKS
+      player.getTicksUsingItem() >
+        PARRY_TICKS * (1 + Heroes.percent(player, Skill.QUICK_GUARD))
     ) return;
 
     event.setShieldDamage(0);
@@ -60,6 +64,13 @@ public class RealmShieldItem extends ShieldItem {
       event.getDamageSource().getDirectEntity() instanceof LivingEntity attacker
     ) {
       Stagger.hit(attacker, attacker.getMaxHealth() > 100 ? 45 : 1000);
+      float back = Heroes.percent(player, Skill.RIPOSTE);
+      if (back > 0) {
+        attacker.hurt(
+          player.damageSources().playerAttack(player),
+          back * (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE)
+        );
+      }
       if (shield.realm != null) {
         boolean awakened = WeaponItem.isAwakened(player.getUseItem());
         shield.realm.strike(attacker, awakened ? 3 : 1);

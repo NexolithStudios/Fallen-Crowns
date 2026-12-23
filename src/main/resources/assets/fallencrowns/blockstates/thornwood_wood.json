@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "fallencrowns:block/thornwood_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "fallencrowns:block/thornwood_wood"
+    },
+    "axis=z": {
+      "model": "fallencrowns:block/thornwood_wood_horizontal",
+      "x": 90
+    }
+  }
+}

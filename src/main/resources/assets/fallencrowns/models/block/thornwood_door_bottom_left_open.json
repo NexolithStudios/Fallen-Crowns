@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "fallencrowns:block/thornwood_door_bottom",
+    "top": "fallencrowns:block/thornwood_door_top"
+  }
+}

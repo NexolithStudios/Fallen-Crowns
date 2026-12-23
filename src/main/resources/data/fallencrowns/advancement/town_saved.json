@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:crownrest",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:hold_banner",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.town_saved.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.town_saved.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

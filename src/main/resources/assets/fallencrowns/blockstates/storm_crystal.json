@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "fallencrowns:block/storm_crystal",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "fallencrowns:block/storm_crystal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "fallencrowns:block/storm_crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "fallencrowns:block/storm_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "fallencrowns:block/storm_crystal"
+    },
+    "facing=west": {
+      "model": "fallencrowns:block/storm_crystal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

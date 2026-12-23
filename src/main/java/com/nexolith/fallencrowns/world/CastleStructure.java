@@ -56,6 +56,9 @@ public class CastleStructure extends Structure {
           Codec.intRange(0, SPOTS - 1)
             .optionalFieldOf("level", SPOTS / 2)
             .forGetter(castle -> castle.level),
+          Codec.intRange(0, 40)
+            .optionalFieldOf("cellar", 0)
+            .forGetter(castle -> castle.cellar),
           BlockState.CODEC.fieldOf("foundation").forGetter(
             castle -> castle.foundation
           ),
@@ -71,6 +74,7 @@ public class CastleStructure extends Structure {
   private final int height; // above the ground, or from zero without it
   private final int maxSlope;
   private final int level; // 0 is the lowest spot, 8 the highest
+  private final int cellar; // how many layers lie under the ground
   private final BlockState foundation;
   private final int foundationDepth;
 
@@ -81,6 +85,7 @@ public class CastleStructure extends Structure {
     int height,
     int maxSlope,
     int level,
+    int cellar,
     BlockState foundation,
     int foundationDepth
   ) {
@@ -90,6 +95,7 @@ public class CastleStructure extends Structure {
     this.height = height;
     this.maxSlope = maxSlope;
     this.level = level;
+    this.cellar = cellar;
     this.foundation = foundation;
     this.foundationDepth = foundationDepth;
   }
@@ -112,6 +118,9 @@ public class CastleStructure extends Structure {
       Vec3i size = castle.getSize(templates, rotation);
       int[] heights = heights(context, ground.get(), middle, size);
       if (heights[SPOTS - 1] - heights[0] > maxSlope) return Optional.empty();
+      // Between the islands of the end there is no ground at all.
+      int bottom = context.heightAccessor().getMinBuildHeight();
+      if (heights[0] <= bottom + 8) return Optional.empty();
       y += heights[level];
       // Anything lower would be flooded.
       if (ground.get() == Heightmap.Types.WORLD_SURFACE_WG) {
@@ -122,7 +131,7 @@ public class CastleStructure extends Structure {
     BlockPos center = castle
       .getBoundingBox(templates, BlockPos.ZERO, rotation)
       .getCenter();
-    int floor = castle.getGroundLevelDelta();
+    int floor = castle.getGroundLevelDelta() + cellar;
     BlockPos corner = new BlockPos(
       middle.getX() - center.getX(),
       y - floor,

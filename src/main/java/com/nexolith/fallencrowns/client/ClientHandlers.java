@@ -3,11 +3,14 @@ package com.nexolith.fallencrowns.client;
 import com.nexolith.fallencrowns.client.cutscene.CutsceneClient;
 import com.nexolith.fallencrowns.client.screen.DialogueScreen;
 import com.nexolith.fallencrowns.client.screen.QuestScreen;
+import com.nexolith.fallencrowns.client.screen.WaystoneScreen;
 import com.nexolith.fallencrowns.net.AnimatePayload;
 import com.nexolith.fallencrowns.net.CutscenePayload;
 import com.nexolith.fallencrowns.net.DialoguePayload;
+import com.nexolith.fallencrowns.net.PlacePayload;
 import com.nexolith.fallencrowns.net.QuestsPayload;
 import com.nexolith.fallencrowns.net.ToastPayload;
+import com.nexolith.fallencrowns.net.WaystonesPayload;
 import com.nexolith.fallencrowns.quest.Townsfolk;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -38,6 +41,14 @@ public final class ClientHandlers {
     if (mc.level.getEntity(payload.entityId()) instanceof Townsfolk folk) {
       mc.setScreen(new DialogueScreen(folk, payload));
     }
+  }
+
+  public static void waystones(WaystonesPayload payload) {
+    Minecraft.getInstance().setScreen(new WaystoneScreen(payload.here()));
+  }
+
+  public static void place(PlacePayload payload) {
+    HeroHud.discover(payload);
   }
 
   public static void toast(ToastPayload payload) {

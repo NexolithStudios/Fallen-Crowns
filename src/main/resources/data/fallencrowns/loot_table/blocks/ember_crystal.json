@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "predicates": {
+                      "minecraft:enchantments": [
+                        {
+                          "enchantments": "minecraft:silk_touch",
+                          "levels": {
+                            "min": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "name": "fallencrowns:ember_crystal"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:table_bonus",
+                  "chances": [0.2, 0.28, 0.36, 0.45],
+                  "enchantment": "minecraft:fortune"
+                }
+              ],
+              "name": "fallencrowns:awakening_dust"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "fallencrowns:blocks/ember_crystal"
+}

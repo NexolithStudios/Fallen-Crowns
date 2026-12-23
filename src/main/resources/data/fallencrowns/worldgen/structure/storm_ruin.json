@@ -1,0 +1,14 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/storm_ruin",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:storm_ruin",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 22,
+  "level": 6,
+  "foundation": {
+    "Name": "minecraft:stone"
+  }
+}

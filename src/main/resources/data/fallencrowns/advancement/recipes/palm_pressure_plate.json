@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fallencrowns:palm_planks"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fallencrowns:palm_pressure_plate"
+      }
+    }
+  },
+  "requirements": [["has_the_recipe", "has_item"]],
+  "rewards": {
+    "recipes": ["fallencrowns:palm_pressure_plate"]
+  }
+}

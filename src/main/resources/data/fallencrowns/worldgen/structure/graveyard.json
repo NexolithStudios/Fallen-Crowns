@@ -1,0 +1,32 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/graveyard",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "fallencrowns:hold_soldier",
+          "weight": 8,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "fallencrowns:hold_hexer",
+          "weight": 3,
+          "minCount": 1,
+          "maxCount": 2
+        }
+      ]
+    }
+  },
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:graveyard",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 7,
+  "cellar": 8,
+  "foundation": {
+    "Name": "minecraft:dirt"
+  }
+}

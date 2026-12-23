@@ -1,0 +1,18 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/snow_inn",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:snow_inn",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 9,
+  "foundation": {
+    "Name": "minecraft:cobblestone"
+  }
+}

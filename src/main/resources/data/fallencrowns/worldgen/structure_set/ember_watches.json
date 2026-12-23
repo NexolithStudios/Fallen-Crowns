@@ -1,0 +1,24 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:ember_watch",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "fallencrowns:spaced",
+    "salt": 71040223,
+    "spacing": 13,
+    "separation": 5,
+    "away_from": [
+      {
+        "set": "fallencrowns:ashen_forges",
+        "chunks": 8
+      },
+      {
+        "set": "minecraft:nether_complexes",
+        "chunks": 6
+      }
+    ]
+  }
+}

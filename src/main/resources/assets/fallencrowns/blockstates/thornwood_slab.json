@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fallencrowns:block/thornwood_slab"
+    },
+    "type=double": {
+      "model": "fallencrowns:block/thornwood_planks"
+    },
+    "type=top": {
+      "model": "fallencrowns:block/thornwood_slab_top"
+    }
+  }
+}

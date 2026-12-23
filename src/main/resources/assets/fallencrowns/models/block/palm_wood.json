@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fallencrowns:block/palm_log",
+    "side": "fallencrowns:block/palm_log"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/wizard_tower",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:wizard_tower",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 12,
+  "foundation": {
+    "Name": "minecraft:stone_bricks"
+  }
+}

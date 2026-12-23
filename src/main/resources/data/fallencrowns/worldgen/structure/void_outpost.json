@@ -1,0 +1,14 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/void_outpost",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:void_outpost",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 14,
+  "foundation": {
+    "Name": "minecraft:end_stone"
+  },
+  "foundation_depth": 8
+}

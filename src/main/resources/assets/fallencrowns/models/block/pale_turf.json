@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "fallencrowns:block/pale_soil",
+    "side": "fallencrowns:block/pale_turf_side",
+    "top": "fallencrowns:block/pale_turf_top"
+  }
+}

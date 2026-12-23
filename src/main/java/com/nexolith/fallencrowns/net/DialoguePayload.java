@@ -6,12 +6,16 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/** Server to client: open the talk screen. */
+/**
+ * Server to client: open the talk screen. Special is what only this one can
+ * offer: a bed at the inn, or a fight for the town.
+ */
 public record DialoguePayload(
   int entityId,
   String role,
   int quest,
-  int state
+  int state,
+  boolean special
 ) implements CustomPacketPayload {
   public static final Type<DialoguePayload> TYPE = new Type<>(
     FallenCrowns.id("dialogue")
@@ -27,6 +31,8 @@ public record DialoguePayload(
       DialoguePayload::quest,
       ByteBufCodecs.VAR_INT,
       DialoguePayload::state,
+      ByteBufCodecs.BOOL,
+      DialoguePayload::special,
       DialoguePayload::new
     );
 

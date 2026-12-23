@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "fallencrowns:palm_planks"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:palm_button",
+    "count": 1
+  }
+}

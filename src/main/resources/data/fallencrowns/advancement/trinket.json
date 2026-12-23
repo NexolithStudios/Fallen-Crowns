@@ -1,0 +1,59 @@
+{
+  "parent": "fallencrowns:root",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:hold_ring",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.trinket.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.trinket.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fallencrowns:wayfarer_ring",
+              "fallencrowns:wayfarer_amulet",
+              "fallencrowns:wayfarer_cloak",
+              "fallencrowns:hold_ring",
+              "fallencrowns:hold_amulet",
+              "fallencrowns:hold_cloak",
+              "fallencrowns:ember_ring",
+              "fallencrowns:ember_amulet",
+              "fallencrowns:ember_cloak",
+              "fallencrowns:tide_ring",
+              "fallencrowns:tide_amulet",
+              "fallencrowns:tide_cloak",
+              "fallencrowns:frost_ring",
+              "fallencrowns:frost_amulet",
+              "fallencrowns:frost_cloak",
+              "fallencrowns:briar_ring",
+              "fallencrowns:briar_amulet",
+              "fallencrowns:briar_cloak",
+              "fallencrowns:sun_ring",
+              "fallencrowns:sun_amulet",
+              "fallencrowns:sun_cloak",
+              "fallencrowns:storm_ring",
+              "fallencrowns:storm_amulet",
+              "fallencrowns:storm_cloak",
+              "fallencrowns:void_ring",
+              "fallencrowns:void_amulet",
+              "fallencrowns:void_cloak"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

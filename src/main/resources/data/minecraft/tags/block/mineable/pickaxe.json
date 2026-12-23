@@ -44,6 +44,7 @@
     "fallencrowns:ember_brick_stairs",
     "fallencrowns:ember_brick_wall",
     "fallencrowns:ember_bricks",
+    "fallencrowns:ember_crystal",
     "fallencrowns:ember_lamp",
     "fallencrowns:ember_pillar",
     "fallencrowns:ember_tile_slab",
@@ -53,6 +54,7 @@
     "fallencrowns:frost_brick_stairs",
     "fallencrowns:frost_brick_wall",
     "fallencrowns:frost_bricks",
+    "fallencrowns:frost_crystal",
     "fallencrowns:frost_lamp",
     "fallencrowns:frost_pillar",
     "fallencrowns:frost_tile_slab",
@@ -104,6 +106,7 @@
     "fallencrowns:storm_brick_stairs",
     "fallencrowns:storm_brick_wall",
     "fallencrowns:storm_bricks",
+    "fallencrowns:storm_crystal",
     "fallencrowns:storm_lamp",
     "fallencrowns:storm_pillar",
     "fallencrowns:storm_tile_slab",
@@ -135,7 +138,9 @@
     "fallencrowns:tide_tiles",
     "fallencrowns:tidesilver_block",
     "fallencrowns:tidesilver_ore",
+    "fallencrowns:void_crystal",
     "fallencrowns:voidsteel_block",
-    "fallencrowns:voidsteel_ore"
+    "fallencrowns:voidsteel_ore",
+    "fallencrowns:waystone"
   ]
 }

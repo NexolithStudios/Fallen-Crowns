@@ -3,6 +3,7 @@ package com.nexolith.fallencrowns.item;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.magic.Casting;
 import com.nexolith.fallencrowns.magic.Spell;
+import com.nexolith.fallencrowns.skill.SkillEffects;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -56,7 +57,9 @@ public class TomeItem extends GeoMagicItem {
     ) return InteractionResultHolder.pass(stack);
 
     playCast(caster, stack);
-    player.getCooldowns().addCooldown(this, spell.cooldown);
+    player
+      .getCooldowns()
+      .addCooldown(this, SkillEffects.recharge(player, spell.cooldown));
     return InteractionResultHolder.consume(stack);
   }
 

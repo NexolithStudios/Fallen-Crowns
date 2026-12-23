@@ -157,6 +157,16 @@ public final class ModEffects {
         Operation.ADD_MULTIPLIED_TOTAL
       )
     );
+  /** A night in a real bed: you learn faster. See Heroes. */
+  public static final DeferredHolder<MobEffect, MobEffect> RESTED =
+    EFFECTS.register("rested", () ->
+      new TickEffect(MobEffectCategory.BENEFICIAL, 0xF2C879, entity -> {})
+    );
+  /** Staves and tomes recharge at once. See SkillEffects. */
+  public static final DeferredHolder<MobEffect, MobEffect> OVERLOAD =
+    EFFECTS.register("overload", () ->
+      new TickEffect(MobEffectCategory.BENEFICIAL, 0x6BD8EC, entity -> {})
+    );
   /** Spells only do half damage. See SpellEntity. */
   public static final DeferredHolder<MobEffect, MobEffect> WARDED =
     EFFECTS.register("warded", () ->

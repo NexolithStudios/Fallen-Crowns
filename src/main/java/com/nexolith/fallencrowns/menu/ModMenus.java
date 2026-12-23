@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -31,6 +32,11 @@ public final class ModMenus {
   > CHEST = MENUS.register("realm_chest", () ->
     IMenuTypeExtension.create(RealmChestMenu::new)
   );
+
+  public static final DeferredHolder<MenuType<?>, MenuType<HeroMenu>> HERO =
+    MENUS.register("hero", () ->
+      new MenuType<>(HeroMenu::new, FeatureFlags.DEFAULT_FLAGS)
+    );
 
   /** The player's 36 slots, three rows and the hotbar. */
   static void addInventory(Consumer<Slot> add, Inventory inventory, int top) {

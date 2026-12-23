@@ -192,6 +192,26 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:void_ring",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:void_amulet",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:void_cloak",
+          "weight": 3
+        }
+      ]
     }
   ]
 }

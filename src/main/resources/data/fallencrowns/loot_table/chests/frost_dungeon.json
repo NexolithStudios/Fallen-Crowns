@@ -1,0 +1,320 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:crown_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 7,
+                "max": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_ingot",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 7
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:raw_rimesteel",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 6,
+                "max": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:awakening_dust",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:wraith_silk",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rime_shard",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_sword",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_dagger",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_spear",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_battleaxe",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_warhammer",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_greatsword",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_bow",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_shield",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_tome",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:rimesteel_boots"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.55
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:healing_flask",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:stamina_tonic",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:warding_potion",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:purifying_draught",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:recall_scroll",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:fire_bomb",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:crown_shard"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.18
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:frost_ring",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:frost_amulet",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:frost_cloak",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:sealed_relic",
+          "weight": 2
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.45
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "fallencrowns:block/pale_log",
+    "side": "fallencrowns:block/pale_log"
+  }
+}

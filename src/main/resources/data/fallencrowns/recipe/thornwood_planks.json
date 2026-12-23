@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "fallencrowns:thornwood_logs"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:thornwood_planks",
+    "count": 4
+  }
+}

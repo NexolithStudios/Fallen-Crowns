@@ -67,6 +67,19 @@ public final class ModBlocks {
     "quest_board",
     () -> new QuestBoardBlock(wood().noOcclusion())
   );
+  public static final DeferredBlock<WaystoneBlock> WAYSTONE = add(
+    "waystone",
+    () ->
+      new WaystoneBlock(
+        stone()
+          .strength(3.5F, 1200)
+          .requiresCorrectToolForDrops()
+          .lightLevel(state ->
+            state.getValue(BlockStateProperties.LIT) ? 12 : 0
+          )
+          .noOcclusion()
+      )
+  );
   public static final DeferredBlock<DecorBlock> ARCANE_LECTERN = decor(
     "arcane_lectern",
     wood().lightLevel(state -> 6),
@@ -256,7 +269,7 @@ public final class ModBlocks {
     );
   }
 
-  private static <B extends Block> DeferredBlock<B> add(
+  static <B extends Block> DeferredBlock<B> add(
     String name,
     Supplier<B> block
   ) {

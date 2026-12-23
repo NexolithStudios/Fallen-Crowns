@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=north,lit=false": { "model": "fallencrowns:block/waystone" },
+    "facing=north,lit=true": { "model": "fallencrowns:block/waystone_lit" },
+    "facing=east,lit=false": {
+      "model": "fallencrowns:block/waystone",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "fallencrowns:block/waystone_lit",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "fallencrowns:block/waystone",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "fallencrowns:block/waystone_lit",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "fallencrowns:block/waystone",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "fallencrowns:block/waystone_lit",
+      "y": 270
+    }
+  }
+}

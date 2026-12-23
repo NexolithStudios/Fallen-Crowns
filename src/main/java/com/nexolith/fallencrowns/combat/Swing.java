@@ -4,8 +4,12 @@ import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.client.SwingClient;
 import com.nexolith.fallencrowns.item.WeaponItem;
+import com.nexolith.fallencrowns.loot.Bonus;
+import com.nexolith.fallencrowns.loot.Gear;
 import com.nexolith.fallencrowns.magic.Spell;
 import com.nexolith.fallencrowns.magic.SpellEntity;
+import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.skill.Skill;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -94,6 +98,17 @@ public final class Swing {
     return move == Move.SHIELD_BASH
       ? player.getUseItem().getItem() instanceof ShieldItem
       : player.getMainHandItem().getItem() instanceof MeleeWeapon;
+  }
+
+  /** Starts a move that no click asked for, on every screen. */
+  public static boolean force(ServerPlayer player, Move move) {
+    if (!canFight(player, move) || active(player) == move) return false;
+    begin(player, move);
+    PacketDistributor.sendToPlayersTrackingEntityAndSelf(
+      player,
+      new Payload(player.getId(), move)
+    );
+    return true;
   }
 
   public static void begin(Player player, Move move) {
@@ -198,7 +213,7 @@ public final class Swing {
         : strike(player, target, move);
     if (!landed) return;
 
-    Stagger.hit(target, move.poise);
+    Stagger.hit(target, move.poise * poise(player, move));
     if (move == Move.HAMMER_SLAM) {
       target.push(0, 0.45, 0);
       target.hurtMarked = true;
@@ -207,8 +222,17 @@ public final class Swing {
     player.causeFoodExhaustion(0.1F);
   }
 
+  private static float poise(Player player, Move move) {
+    return move == Move.SHIELD_BASH
+      ? 1 + Heroes.of(player).rank(Skill.SHIELD_MASTER) * 0.2F
+      : 1 +
+          Heroes.percent(player, Skill.HEAVY_HAND) +
+          Gear.percent(player, Bonus.CRUSHING);
+  }
+
   private static boolean bash(ServerPlayer player, LivingEntity target) {
-    if (!target.hurt(player.damageSources().playerAttack(player), 3)) {
+    float damage = 3 + Heroes.bonus(player, Skill.SHIELD_MASTER);
+    if (!target.hurt(player.damageSources().playerAttack(player), damage)) {
       return false;
     }
     knockBack(player, target, 1);

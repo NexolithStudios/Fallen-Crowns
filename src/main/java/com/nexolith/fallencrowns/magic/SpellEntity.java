@@ -6,6 +6,8 @@ import com.nexolith.fallencrowns.entity.ModEntities;
 import com.nexolith.fallencrowns.entity.RealmMob;
 import com.nexolith.fallencrowns.magic.Spell.Kind;
 import com.nexolith.fallencrowns.particle.ModParticles;
+import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.skill.Skill;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -15,6 +17,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -62,6 +65,8 @@ public class SpellEntity extends Entity implements GeoEntity {
     SynchedEntityData.defineId(SpellEntity.class, EntityDataSerializers.INT);
   private static final EntityDataAccessor<Integer> PHASE =
     SynchedEntityData.defineId(SpellEntity.class, EntityDataSerializers.INT);
+  private static final EntityDataAccessor<Float> SIZE =
+    SynchedEntityData.defineId(SpellEntity.class, EntityDataSerializers.FLOAT);
 
   private final AnimatableInstanceCache cache =
     GeckoLibUtil.createInstanceCache(this);
@@ -79,12 +84,10 @@ public class SpellEntity extends Entity implements GeoEntity {
   // The server never uses negative numbers, so these can't get mixed up.
   private static int nextPropId = -1000;
 
-  /** Only props are bigger or smaller than usual. */
-  public float size = 1;
-
   private int propTicks;
   private double floor; // where a meteor comes down
   private float damage;
+  private float longer = 1; // how long its effects last
   private int phaseAge;
 
   public SpellEntity(EntityType<? extends SpellEntity> type, Level level) {
@@ -182,7 +185,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     prop.setYRot(yaw);
     prop.yRotO = yaw;
     prop.setId(nextPropId());
-    prop.size = size;
+    prop.entityData.set(SIZE, size);
     prop.propTicks = ticks;
     prop.noCulling = true;
     prop.refreshDimensions();
@@ -226,7 +229,15 @@ public class SpellEntity extends Entity implements GeoEntity {
     effect.damage = damage;
     effect.setPos(at);
     if (owner != null) effect.setYRot(owner.getYRot());
+    if (owner instanceof ServerPlayer player) effect.learnFrom(player);
     return effect;
+  }
+
+  private void learnFrom(ServerPlayer caster) {
+    longer += Heroes.percent(caster, Skill.LINGERING);
+    if (damage > 0 && spell().kind != Kind.BOLT) {
+      entityData.set(SIZE, 1 + Heroes.percent(caster, Skill.WIDE_MAGIC));
+    }
   }
 
   private void spawn() {
@@ -246,6 +257,14 @@ public class SpellEntity extends Entity implements GeoEntity {
     return Spell.values()[entityData.get(SPELL)];
   }
 
+  public float size() {
+    return entityData.get(SIZE);
+  }
+
+  private float reach() {
+    return spell().reach * size();
+  }
+
   public Realm realm() {
     return Realm.byIndex(entityData.get(REALM));
   }
@@ -261,6 +280,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     builder.define(SPELL, 0);
     builder.define(REALM, 0);
     builder.define(PHASE, START);
+    builder.define(SIZE, 1F);
   }
 
   @Override
@@ -326,7 +346,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     switch (spell.kind) {
       case BOLT -> bolt();
       case BURST -> {
-        if (phase == END && phaseAge == 2) burst(spell.reach, damage, 0.35);
+        if (phase == END && phaseAge == 2) burst(reach(), damage, 0.35);
       }
       case FIELD -> field(phase);
       case METEOR -> meteor(phase);
@@ -388,7 +408,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     if (hit != null && hit.getEntity() instanceof LivingEntity target) {
       alreadyHit.add(target.getId());
       boolean landed = harm(target, damage);
-      if (landed) realm().strike(target, 1);
+      if (landed) realm().strike(target, 1, longer);
       if (!spell().pierces()) {
         land(target.getBoundingBox().getCenter());
         return;
@@ -408,7 +428,7 @@ public class SpellEntity extends Entity implements GeoEntity {
   private void burst(float radius, float amount, double lift) {
     for (LivingEntity target : around(radius)) {
       if (!harm(target, amount)) continue;
-      realm().strike(target, 2);
+      realm().strike(target, 2, longer);
       target.push(0, lift, 0);
       target.hurtMarked = true;
     }
@@ -418,10 +438,10 @@ public class SpellEntity extends Entity implements GeoEntity {
 
   private void field(int phase) {
     if (phase != MIDDLE || phaseAge % 10 != 1) return;
-    for (LivingEntity target : around(spell().reach)) {
-      if (harm(target, damage)) realm().strike(target, 1);
+    for (LivingEntity target : around(reach())) {
+      if (harm(target, damage)) realm().strike(target, 1, longer);
     }
-    sparks(10, spell().reach * 0.5);
+    sparks(10, reach() * 0.5);
   }
 
   private void meteor(int phase) {
@@ -432,7 +452,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     setPos(getX(), floor, getZ());
     setDeltaMovement(Vec3.ZERO);
     setPhase(END);
-    burst(spell().reach, damage, 0.5);
+    burst(reach(), damage, 0.5);
   }
 
   private void wave(int phase) {
@@ -442,11 +462,11 @@ public class SpellEntity extends Entity implements GeoEntity {
     }
     Vec3 way = Vec3.directionFromRotation(0, getYRot()).scale(0.42);
     setDeltaMovement(way);
-    for (LivingEntity target : around(spell().reach)) {
+    for (LivingEntity target : around(reach())) {
       target.push(way.x * 0.7, 0.05, way.z * 0.7);
       target.hurtMarked = true;
       if (alreadyHit.add(target.getId()) && harm(target, damage)) {
-        realm().strike(target, 2);
+        realm().strike(target, 2, longer);
       }
     }
     sparks(4, 1);
@@ -458,7 +478,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     int hit = spell() == Spell.ABYSS_TENTACLE ? 15 : 13;
     int beat = phaseAge % length;
     if (beat == 1) {
-      around(spell().reach + 1)
+      around(reach() + 1)
         .stream()
         .findFirst()
         .ifPresent(target -> {
@@ -466,12 +486,12 @@ public class SpellEntity extends Entity implements GeoEntity {
           setYRot((float) (Mth.atan2(-way.x, way.z) * Mth.RAD_TO_DEG));
         });
     }
-    if (beat == hit) burst(spell().reach, damage, 0.3);
+    if (beat == hit) burst(reach(), damage, 0.3);
   }
 
   private void tomb(int phase) {
     if (phase == START && phaseAge == spell().startTicks / 2) {
-      List<LivingEntity> caught = around(spell().reach);
+      List<LivingEntity> caught = around(reach());
       if (spell() == Spell.ICE_TOMB && !caught.isEmpty()) {
         held = caught.getFirst();
         setPos(held.position());
@@ -479,20 +499,20 @@ public class SpellEntity extends Entity implements GeoEntity {
       int ticks = spell().startTicks + spell().middleTicks;
       for (LivingEntity target : caught) {
         target.addEffect(new MobEffectInstance(ModEffects.ROOTED, ticks));
-        realm().strike(target, 1);
+        realm().strike(target, 1, longer);
       }
     }
     if (phase == MIDDLE && phaseAge % 20 == 0 && spell() == Spell.ROOT_SNARE) {
-      for (LivingEntity target : around(spell().reach)) {
+      for (LivingEntity target : around(reach())) {
         harm(target, damage * 0.3F);
       }
     }
-    if (phase == END && phaseAge == 1) burst(spell().reach, damage, 0.1);
+    if (phase == END && phaseAge == 1) burst(reach(), damage, 0.1);
   }
 
   private void bloom(int phase) {
     if (phase != MIDDLE || phaseAge % 20 != 1) return;
-    float radius = spell().reach;
+    float radius = reach();
     level()
       .getEntitiesOfClass(
         LivingEntity.class,
@@ -505,10 +525,10 @@ public class SpellEntity extends Entity implements GeoEntity {
 
   private void vortex(int phase) {
     if (phase != MIDDLE) return;
-    pull(spell().reach, 0.09);
+    pull(reach(), 0.09);
     if (phaseAge % 10 == 0) {
       for (LivingEntity target : around(2.2F)) {
-        if (harm(target, damage)) realm().strike(target, 1);
+        if (harm(target, damage)) realm().strike(target, 1, longer);
       }
     }
     sparks(4, 1.5);
@@ -518,9 +538,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     if (phase != MIDDLE || phaseAge % 40 != 14) return;
     List<LivingEntity> below = level.getEntitiesOfClass(
       LivingEntity.class,
-      getBoundingBox()
-        .inflate(spell().reach, 1, spell().reach)
-        .expandTowards(0, -9, 0),
+      getBoundingBox().inflate(reach(), 1, reach()).expandTowards(0, -9, 0),
       this::canHarm
     );
     if (below.isEmpty()) return;
@@ -531,7 +549,7 @@ public class SpellEntity extends Entity implements GeoEntity {
       bolt.setVisualOnly(true);
       level.addFreshEntity(bolt);
     }
-    if (harm(target, damage)) realm().strike(target, 2);
+    if (harm(target, damage)) realm().strike(target, 2, longer);
   }
 
   private void rift(int phase) {

@@ -13,7 +13,7 @@ import java.util.Map;
 import net.minecraft.world.effect.MobEffects;
 
 /**
- * All 40 creatures. First line: size, health, damage, speed, armor.
+ * All 44 creatures. First line: size, health, damage, speed, armor.
  * Attacks: animation, length, distance from and to, how often, cooldown,
  * then what happens on which tick.
  */
@@ -71,6 +71,36 @@ public final class MobKinds {
       .attack("attack_stomp", 30, 0, 4.34, 7, 40).slam(14, 3.84, 1.4F)
       .attack("attack_stomp", 30, 0, 16, 6, 140).slam(14, 4, 1).cast(18, Spell.KINGS_FALL, 3, 1.1F).whenEnraged()
       .enrages();
+    add("bandit", Realm.HOLD, Rank.MOB, Movement.WALK, 0.6F, 2.05F, 24, 4.4, 0.25, 1)
+      .bandit()
+      .moves("walk", 1.1, "run", 2.86)
+      .lasts(44, 30)
+      .also("taunt")
+      .attack("attack_slash", 19, 0, 3, 10, 0).hit(9, 2.7, 130, 1)
+      .attack("attack_backslash", 20, 0, 3, 8, 0).hit(9, 2.7, 130, 1)
+      .attack("attack_thrust", 18, 0, 3.1, 8, 0).hit(8, 2.8, 70, 1.15F);
+    add("bandit_archer", Realm.HOLD, Rank.MOB, Movement.WALK, 0.6F, 2.1F, 18, 4.2, 0.25, 0)
+      .bandit()
+      .moves("walk", 1.1, "run", 2.77)
+      .lasts(44, 30)
+      .attack("attack_shoot", 34, 0, 22, 10, 26).arrows(22, 1, 0);
+    add("bandit_brute", Realm.HOLD, Rank.MOB, Movement.WALK, 0.9F, 2.25F, 48, 6.6, 0.21, 3)
+      .bandit()
+      .moves("walk", 0.71, "", 1)
+      .lasts(48, 30)
+      .attack("attack_overhead", 31, 0, 3.3, 10, 0).hit(16, 3, 70, 1.4F)
+      .attack("attack_sweep", 27, 0, 3.3, 10, 0).hit(13, 3, 170, 1)
+      .attack("attack_kick", 20, 0, 2.6, 5, 60).slam(8, 2.6, 0.7F);
+    add("bandit_chief", Realm.HOLD, Rank.MINI_BOSS, Movement.WALK, 0.75F, 2.4F, 165, 7.6, 0.27, 5)
+      .bandit()
+      .moves("walk", 1.06, "run", 2.69)
+      .lasts(52, 40)
+      .attack("attack_slash", 23, 0, 3.4, 10, 0).hit(11, 3.1, 150, 1)
+      .attack("attack_backslash", 23, 0, 3.4, 10, 0).hit(10, 3.1, 150, 1)
+      .attack("attack_overhead", 27, 0, 3.4, 10, 0).hit(14, 3.1, 80, 1.4F)
+      .attack("attack_thrust", 21, 0, 3.6, 8, 0).hit(10, 3.4, 60, 1.15F)
+      .attack("attack_leap_slam", 48, 4, 12, 7, 90).leap(12, 28).slam(28, 3.2, 1.4F)
+      .attack("rally", 48, 0, 24, 3, 500).rally(10).summon(30, "bandit", 2);
     add("ember_imp", Realm.EMBER, Rank.MOB, Movement.FLY, 0.8F, 1.55F, 19, 4.6, 0.28, 3)
       .moves("fly", 1.6, "", 1)
       .lasts(32, 30)

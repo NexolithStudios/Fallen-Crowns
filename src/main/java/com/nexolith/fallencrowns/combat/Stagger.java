@@ -3,6 +3,8 @@ package com.nexolith.fallencrowns.combat;
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.entity.RealmMob;
 import com.nexolith.fallencrowns.net.ModNetwork;
+import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.skill.Skill;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -13,6 +15,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -84,6 +87,9 @@ public final class Stagger {
       target instanceof RealmMob mob
         ? mob.kind().staggerTicks()
         : STAGGER_TICKS;
+    if (target instanceof Player player) {
+      ticks -= Math.round(ticks * Heroes.percent(player, Skill.STEADFAST));
+    }
     target.setData(POISE, new Poise(0, target.level().getGameTime()));
     target.addEffect(new MobEffectInstance(STAGGERED, ticks));
     if (target instanceof RealmMob mob) mob.onStaggered();

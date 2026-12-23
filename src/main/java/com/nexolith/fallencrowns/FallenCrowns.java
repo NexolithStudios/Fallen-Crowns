@@ -1,5 +1,6 @@
 package com.nexolith.fallencrowns;
 
+import com.nexolith.fallencrowns.block.LandBlocks;
 import com.nexolith.fallencrowns.block.ModBlocks;
 import com.nexolith.fallencrowns.block.entity.ModBlockEntities;
 import com.nexolith.fallencrowns.combat.Dodge;
@@ -12,13 +13,18 @@ import com.nexolith.fallencrowns.item.ArmorSets;
 import com.nexolith.fallencrowns.item.ModComponents;
 import com.nexolith.fallencrowns.item.ModCreativeTabs;
 import com.nexolith.fallencrowns.item.ModItems;
+import com.nexolith.fallencrowns.loot.LootQuality;
 import com.nexolith.fallencrowns.menu.ModMenus;
 import com.nexolith.fallencrowns.net.ModNetwork;
 import com.nexolith.fallencrowns.particle.ModParticles;
 import com.nexolith.fallencrowns.power.Powers;
 import com.nexolith.fallencrowns.quest.Quests;
 import com.nexolith.fallencrowns.recipe.ModRecipes;
+import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.travel.Waystones;
+import com.nexolith.fallencrowns.trinket.Trinkets;
 import com.nexolith.fallencrowns.world.ModStructures;
+import com.nexolith.fallencrowns.world.land.LandFeatures;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -29,6 +35,7 @@ public class FallenCrowns {
   public static final String MOD_ID = "fallencrowns";
 
   public FallenCrowns(IEventBus modBus) {
+    LandBlocks.init();
     ModItems.ITEMS.register(modBus);
     ModBlocks.BLOCKS.register(modBus);
     ModBlockEntities.BLOCK_ENTITIES.register(modBus);
@@ -41,6 +48,8 @@ public class FallenCrowns {
     ModParticles.PARTICLES.register(modBus);
     ModEffects.EFFECTS.register(modBus);
     ModStructures.TYPES.register(modBus);
+    ModStructures.PLACEMENTS.register(modBus);
+    LandFeatures.register(modBus);
     ArmorSets.MATERIALS.register(modBus);
 
     Stagger.EFFECTS.register(modBus);
@@ -50,7 +59,12 @@ public class FallenCrowns {
     Swing.ATTACHMENTS.register(modBus);
     Powers.ATTACHMENTS.register(modBus);
     Quests.ATTACHMENTS.register(modBus);
+    Heroes.ATTACHMENTS.register(modBus);
+    Trinkets.ATTACHMENTS.register(modBus);
+    Waystones.ATTACHMENTS.register(modBus);
+    LootQuality.MODIFIERS.register(modBus);
 
+    modBus.addListener(LandBlocks::setup);
     modBus.addListener(ModNetwork::register);
     modBus.addListener(ModEntities::registerAttributes);
     modBus.addListener(ModEntities::registerSpawns);

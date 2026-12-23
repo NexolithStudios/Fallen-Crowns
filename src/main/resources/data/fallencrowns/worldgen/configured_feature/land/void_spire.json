@@ -1,0 +1,52 @@
+{
+  "type": "fallencrowns:spire",
+  "config": {
+    "block": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "fallencrowns:pale_soil"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:obsidian"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "crystal": {
+      "Name": "fallencrowns:void_crystal",
+      "Properties": {
+        "facing": "up",
+        "waterlogged": "false"
+      }
+    },
+    "crystals": 0.18,
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 5
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 7,
+      "max_inclusive": 16
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 3
+    },
+    "lean": 0.3
+  }
+}

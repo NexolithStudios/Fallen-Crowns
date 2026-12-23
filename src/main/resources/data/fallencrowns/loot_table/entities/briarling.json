@@ -86,6 +86,96 @@
           }
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_sword",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_dagger",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_spear",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_battleaxe",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_warhammer",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_bow",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_shield",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_helmet",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_chestplate",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_leggings",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:thornsteel_boots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:briar_ring",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:briar_amulet",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:briar_cloak",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "unenchanted_chance": 0.045,
+          "enchanted_chance": {
+            "type": "minecraft:linear",
+            "base": 0.055,
+            "per_level_above_first": 0.01
+          },
+          "enchantment": "minecraft:looting"
+        }
+      ]
     }
   ]
 }

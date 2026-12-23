@@ -3,6 +3,7 @@ package com.nexolith.fallencrowns.world;
 import com.nexolith.fallencrowns.FallenCrowns;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -16,6 +17,17 @@ public final class ModStructures {
     StructureType<?>,
     StructureType<CastleStructure>
   > CASTLE = TYPES.register("castle", () -> () -> CastleStructure.CODEC);
+
+  public static final DeferredRegister<StructurePlacementType<?>> PLACEMENTS =
+    DeferredRegister.create(
+      Registries.STRUCTURE_PLACEMENT,
+      FallenCrowns.MOD_ID
+    );
+
+  public static final DeferredHolder<
+    StructurePlacementType<?>,
+    StructurePlacementType<SpacedPlacement>
+  > SPACED = PLACEMENTS.register("spaced", () -> () -> SpacedPlacement.CODEC);
 
   private ModStructures() {}
 }

@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:first_skill",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:crown_shard",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.level_50.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.level_50.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

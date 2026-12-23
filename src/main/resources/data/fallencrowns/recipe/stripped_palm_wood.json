@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "key": {
+    "#": {
+      "item": "fallencrowns:stripped_palm_log"
+    }
+  },
+  "pattern": ["##", "##"],
+  "result": {
+    "id": "fallencrowns:stripped_palm_wood",
+    "count": 3
+  }
+}

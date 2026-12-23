@@ -1,0 +1,25 @@
+{
+  "values": [
+    "fallencrowns:kings_vale",
+    "fallencrowns:rosethorn_wilds",
+    "minecraft:badlands",
+    "minecraft:bamboo_jungle",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:eroded_badlands",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:jungle",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:snowy_taiga",
+    "minecraft:sparse_jungle",
+    "minecraft:sunflower_plains",
+    "minecraft:taiga",
+    "minecraft:wooded_badlands"
+  ]
+}

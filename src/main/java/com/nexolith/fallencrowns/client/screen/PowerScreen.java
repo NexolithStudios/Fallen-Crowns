@@ -5,24 +5,26 @@ import com.nexolith.fallencrowns.client.Keys;
 import com.nexolith.fallencrowns.net.PowerPayload;
 import com.nexolith.fallencrowns.power.Power;
 import com.nexolith.fallencrowns.power.Powers;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
-/** Pick a claimed power from the ring, then click one of the three slots. */
+/** Pick a crown power or an art, then click one of the four slots. */
 public class PowerScreen extends Screen {
 
   private static final ResourceLocation BACKGROUND = FallenCrowns.id(
     "textures/gui/screen/powers.png"
   );
-  private static final int WIDTH = 248;
+  private static final int WIDTH = 316;
   private static final int HEIGHT = 166;
 
   // The middle of every socket, in the order of the realms.
@@ -36,10 +38,19 @@ public class PowerScreen extends Screen {
     { 26, 83 },
     { 41, 46 },
   };
-  private static final int[] SLOT_Y = { 43, 83, 123 };
-  private static final int SLOT_X = 185;
+  private static final int[][] ARTS = {
+    { 175, 41 },
+    { 207, 41 },
+    { 175, 79 },
+    { 207, 79 },
+    { 175, 117 },
+    { 207, 117 },
+  };
+  private static final int[] SLOT_Y = { 37, 67, 97, 127 };
+  private static final int SLOT_X = 257;
   private static final int CENTER_X = 78;
   private static final int CENTER_Y = 83;
+  private static final int TOOLTIP_WIDTH = 170;
 
   @Nullable
   private Power picked;
@@ -65,7 +76,7 @@ public class PowerScreen extends Screen {
     float partialTick
   ) {
     renderTransparentBackground(graphics);
-    graphics.blit(BACKGROUND, left, top, 0, 0, WIDTH, HEIGHT);
+    graphics.blit(BACKGROUND, left, top, 0, 0, WIDTH, HEIGHT, WIDTH, HEIGHT);
   }
 
   @Override
@@ -80,7 +91,7 @@ public class PowerScreen extends Screen {
 
     Powers.Data powers = Powers.of(minecraft.player);
     for (Power power : Power.values()) {
-      int[] place = RING[power.ordinal()];
+      int[] place = place(power);
       if (powers.has(power)) icon(graphics, power, place[0], place[1]);
       else {
         graphics.drawCenteredString(
@@ -99,12 +110,17 @@ public class PowerScreen extends Screen {
       graphics.drawCenteredString(
         font,
         Keys.POWERS.get(slot).getTranslatedKeyMessage(),
-        left + SLOT_X + 34,
+        left + SLOT_X + 30,
         top + SLOT_Y[slot] - 4,
         0xFFE9B0
       );
     }
     tooltip(graphics, mouseX, mouseY);
+  }
+
+  /** The middle of its socket. */
+  private static int[] place(Power power) {
+    return power.isArt() ? ARTS[power.path().ordinal()] : RING[power.ordinal()];
   }
 
   private void icon(GuiGraphics graphics, Power power, int x, int y) {
@@ -118,37 +134,53 @@ public class PowerScreen extends Screen {
   }
 
   private void tooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-    Power power = ringAt(mouseX, mouseY);
+    Power power = powerAt(mouseX, mouseY);
     if (power == null) {
       int slot = slotAt(mouseX, mouseY);
       if (slot >= 0) power = Powers.of(minecraft.player).slot(slot);
     }
     if (power == null) return;
-    boolean known = Powers.of(minecraft.player).has(power);
-    graphics.renderComponentTooltip(
+    List<Component> lines = new ArrayList<>();
+    lines.add(
+      Component.translatable("power.fallencrowns." + power.id).withColor(
+        power.color()
+      )
+    );
+    lines.add(
+      Component.translatable(
+        "power.fallencrowns." + power.id + ".desc"
+      ).withStyle(ChatFormatting.GRAY)
+    );
+    if (!Powers.of(minecraft.player).has(power)) {
+      lines.add(lockedText(power).withStyle(ChatFormatting.RED));
+    }
+    graphics.renderTooltip(
       font,
-      List.of(
-        Component.translatable("power.fallencrowns." + power.id).withColor(
-          power.realm().color
-        ),
-        known
-          ? Component.translatable(
-              "power.fallencrowns." + power.id + ".desc"
-            ).withStyle(ChatFormatting.GRAY)
-          : Component.translatable(
-              "gui.fallencrowns.powers.locked",
-              Component.translatable("item.fallencrowns." + power.realm().crown)
-            ).withStyle(ChatFormatting.DARK_GRAY)
-      ),
+      lines
+        .stream()
+        .flatMap(line -> font.split(line, TOOLTIP_WIDTH).stream())
+        .toList(),
       mouseX,
       mouseY
     );
   }
 
+  private static MutableComponent lockedText(Power power) {
+    return power.isArt()
+      ? Component.translatable(
+          "gui.fallencrowns.powers.locked.art",
+          power.path().title()
+        )
+      : Component.translatable(
+          "gui.fallencrowns.powers.locked",
+          Component.translatable("item.fallencrowns." + power.realm().crown)
+        );
+  }
+
   @Nullable
-  private Power ringAt(double mouseX, double mouseY) {
+  private Power powerAt(double mouseX, double mouseY) {
     for (Power power : Power.values()) {
-      int[] place = RING[power.ordinal()];
+      int[] place = place(power);
       if (isAt(mouseX, mouseY, place[0], place[1], 14)) return power;
     }
     return null;
@@ -156,7 +188,7 @@ public class PowerScreen extends Screen {
 
   private int slotAt(double mouseX, double mouseY) {
     for (int slot = 0; slot < Powers.SLOTS; slot++) {
-      if (isAt(mouseX, mouseY, SLOT_X, SLOT_Y[slot], 16)) return slot;
+      if (isAt(mouseX, mouseY, SLOT_X, SLOT_Y[slot], 14)) return slot;
     }
     return -1;
   }
@@ -169,7 +201,7 @@ public class PowerScreen extends Screen {
 
   @Override
   public boolean mouseClicked(double mouseX, double mouseY, int button) {
-    Power power = ringAt(mouseX, mouseY);
+    Power power = powerAt(mouseX, mouseY);
     if (power != null) {
       if (!Powers.of(minecraft.player).has(power)) return true;
       picked = picked == power ? null : power;

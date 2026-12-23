@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/frost_lodge",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:frost_lodge",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 9,
+  "foundation": {
+    "Name": "minecraft:stone"
+  }
+}

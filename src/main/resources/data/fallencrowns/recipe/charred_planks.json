@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "fallencrowns:charred_logs"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:charred_planks",
+    "count": 4
+  }
+}

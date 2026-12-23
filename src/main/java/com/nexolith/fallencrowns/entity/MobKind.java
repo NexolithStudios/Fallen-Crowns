@@ -47,6 +47,7 @@ public final class MobKind {
   int staggerTicks = 30;
   boolean enrages;
   boolean hides;
+  boolean bandit;
 
   MobKind(
     String id,
@@ -129,6 +130,12 @@ public final class MobKind {
   /** Gets angry at half health. */
   MobKind enrages() {
     enrages = true;
+    return this;
+  }
+
+  /** One of the living. They get tougher with every crown you own. */
+  MobKind bandit() {
+    bandit = true;
     return this;
   }
 
@@ -218,6 +225,10 @@ public final class MobKind {
 
   MobKind shoot(int tick, Spell spell, int count, float spread, float power) {
     return at(tick, mob -> MobActions.shoot(mob, spell, count, spread, power));
+  }
+
+  MobKind arrows(int tick, int count, float spread) {
+    return at(tick, mob -> MobActions.arrows(mob, count, spread));
   }
 
   /** Marks the ground under the target first, so it can be dodged. */

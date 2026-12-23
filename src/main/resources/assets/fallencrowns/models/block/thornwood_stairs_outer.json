@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "fallencrowns:block/thornwood_planks",
+    "side": "fallencrowns:block/thornwood_planks",
+    "top": "fallencrowns:block/thornwood_planks"
+  }
+}

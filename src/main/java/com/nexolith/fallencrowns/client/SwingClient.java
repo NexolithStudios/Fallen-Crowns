@@ -23,7 +23,6 @@ public final class SwingClient {
 
   private static final int HOLD_TO_CHARGE = 8;
   private static final int COMBO_BREAK = 10;
-  private static final float MOVE_SPEED = 0.4F;
   private static final double DASH_SPEED = 0.95;
 
   private static boolean queued;
@@ -125,8 +124,8 @@ public final class SwingClient {
     Player player = event.getEntity();
     Move move = Swing.active(player);
     if (move == Move.NONE) return;
-    event.getInput().forwardImpulse *= MOVE_SPEED;
-    event.getInput().leftImpulse *= MOVE_SPEED;
+    event.getInput().forwardImpulse *= move.walkSpeed();
+    event.getInput().leftImpulse *= move.walkSpeed();
 
     if (move.dashesAt(Swing.age(player))) {
       Vec3 look = Vec3.directionFromRotation(0, player.getYRot());

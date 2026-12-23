@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/ember_kiln",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:ember_kiln",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 10,
+  "foundation": {
+    "Name": "minecraft:blackstone"
+  }
+}

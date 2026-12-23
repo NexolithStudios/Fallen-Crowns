@@ -4,6 +4,8 @@ import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.magic.Casting;
 import com.nexolith.fallencrowns.magic.Spell;
 import com.nexolith.fallencrowns.magic.SpellEntity;
+import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.skill.SkillEffects;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -48,13 +50,20 @@ public class StaffItem extends GeoMagicItem {
     stack.hurtAndBreak(area ? 3 : 1, player, LivingEntity.getSlotForHand(hand));
     player
       .getCooldowns()
-      .addCooldown(this, area ? AREA_COOLDOWN : BOLT_COOLDOWN);
+      .addCooldown(
+        this,
+        SkillEffects.recharge(player, area ? AREA_COOLDOWN : BOLT_COOLDOWN)
+      );
     return InteractionResultHolder.consume(stack);
   }
 
   private void shoot(ServerPlayer player) {
     Spell bolt = Spell.bolt(realm);
-    SpellEntity.shoot(bolt, realm, player, player.getLookAngle(), bolt.damage);
+    Vec3 look = player.getLookAngle();
+    SpellEntity.shoot(bolt, realm, player, look, bolt.damage);
+    if (SkillEffects.isLucky(player, Skill.TWIN_BOLT)) {
+      SpellEntity.shoot(bolt, realm, player, look.yRot(0.09F), bolt.damage);
+    }
   }
 
   // Eight bolts of the realm in every direction.

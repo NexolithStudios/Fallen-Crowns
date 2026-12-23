@@ -56,25 +56,36 @@ public enum Realm {
     return ordinal() + 1;
   }
 
+  /** From which level on heroes can hold their own against this realm. */
+  public int level() {
+    return tier() * 6 - 5;
+  }
+
   /** What this realm's metal and magic do to whoever they hit. */
   public void strike(LivingEntity target, int strength) {
+    strike(target, strength, 1);
+  }
+
+  /** The same, but it lasts that many times as long. */
+  public void strike(LivingEntity target, int strength, float longer) {
+    float power = strength * longer;
     switch (this) {
-      case HOLD -> Stagger.hit(target, 3 * strength);
-      case EMBER -> target.igniteForSeconds(2 * strength);
-      case TIDE -> affect(target, ModEffects.DROWNING_CURSE, 3 * strength);
-      case FROST -> affect(target, ModEffects.FROSTBITE, 3 * strength);
-      case BRIAR -> affect(target, ModEffects.BLEEDING, 3 * strength);
-      case SUN -> affect(target, ModEffects.BURNING_CURSE, 3 * strength);
-      case STORM -> affect(target, ModEffects.SHOCKED, 2 * strength);
-      case VOID -> affect(target, ModEffects.HOLLOWED, 4 * strength);
+      case HOLD -> Stagger.hit(target, 3 * power);
+      case EMBER -> target.igniteForSeconds(2 * power);
+      case TIDE -> affect(target, ModEffects.DROWNING_CURSE, 3 * power);
+      case FROST -> affect(target, ModEffects.FROSTBITE, 3 * power);
+      case BRIAR -> affect(target, ModEffects.BLEEDING, 3 * power);
+      case SUN -> affect(target, ModEffects.BURNING_CURSE, 3 * power);
+      case STORM -> affect(target, ModEffects.SHOCKED, 2 * power);
+      case VOID -> affect(target, ModEffects.HOLLOWED, 4 * power);
     }
   }
 
   private static void affect(
     LivingEntity target,
     Holder<MobEffect> effect,
-    int seconds
+    float seconds
   ) {
-    target.addEffect(new MobEffectInstance(effect, seconds * 20));
+    target.addEffect(new MobEffectInstance(effect, Math.round(seconds * 20)));
   }
 }

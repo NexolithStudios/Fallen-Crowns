@@ -1,0 +1,165 @@
+{
+  "parent": "fallencrowns:waystone",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:realm_map",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.all_lands.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.all_lands.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kings_vale": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:kings_vale"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ashen_wastes": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:ashen_wastes"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pearl_reef": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:pearl_reef"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "palm_shore": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:palm_shore"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "rimewood": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:rimewood"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "rosethorn_wilds": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:rosethorn_wilds"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "golden_dunes": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:golden_dunes"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "stormreach": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:stormreach"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "hollow_marches": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "fallencrowns:hollow_marches"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

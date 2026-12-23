@@ -92,7 +92,7 @@ public class RealmParticle extends TextureSheetParticle {
     static Look of(String name) {
       return switch (name) {
         case "blood_drop" -> DROP;
-        case "briar_leaf", "rose_petal", "storm_feather" -> LEAF;
+        case "briar_leaf", "golden_leaf", "rose_petal", "storm_feather" -> LEAF;
         case "snow_crystal" -> FLAKE;
         case "dodge_puff", "slam_dust", "sand_grain" -> DUST;
         case "ember_ash", "healing_mote", "void_mote", "tide_bubble" -> WISP;

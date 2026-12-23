@@ -1,0 +1,120 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:inn",
+      "weight": 8
+    },
+    {
+      "structure": "fallencrowns:snow_inn",
+      "weight": 8
+    },
+    {
+      "structure": "fallencrowns:farmstead",
+      "weight": 5
+    },
+    {
+      "structure": "fallencrowns:windmill",
+      "weight": 5
+    },
+    {
+      "structure": "fallencrowns:waystone_ring",
+      "weight": 13
+    },
+    {
+      "structure": "fallencrowns:merchant_camp",
+      "weight": 6
+    },
+    {
+      "structure": "fallencrowns:old_watchtower",
+      "weight": 6
+    },
+    {
+      "structure": "fallencrowns:bandit_camp",
+      "weight": 9
+    },
+    {
+      "structure": "fallencrowns:bandit_fort",
+      "weight": 4
+    },
+    {
+      "structure": "fallencrowns:wizard_tower",
+      "weight": 5
+    },
+    {
+      "structure": "fallencrowns:graveyard",
+      "weight": 5
+    },
+    {
+      "structure": "fallencrowns:old_mine",
+      "weight": 6
+    },
+    {
+      "structure": "fallencrowns:hermit_hut",
+      "weight": 7
+    },
+    {
+      "structure": "fallencrowns:hold_barrow",
+      "weight": 6
+    },
+    {
+      "structure": "fallencrowns:ember_kiln",
+      "weight": 14
+    },
+    {
+      "structure": "fallencrowns:tide_lighthouse",
+      "weight": 10
+    },
+    {
+      "structure": "fallencrowns:frost_lodge",
+      "weight": 7
+    },
+    {
+      "structure": "fallencrowns:frost_crypt",
+      "weight": 6
+    },
+    {
+      "structure": "fallencrowns:briar_treehouse",
+      "weight": 8
+    },
+    {
+      "structure": "fallencrowns:briar_circle",
+      "weight": 7
+    },
+    {
+      "structure": "fallencrowns:sun_oasis",
+      "weight": 9
+    },
+    {
+      "structure": "fallencrowns:sun_obelisk",
+      "weight": 8
+    },
+    {
+      "structure": "fallencrowns:storm_beacon",
+      "weight": 10
+    },
+    {
+      "structure": "fallencrowns:storm_ruin",
+      "weight": 8
+    },
+    {
+      "structure": "fallencrowns:void_gate",
+      "weight": 14
+    }
+  ],
+  "placement": {
+    "type": "fallencrowns:spaced",
+    "salt": 71040221,
+    "spacing": 11,
+    "separation": 5,
+    "away_from": [
+      {
+        "set": "fallencrowns:realms",
+        "chunks": 6
+      },
+      {
+        "set": "minecraft:villages",
+        "chunks": 6
+      }
+    ]
+  }
+}

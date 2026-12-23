@@ -9,6 +9,8 @@ import com.nexolith.fallencrowns.entity.RealmMob;
 import com.nexolith.fallencrowns.net.QuestsPayload;
 import com.nexolith.fallencrowns.net.ToastPayload;
 import com.nexolith.fallencrowns.quest.Quest.Kind;
+import com.nexolith.fallencrowns.skill.HeroXp;
+import com.nexolith.fallencrowns.skill.Heroes;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -144,6 +146,7 @@ public final class Quests {
       if (!player.getInventory().add(reward)) player.drop(reward, false);
     }
     player.giveExperiencePoints(40 + quest.realm().tier() * 20);
+    Heroes.addXp(player, HeroXp.quest(quest.realm()));
     update(player, quest);
     return true;
   }

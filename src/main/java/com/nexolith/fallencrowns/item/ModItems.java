@@ -7,6 +7,9 @@ import com.nexolith.fallencrowns.effect.ModEffects;
 import com.nexolith.fallencrowns.entity.MobKind;
 import com.nexolith.fallencrowns.entity.MobKinds;
 import com.nexolith.fallencrowns.entity.ModEntities;
+import com.nexolith.fallencrowns.trinket.SealedRelicItem;
+import com.nexolith.fallencrowns.trinket.Trinket;
+import com.nexolith.fallencrowns.trinket.TrinketItem;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
@@ -73,6 +76,13 @@ public final class ModItems {
       ITEMS.register(realm.metal + "_tome", () -> new TomeItem(realm, props()));
       armor(realm.metal, realm, 26 + realm.tier() * 3);
     }
+
+    for (Trinket trinket : Trinket.values()) {
+      ITEMS.register(trinket.id, () -> new TrinketItem(trinket, props()));
+    }
+    ITEMS.register("sealed_relic", () ->
+      new SealedRelicItem(props().stacksTo(16).rarity(Rarity.RARE))
+    );
 
     for (Realm realm : Realm.values()) {
       simple("raw_" + realm.metal);
@@ -191,6 +201,9 @@ public final class ModItems {
         )
       );
     }
+    ITEMS.register("npc_guard_spawn_egg", () ->
+      new DeferredSpawnEggItem(ModEntities.GUARD, 0x24407A, 0xD8B04A, props())
+    );
   }
 
   /** Finds one of our items by name. Only works once the game has loaded. */

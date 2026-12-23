@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fallencrowns:block/pale_soil"
+      },
+      {
+        "model": "fallencrowns:block/pale_soil_mirrored"
+      },
+      {
+        "model": "fallencrowns:block/pale_soil",
+        "y": 180
+      },
+      {
+        "model": "fallencrowns:block/pale_soil_mirrored",
+        "y": 180
+      }
+    ]
+  }
+}

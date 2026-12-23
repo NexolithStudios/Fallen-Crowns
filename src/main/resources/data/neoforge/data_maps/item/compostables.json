@@ -1,0 +1,76 @@
+{
+  "values": {
+    "fallencrowns:golden_leaves": {
+      "chance": 0.3
+    },
+    "fallencrowns:rime_leaves": {
+      "chance": 0.3
+    },
+    "fallencrowns:rose_leaves": {
+      "chance": 0.3
+    },
+    "fallencrowns:palm_leaves": {
+      "chance": 0.3
+    },
+    "fallencrowns:gale_leaves": {
+      "chance": 0.3
+    },
+    "fallencrowns:pale_leaves": {
+      "chance": 0.3
+    },
+    "fallencrowns:cinder_leaves": {
+      "chance": 0.3
+    },
+    "fallencrowns:golden_sapling": {
+      "chance": 0.3
+    },
+    "fallencrowns:rime_sapling": {
+      "chance": 0.3
+    },
+    "fallencrowns:thornwood_sapling": {
+      "chance": 0.3
+    },
+    "fallencrowns:palm_sapling": {
+      "chance": 0.3
+    },
+    "fallencrowns:gale_sapling": {
+      "chance": 0.3
+    },
+    "fallencrowns:pale_sapling": {
+      "chance": 0.3
+    },
+    "fallencrowns:charred_sapling": {
+      "chance": 0.3
+    },
+    "fallencrowns:windgrass": {
+      "chance": 0.3
+    },
+    "fallencrowns:ashen_sprouts": {
+      "chance": 0.3
+    },
+    "fallencrowns:pale_sprouts": {
+      "chance": 0.3
+    },
+    "fallencrowns:kingsbloom": {
+      "chance": 0.65
+    },
+    "fallencrowns:fireblossom": {
+      "chance": 0.65
+    },
+    "fallencrowns:frostbell": {
+      "chance": 0.65
+    },
+    "fallencrowns:briar_rose": {
+      "chance": 0.65
+    },
+    "fallencrowns:sunlily": {
+      "chance": 0.65
+    },
+    "fallencrowns:voidbloom": {
+      "chance": 0.65
+    },
+    "fallencrowns:glowcoral": {
+      "chance": 0.65
+    }
+  }
+}

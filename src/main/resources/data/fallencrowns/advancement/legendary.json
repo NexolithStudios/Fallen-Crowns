@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:trinket",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:kingsfall",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.legendary.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.legendary.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -192,6 +192,26 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:storm_ring",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:storm_amulet",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:storm_cloak",
+          "weight": 3
+        }
+      ]
     }
   ]
 }

@@ -3,6 +3,14 @@
   "minVersion": "0.8.5",
   "package": "com.nexolith.fallencrowns.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MultiNoiseBiomeSourceMixin",
+    "NoiseGeneratorSettingsMixin",
+    "OverworldBiomesMixin",
+    "VanillaBiomesMixin"
+  ],
   "client": ["CameraMixin", "GameRendererMixin", "ToastComponentMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

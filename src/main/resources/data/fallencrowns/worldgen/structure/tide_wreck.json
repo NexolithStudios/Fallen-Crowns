@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/tide_wreck",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:tide_wreck",
+  "ground": "OCEAN_FLOOR_WG",
+  "max_slope": 9,
+  "foundation": {
+    "Name": "minecraft:sand"
+  }
+}

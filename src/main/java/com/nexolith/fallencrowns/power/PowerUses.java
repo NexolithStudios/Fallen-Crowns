@@ -77,6 +77,7 @@ final class PowerUses {
         19,
         PowerUses::judge
       );
+      default -> Arts.use(player, power);
     };
   }
 
@@ -262,7 +263,7 @@ final class PowerUses {
 
   // ---- helpers ----
 
-  private static List<LivingEntity> around(ServerPlayer player, double range) {
+  static List<LivingEntity> around(ServerPlayer player, double range) {
     return player
       .level()
       .getEntitiesOfClass(
@@ -280,7 +281,7 @@ final class PowerUses {
   }
 
   // Powers grow with whatever weapon you carry.
-  private static void hurt(
+  static void hurt(
     ServerPlayer player,
     LivingEntity target,
     float amount,
@@ -301,7 +302,7 @@ final class PowerUses {
     }
   }
 
-  private static void play(ServerPlayer player, SoundEvent sound, float pitch) {
+  static void play(ServerPlayer player, SoundEvent sound, float pitch) {
     player
       .level()
       .playSound(

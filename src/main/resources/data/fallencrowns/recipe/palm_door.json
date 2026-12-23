@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_door",
+  "key": {
+    "#": {
+      "item": "fallencrowns:palm_planks"
+    }
+  },
+  "pattern": ["##", "##", "##"],
+  "result": {
+    "id": "fallencrowns:palm_door",
+    "count": 3
+  }
+}

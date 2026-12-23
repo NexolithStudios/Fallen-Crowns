@@ -1,0 +1,24 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:tide_wreck",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "fallencrowns:spaced",
+    "salt": 71040222,
+    "spacing": 15,
+    "separation": 6,
+    "away_from": [
+      {
+        "set": "fallencrowns:sunken_palaces",
+        "chunks": 7
+      },
+      {
+        "set": "minecraft:ocean_monuments",
+        "chunks": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fallencrowns:block/charred_slab"
+    },
+    "type=double": {
+      "model": "fallencrowns:block/charred_planks"
+    },
+    "type=top": {
+      "model": "fallencrowns:block/charred_slab_top"
+    }
+  }
+}

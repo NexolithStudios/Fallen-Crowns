@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/briar_treehouse",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:briar_treehouse",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 12,
+  "foundation": {
+    "Name": "minecraft:dirt"
+  }
+}

@@ -6,8 +6,9 @@ import com.nexolith.fallencrowns.net.DialoguePayload;
 import com.nexolith.fallencrowns.quest.Dialogue;
 import com.nexolith.fallencrowns.quest.Quest;
 import com.nexolith.fallencrowns.quest.Townsfolk;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
@@ -21,20 +22,23 @@ public class DialogueScreen extends Screen {
   );
   private static final int WIDTH = 256;
   private static final int HEIGHT = 72;
-  private static final int BUTTON_WIDTH = 82;
+  private static final int BUTTON_WIDTH = 90;
+  private static final int GAP = 4;
 
   private final Townsfolk folk;
   private final Component words;
   private final int state;
+  private final String special;
+  private final List<RealmButton> buttons = new ArrayList<>();
   private int left;
   private int top;
-  private int buttons;
 
   public DialogueScreen(Townsfolk folk, DialoguePayload payload) {
     super(folk.getDisplayName());
     this.folk = folk;
     state = payload.state();
     words = words(payload);
+    special = payload.special() ? "gui.fallencrowns." + payload.role() : "";
   }
 
   private static Component words(DialoguePayload payload) {
@@ -51,6 +55,9 @@ public class DialogueScreen extends Screen {
       );
       case Dialogue.READY -> Component.translatable(role + ".ready");
       case Dialogue.THANKS -> Component.translatable(role + ".thanks");
+      case Dialogue.RAID -> Component.translatable(role + ".raid");
+      case Dialogue.RESTED -> Component.translatable(role + ".rested");
+      case Dialogue.POOR -> Component.translatable(role + ".poor");
       default -> Component.translatable(role + ".hello");
     };
   }
@@ -59,28 +66,36 @@ public class DialogueScreen extends Screen {
   protected void init() {
     left = (width - WIDTH) / 2;
     top = height - HEIGHT - 64;
-    buttons = 0;
+    buttons.clear();
     if (state == Dialogue.OFFER) {
       button("gui.fallencrowns.accept", () -> choose(Dialogue.ACCEPT, true));
     } else if (state == Dialogue.READY) {
       button("gui.fallencrowns.hand_in", () -> choose(Dialogue.HAND_IN, false));
     }
     button("gui.fallencrowns.trade", () -> choose(Dialogue.TRADE, true));
+    if (!special.isEmpty() && state < Dialogue.RAID) {
+      button(special, () -> choose(Dialogue.SPECIAL, false));
+    }
     button("gui.fallencrowns.goodbye", this::onClose);
+    int wide = buttons.size() * (BUTTON_WIDTH + GAP) - GAP;
+    for (int i = 0; i < buttons.size(); i++) {
+      buttons.get(i).setX((width - wide) / 2 + i * (BUTTON_WIDTH + GAP));
+    }
   }
 
   private void button(String text, Runnable action) {
-    addRenderableWidget(
-      Button.builder(Component.translatable(text), pressed -> action.run())
-        .bounds(
-          left + buttons * (BUTTON_WIDTH + 5),
+    buttons.add(
+      addRenderableWidget(
+        new RealmButton(
+          left,
           top + HEIGHT + 4,
           BUTTON_WIDTH,
-          20
+          20,
+          Component.translatable(text),
+          action
         )
-        .build()
+      )
     );
-    buttons++;
   }
 
   private void choose(int choice, boolean close) {

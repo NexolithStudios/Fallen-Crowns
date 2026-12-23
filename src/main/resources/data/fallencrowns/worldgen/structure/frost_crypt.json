@@ -1,0 +1,14 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/frost_crypt",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:frost_crypt",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 9,
+  "cellar": 9,
+  "foundation": {
+    "Name": "minecraft:packed_ice"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/ember_watch",
+  "step": "underground_decoration",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:ember_watch",
+  "height": 34,
+  "foundation": {
+    "Name": "minecraft:blackstone"
+  },
+  "foundation_depth": 40
+}

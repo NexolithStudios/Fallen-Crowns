@@ -1,6 +1,7 @@
 package com.nexolith.fallencrowns.entity;
 
 import com.nexolith.fallencrowns.effect.ModEffects;
+import com.nexolith.fallencrowns.item.ModItems;
 import com.nexolith.fallencrowns.magic.Spell;
 import com.nexolith.fallencrowns.magic.SpellEntity;
 import com.nexolith.fallencrowns.net.ToastPayload;
@@ -18,11 +19,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** What happens when an attack lands. Everything here runs on the server. */
 final class MobActions {
+
+  private static final float ARROW_SPEED = 1.8F;
 
   static void hit(RealmMob mob, double range, float arc, float power) {
     mob.playSound(
@@ -103,6 +109,31 @@ final class MobActions {
         mob.damage(power)
       );
     }
+  }
+
+  /** Ordinary arrows. The farther away you are, the higher they aim. */
+  static void arrows(RealmMob mob, int count, float spread) {
+    LivingEntity target = mob.getTarget();
+    if (target == null) return;
+    for (int i = 0; i < count; i++) {
+      RealmArrow arrow = new RealmArrow(
+        mob.level(),
+        mob,
+        new ItemStack(ModItems.get("iron_arrow")),
+        null,
+        null
+      );
+      Vec3 aim = target
+        .position()
+        .add(0, target.getBbHeight() * 0.4, 0)
+        .subtract(arrow.position())
+        .yRot((i - (count - 1) / 2F) * spread * Mth.DEG_TO_RAD);
+      double lift = aim.horizontalDistance() * 0.16;
+      arrow.setBaseDamage(mob.damage(1) / ARROW_SPEED);
+      arrow.shoot(aim.x, aim.y + lift, aim.z, ARROW_SPEED, 5);
+      mob.level().addFreshEntity(arrow);
+    }
+    mob.playSound(SoundEvents.SKELETON_SHOOT, 1, 1);
   }
 
   static void mark(RealmMob mob, int count) {
@@ -222,15 +253,35 @@ final class MobActions {
     Vec3 spot = mob.kind().keepsAway()
       ? DefaultRandomPos.getPosAway(mob, 12, 4, target.position())
       : null;
-    if (spot == null) {
+    if (spot == null || !isOpen(target, spot)) {
       Vec3 look = Vec3.directionFromRotation(0, target.getYRot());
       spot = target.position().subtract(look.scale(3));
     }
     mob.playSound(SoundEvents.ENDERMAN_TELEPORT, 1, 0.8F);
-    if (!mob.randomTeleport(spot.x, spot.y, spot.z, true)) {
-      mob.randomTeleport(target.getX() + 3, target.getY(), target.getZ(), true);
+    if (
+      !isOpen(target, spot) || !mob.randomTeleport(spot.x, spot.y, spot.z, true)
+    ) {
+      mob.randomTeleport(target.getX(), target.getY(), target.getZ(), true);
     }
     mob.faceTarget(360);
+  }
+
+  // Not through a wall, or a boss would leave its own hall.
+  private static boolean isOpen(LivingEntity target, Vec3 spot) {
+    return (
+      target
+        .level()
+        .clip(
+          new ClipContext(
+            target.getEyePosition(),
+            spot.add(0, 1, 0),
+            ClipContext.Block.COLLIDER,
+            ClipContext.Fluid.NONE,
+            target
+          )
+        )
+        .getType() == HitResult.Type.MISS
+    );
   }
 
   static void curse(

@@ -46,7 +46,26 @@ public enum Move {
   SCYTHE_REAP("scythe_reap", 21, 17, 4.0F, 200, 1.1F, 8, 0, 9),
   HEAVY_CHARGE("greatsword_charge", Integer.MAX_VALUE, 20, 0, 0, 0, 0, 0),
 
-  SHIELD_BASH("shield_bash", 12, 12, 2.8F, 100, 0, 14, 20, 4);
+  SHIELD_BASH("shield_bash", 12, 12, 2.8F, 100, 0, 14, 20, 4),
+
+  /** The art of the blade path. Works with every weapon. */
+  WHIRLWIND(
+    "art_whirlwind",
+    50,
+    48,
+    3.8F,
+    360,
+    0.55F,
+    5,
+    0,
+    5,
+    11,
+    17,
+    23,
+    29,
+    35,
+    41
+  );
 
   public final String animation;
   public final int length;
@@ -88,6 +107,11 @@ public enum Move {
   /** The heavy move that comes after a full charge. */
   public boolean isCharged() {
     return stamina > 0 && this != SHIELD_BASH;
+  }
+
+  /** How fast you can still walk. */
+  public float walkSpeed() {
+    return this == WHIRLWIND ? 0.9F : 0.4F;
   }
 
   /** The spear rushes forward during these ticks. */

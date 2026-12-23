@@ -3,19 +3,25 @@ package com.nexolith.fallencrowns;
 import com.nexolith.fallencrowns.block.entity.ModBlockEntities;
 import com.nexolith.fallencrowns.client.ChargeHud;
 import com.nexolith.fallencrowns.client.ClientSettings;
+import com.nexolith.fallencrowns.client.FindClient;
+import com.nexolith.fallencrowns.client.HeroHud;
 import com.nexolith.fallencrowns.client.Keys;
 import com.nexolith.fallencrowns.client.MagicHud;
 import com.nexolith.fallencrowns.client.PlayerAnimations;
 import com.nexolith.fallencrowns.client.RealmParticle;
 import com.nexolith.fallencrowns.client.StaminaHud;
 import com.nexolith.fallencrowns.client.TargetHud;
+import com.nexolith.fallencrowns.client.render.CloakLayer;
 import com.nexolith.fallencrowns.client.render.GeoBlocks;
 import com.nexolith.fallencrowns.client.render.MobRenderer;
 import com.nexolith.fallencrowns.client.render.PedestalRenderer;
 import com.nexolith.fallencrowns.client.render.RealmArrowRenderer;
 import com.nexolith.fallencrowns.client.render.SpellRenderer;
+import com.nexolith.fallencrowns.client.render.SpiritWolfRenderer;
+import com.nexolith.fallencrowns.client.render.TownGuardRenderer;
 import com.nexolith.fallencrowns.client.render.TownsfolkRenderer;
 import com.nexolith.fallencrowns.client.screen.AltarScreen;
+import com.nexolith.fallencrowns.client.screen.HeroScreen;
 import com.nexolith.fallencrowns.client.screen.RealmChestScreen;
 import com.nexolith.fallencrowns.client.screen.StationScreen;
 import com.nexolith.fallencrowns.entity.MobKinds;
@@ -27,7 +33,9 @@ import com.nexolith.fallencrowns.item.WeaponItem;
 import com.nexolith.fallencrowns.menu.ModMenus;
 import com.nexolith.fallencrowns.particle.ModParticles;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
@@ -59,6 +67,9 @@ public class FallenCrownsClient {
     modBus.addListener(FallenCrownsClient::registerScreens);
     modBus.addListener(FallenCrownsClient::registerParticles);
     modBus.addListener(Keys::register);
+    modBus.addListener(FindClient::registerDecorations);
+    modBus.addListener(FallenCrownsClient::registerModels);
+    modBus.addListener(FallenCrownsClient::addLayers);
   }
 
   private static void setup(FMLClientSetupEvent event) {
@@ -136,6 +147,11 @@ public class FallenCrownsClient {
       FallenCrowns.id("magic"),
       MagicHud::render
     );
+    event.registerAbove(
+      VanillaGuiLayers.TITLE,
+      FallenCrowns.id("hero"),
+      HeroHud::render
+    );
   }
 
   private static void registerRenderers(
@@ -151,7 +167,15 @@ public class FallenCrownsClient {
         new TownsfolkRenderer(context, role)
       )
     );
+    event.registerEntityRenderer(
+      ModEntities.GUARD.get(),
+      TownGuardRenderer::new
+    );
     event.registerEntityRenderer(ModEntities.SPELL.get(), SpellRenderer::new);
+    event.registerEntityRenderer(
+      ModEntities.SPIRIT_WOLF.get(),
+      SpiritWolfRenderer::new
+    );
     event.registerEntityRenderer(
       ModEntities.ARROW.get(),
       RealmArrowRenderer::new
@@ -179,10 +203,25 @@ public class FallenCrownsClient {
     );
   }
 
+  private static void registerModels(
+    EntityRenderersEvent.RegisterLayerDefinitions event
+  ) {
+    event.registerLayerDefinition(CloakLayer.MODEL, CloakLayer::model);
+  }
+
+  private static void addLayers(EntityRenderersEvent.AddLayers event) {
+    for (PlayerSkin.Model body : event.getSkins()) {
+      if (event.getSkin(body) instanceof PlayerRenderer renderer) {
+        renderer.addLayer(new CloakLayer(renderer, event.getEntityModels()));
+      }
+    }
+  }
+
   private static void registerScreens(RegisterMenuScreensEvent event) {
     event.register(ModMenus.STATION.get(), StationScreen::new);
     event.register(ModMenus.ALTAR.get(), AltarScreen::new);
     event.register(ModMenus.CHEST.get(), RealmChestScreen::new);
+    event.register(ModMenus.HERO.get(), HeroScreen::new);
   }
 
   private static void registerParticles(RegisterParticleProvidersEvent event) {

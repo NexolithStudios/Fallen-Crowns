@@ -1,0 +1,18 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/merchant_camp",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:merchant_camp",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 6,
+  "foundation": {
+    "Name": "minecraft:dirt"
+  }
+}

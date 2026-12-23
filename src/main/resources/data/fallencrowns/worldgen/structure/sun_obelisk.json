@@ -1,0 +1,14 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/sun_obelisk",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:sun_obelisk",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 9,
+  "cellar": 10,
+  "foundation": {
+    "Name": "minecraft:sandstone"
+  }
+}

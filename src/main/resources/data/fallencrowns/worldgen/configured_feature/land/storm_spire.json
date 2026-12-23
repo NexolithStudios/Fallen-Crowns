@@ -1,0 +1,52 @@
+{
+  "type": "fallencrowns:spire",
+  "config": {
+    "block": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:calcite"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:andesite"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "crystal": {
+      "Name": "fallencrowns:storm_crystal",
+      "Properties": {
+        "facing": "up",
+        "waterlogged": "false"
+      }
+    },
+    "crystals": 0.12,
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 9,
+      "max_inclusive": 20
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "lean": 0.12
+  }
+}

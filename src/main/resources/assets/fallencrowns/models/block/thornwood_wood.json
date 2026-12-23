@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fallencrowns:block/thornwood_log",
+    "side": "fallencrowns:block/thornwood_log"
+  }
+}

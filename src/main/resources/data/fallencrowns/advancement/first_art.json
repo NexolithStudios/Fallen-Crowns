@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:first_skill",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:war_horn",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.first_art.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.first_art.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

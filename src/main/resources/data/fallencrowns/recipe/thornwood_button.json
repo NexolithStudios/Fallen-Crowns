@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "fallencrowns:thornwood_planks"
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:thornwood_button",
+    "count": 1
+  }
+}

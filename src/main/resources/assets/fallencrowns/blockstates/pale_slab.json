@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fallencrowns:block/pale_slab"
+    },
+    "type=double": {
+      "model": "fallencrowns:block/pale_planks"
+    },
+    "type=top": {
+      "model": "fallencrowns:block/pale_slab_top"
+    }
+  }
+}

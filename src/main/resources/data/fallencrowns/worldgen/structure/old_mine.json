@@ -1,0 +1,14 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/old_mine",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:old_mine",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 8,
+  "cellar": 16,
+  "foundation": {
+    "Name": "minecraft:stone"
+  }
+}

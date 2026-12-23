@@ -1,5 +1,6 @@
 package com.nexolith.fallencrowns.entity;
 
+import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.combat.Stagger;
 import com.nexolith.fallencrowns.cutscene.Cutscenes;
@@ -7,6 +8,8 @@ import com.nexolith.fallencrowns.cutscene.Stage;
 import com.nexolith.fallencrowns.effect.ModEffects;
 import com.nexolith.fallencrowns.entity.MobKind.Movement;
 import com.nexolith.fallencrowns.entity.MobKind.Rank;
+import com.nexolith.fallencrowns.power.Powers;
+import com.nexolith.fallencrowns.quest.TownGuard;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -18,6 +21,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,12 +40,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
@@ -75,6 +83,8 @@ public class RealmMob extends Monster implements GeoEntity {
 
   /** How long one animation takes to blend into the next. */
   private static final int BLEND_TICKS = 4;
+
+  private static final ResourceLocation TOUGHER = FallenCrowns.id("tougher");
 
   private static final EntityDataAccessor<Boolean> ENRAGED =
     SynchedEntityData.defineId(RealmMob.class, EntityDataSerializers.BOOLEAN);
@@ -191,6 +201,7 @@ public class RealmMob extends Monster implements GeoEntity {
     // The drowned walk on the sea floor.
     if (kind.realm != Realm.TIDE) goalSelector.addGoal(0, new FloatGoal(this));
     goalSelector.addGoal(1, new FightGoal(this, kind.keepsAway()));
+    goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(this, 1));
     goalSelector.addGoal(
       5,
       switch (kind.movement) {
@@ -208,6 +219,10 @@ public class RealmMob extends Monster implements GeoEntity {
     targetSelector.addGoal(
       2,
       new NearestAttackableTargetGoal<>(this, Player.class, true)
+    );
+    targetSelector.addGoal(
+      3,
+      new NearestAttackableTargetGoal<>(this, TownGuard.class, true)
     );
   }
 
@@ -227,6 +242,42 @@ public class RealmMob extends Monster implements GeoEntity {
     builder.define(DORMANT, false);
     builder.define(ATTACKING, false);
     builder.define(POISE_LOST, 0F);
+  }
+
+  // The first time a bandit sees you it measures you: more crowns, more fight.
+  @Override
+  public void setTarget(@Nullable LivingEntity target) {
+    super.setTarget(target);
+    if (!kind.bandit || !(target instanceof Player player)) return;
+    if (level().isClientSide) return;
+    int crowns = Powers.of(player).crowns();
+    AttributeInstance health = getAttribute(Attributes.MAX_HEALTH);
+    AttributeInstance damage = getAttribute(Attributes.ATTACK_DAMAGE);
+    if (crowns == 0 || health.hasModifier(TOUGHER)) return;
+    float left = getHealth() / getMaxHealth();
+    health.addPermanentModifier(
+      new AttributeModifier(
+        TOUGHER,
+        crowns * 0.3,
+        Operation.ADD_MULTIPLIED_BASE
+      )
+    );
+    damage.addPermanentModifier(
+      new AttributeModifier(
+        TOUGHER,
+        crowns * 0.16,
+        Operation.ADD_MULTIPLIED_BASE
+      )
+    );
+    setHealth(left * getMaxHealth());
+  }
+
+  @Override
+  public boolean killedEntity(ServerLevel level, LivingEntity victim) {
+    if (victim instanceof Player && kind.extras.contains("taunt")) {
+      triggerAnim("main", "taunt");
+    }
+    return super.killedEntity(level, victim);
   }
 
   @Override
@@ -656,6 +707,7 @@ public class RealmMob extends Monster implements GeoEntity {
   @Override
   protected SoundEvent getAmbientSound() {
     if (isDormant()) return null;
+    if (kind.bandit) return SoundEvents.PILLAGER_AMBIENT;
     return switch (kind.realm) {
       case HOLD, SUN -> SoundEvents.WITHER_SKELETON_AMBIENT;
       case EMBER -> SoundEvents.BLAZE_AMBIENT;
@@ -669,6 +721,7 @@ public class RealmMob extends Monster implements GeoEntity {
 
   @Override
   protected SoundEvent getHurtSound(DamageSource source) {
+    if (kind.bandit) return SoundEvents.PILLAGER_HURT;
     return switch (kind.realm) {
       case HOLD, SUN -> SoundEvents.WITHER_SKELETON_HURT;
       case EMBER -> SoundEvents.BLAZE_HURT;
@@ -682,6 +735,7 @@ public class RealmMob extends Monster implements GeoEntity {
 
   @Override
   protected SoundEvent getDeathSound() {
+    if (kind.bandit) return SoundEvents.PILLAGER_DEATH;
     return switch (kind.realm) {
       case HOLD, SUN -> SoundEvents.WITHER_SKELETON_DEATH;
       case EMBER -> SoundEvents.BLAZE_DEATH;

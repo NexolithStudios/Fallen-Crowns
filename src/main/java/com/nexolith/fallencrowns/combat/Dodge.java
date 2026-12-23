@@ -2,10 +2,15 @@ package com.nexolith.fallencrowns.combat;
 
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.client.DodgeClient;
+import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.skill.SkillEffects;
+import com.nexolith.fallencrowns.trinket.TrinketEffects;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -79,10 +84,11 @@ public final class Dodge {
       player.isInWater() ||
       player.isSpectator() ||
       player.hasEffect(Stagger.STAGGERED) ||
-      !Stamina.use(player, STAMINA_COST)
+      !Stamina.use(player, STAMINA_COST - Heroes.bonus(player, Skill.NIMBLE))
     ) return false;
 
     begin(player, direction);
+    if (player instanceof ServerPlayer server) TrinketEffects.onDodge(server);
     return true;
   }
 
@@ -107,7 +113,9 @@ public final class Dodge {
   private static boolean isSafe(Entity entity) {
     return (
       entity instanceof Player player &&
-      age(player) < player.getData(ACTIVE).direction().safeTicks
+      age(player) <
+        player.getData(ACTIVE).direction().safeTicks +
+          Heroes.bonus(player, Skill.SLIP_AWAY)
     );
   }
 
@@ -115,8 +123,12 @@ public final class Dodge {
   @SubscribeEvent
   static void onIncomingDamage(LivingIncomingDamageEvent event) {
     if (
-      event.getSource().getDirectEntity() != null && isSafe(event.getEntity())
-    ) event.setCanceled(true);
+      event.getSource().getDirectEntity() == null || !isSafe(event.getEntity())
+    ) return;
+    event.setCanceled(true);
+    if (event.getEntity() instanceof ServerPlayer player) {
+      SkillEffects.onDodged(player);
+    }
   }
 
   // Arrows fly past instead of bouncing off.

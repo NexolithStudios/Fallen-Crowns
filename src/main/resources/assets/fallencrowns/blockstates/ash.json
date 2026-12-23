@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fallencrowns:block/ash"
+      },
+      {
+        "model": "fallencrowns:block/ash_mirrored"
+      },
+      {
+        "model": "fallencrowns:block/ash",
+        "y": 180
+      },
+      {
+        "model": "fallencrowns:block/ash_mirrored",
+        "y": 180
+      }
+    ]
+  }
+}

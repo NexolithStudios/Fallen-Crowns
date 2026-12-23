@@ -1,0 +1,7 @@
+{
+  "parent": "fallencrowns:block/glowing_cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "fallencrowns:block/ember_crystal"
+  }
+}

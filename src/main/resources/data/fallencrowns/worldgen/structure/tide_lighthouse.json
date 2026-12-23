@@ -1,0 +1,14 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/tide_lighthouse",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:tide_lighthouse",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 10,
+  "level": 6,
+  "foundation": {
+    "Name": "minecraft:stone"
+  }
+}

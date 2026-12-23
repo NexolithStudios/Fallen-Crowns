@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fallencrowns:block/pale_turf"
+      },
+      {
+        "model": "fallencrowns:block/pale_turf",
+        "y": 90
+      },
+      {
+        "model": "fallencrowns:block/pale_turf",
+        "y": 180
+      },
+      {
+        "model": "fallencrowns:block/pale_turf",
+        "y": 270
+      }
+    ]
+  }
+}

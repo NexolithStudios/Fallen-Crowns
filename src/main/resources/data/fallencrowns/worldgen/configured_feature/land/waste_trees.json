@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": "fallencrowns:tree/charred_bare",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.3,
+        "feature": {
+          "feature": "fallencrowns:tree/charred",
+          "placement": []
+        }
+      }
+    ]
+  }
+}

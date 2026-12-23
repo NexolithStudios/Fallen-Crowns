@@ -35,6 +35,7 @@ public final class ModParticles {
       "briar_leaf",
       "dodge_puff",
       "ember_ash",
+      "golden_leaf",
       "healing_mote",
       "rose_petal",
       "sand_grain",

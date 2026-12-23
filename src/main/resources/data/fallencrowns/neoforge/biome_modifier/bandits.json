@@ -1,0 +1,24 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#fallencrowns:bandits",
+  "spawners": [
+    {
+      "type": "fallencrowns:bandit",
+      "weight": 9,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "fallencrowns:bandit_archer",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "fallencrowns:bandit_brute",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

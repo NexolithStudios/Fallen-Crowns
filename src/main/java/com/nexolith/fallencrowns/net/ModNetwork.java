@@ -2,10 +2,14 @@ package com.nexolith.fallencrowns.net;
 
 import com.nexolith.fallencrowns.client.ClientHandlers;
 import com.nexolith.fallencrowns.combat.Dodge;
+import com.nexolith.fallencrowns.combat.Stamina;
 import com.nexolith.fallencrowns.combat.Swing;
 import com.nexolith.fallencrowns.cutscene.Cutscenes;
+import com.nexolith.fallencrowns.menu.HeroMenu;
 import com.nexolith.fallencrowns.power.Powers;
 import com.nexolith.fallencrowns.quest.Dialogue;
+import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.travel.Waystones;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -28,6 +32,24 @@ public final class ModNetwork {
       }
     );
     registrar.playToServer(
+      SkillPayload.TYPE,
+      SkillPayload.CODEC,
+      (payload, context) -> {
+        if (context.player() instanceof ServerPlayer player) {
+          Heroes.onRequest(player, payload);
+        }
+      }
+    );
+    registrar.playToServer(
+      OpenHeroPayload.TYPE,
+      OpenHeroPayload.CODEC,
+      (payload, context) -> {
+        if (context.player() instanceof ServerPlayer player) {
+          HeroMenu.open(player);
+        }
+      }
+    );
+    registrar.playToServer(
       DialogueChoicePayload.TYPE,
       DialogueChoicePayload.CODEC,
       (payload, context) -> {
@@ -35,6 +57,20 @@ public final class ModNetwork {
           Dialogue.onChoice(player, payload);
         }
       }
+    );
+    registrar.playToServer(
+      TravelPayload.TYPE,
+      TravelPayload.CODEC,
+      (payload, context) -> {
+        if (context.player() instanceof ServerPlayer player) {
+          Waystones.onRequest(player, payload);
+        }
+      }
+    );
+    registrar.playToClient(
+      WaystonesPayload.TYPE,
+      WaystonesPayload.CODEC,
+      (payload, context) -> ClientHandlers.waystones(payload)
     );
     registrar.playToClient(
       AnimatePayload.TYPE,
@@ -45,6 +81,16 @@ public final class ModNetwork {
       PowersPayload.TYPE,
       PowersPayload.CODEC,
       (payload, context) -> Powers.receive(context.player(), payload)
+    );
+    registrar.playToClient(
+      StaminaPayload.TYPE,
+      StaminaPayload.CODEC,
+      (payload, context) -> Stamina.receive(context.player(), payload)
+    );
+    registrar.playToClient(
+      PlacePayload.TYPE,
+      PlacePayload.CODEC,
+      (payload, context) -> ClientHandlers.place(payload)
     );
     registrar.playToClient(
       QuestsPayload.TYPE,

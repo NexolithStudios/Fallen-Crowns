@@ -1,6 +1,9 @@
 package com.nexolith.fallencrowns.quest;
 
+import com.nexolith.fallencrowns.entity.ModEntities;
 import com.nexolith.fallencrowns.item.ModItems;
+import com.nexolith.fallencrowns.raid.Raids;
+import com.nexolith.fallencrowns.raid.Town;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -16,6 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -31,6 +35,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -44,6 +49,11 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
 
   private static final int HOME_RANGE = 10;
   private static final int RESTOCK_TICKS = 24000;
+  private static final int RECRUIT_TICKS = 2400;
+  private static final int GUARDS = 5;
+
+  /** Goes up whenever they sell something new, so old worlds get it too. */
+  private static final int STOCK_VERSION = 2;
 
   private final AnimatableInstanceCache cache =
     GeckoLibUtil.createInstanceCache(this);
@@ -94,6 +104,11 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
     if (level().isClientSide) return;
     if (home == null) home = blockPosition();
     if (tickCount % 100 == 1) restrictTo(home, HOME_RANGE);
+    if (
+      tickCount % RECRUIT_TICKS == 0 &&
+      role().equals("captain") &&
+      level() instanceof ServerLevel server
+    ) recruit(server);
     if (tickCount % RESTOCK_TICKS == 0) {
       getOffers().forEach(MerchantOffer::resetUses);
     }
@@ -126,6 +141,36 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
     openTradingScreen(player, getDisplayName(), 1);
   }
 
+  /** The town is safe again. */
+  public void cheer() {
+    triggerAnim("main", "wave");
+    playSound(SoundEvents.VILLAGER_CELEBRATE, 1, getVoicePitch());
+  }
+
+  /** Robbed: nothing left to sell until the next delivery. */
+  public void sellOut() {
+    getOffers().forEach(MerchantOffer::setToOutOfStock);
+  }
+
+  // Someone has to stand watch, so the captain finds new guards.
+  private void recruit(ServerLevel level) {
+    Town town = Town.at(level, blockPosition());
+    if (town == null || Raids.running(town) != null) return;
+    int guards = level
+      .getEntitiesOfClass(TownGuard.class, getBoundingBox().inflate(70))
+      .size();
+    if (guards >= GUARDS) return;
+    BlockPos spot = town
+      .square()
+      .offset(random.nextInt(17) - 8, 0, random.nextInt(17) - 8);
+    TownGuard guard = ModEntities.GUARD.get().spawn(
+      level,
+      level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spot),
+      MobSpawnType.EVENT
+    );
+    if (guard != null) guard.setHome(town.square());
+  }
+
   void nod() {
     triggerAnim("main", "nod");
   }
@@ -146,6 +191,7 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
         sell("common_whetstone", 3, "crown_coin", 3);
         sell("fine_whetstone", 2, "crown_coin", 6);
         sell("royal_forge", 1, "crown_coin", 20);
+        sell("wayfarer_ring", 1, "crown_coin", 8);
         sell("kingsteel_ingot", 4, "crown_coin", 6);
         sell("wayfarer_helmet", 1, "crown_coin", 4);
         sell("wayfarer_chestplate", 1, "crown_coin", 7);
@@ -160,6 +206,7 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
         sell("hunters_stew", 2, "crown_coin", 2);
         sell("kings_roast", 1, "crown_coin", 5);
         sell("expedition_campfire", 1, "crown_coin", 6);
+        sell("wayfarer_cloak", 1, "crown_coin", 8);
         buy("minecraft:wheat", 24, 1);
         buy("minecraft:beef", 12, 1);
       }
@@ -171,6 +218,8 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
         sell("lockpick", 2, "crown_coin", 3);
         sell("fire_bomb", 4, "crown_coin", 3);
         sell("recall_scroll", 1, "crown_coin", 5);
+        sell("wayfarer_amulet", 1, "crown_coin", 10);
+        sell("sealed_relic", 1, "crown_coin", 18);
         sell("compass_of_crowns", 1, "crown_coin", 14);
         buy("minecraft:emerald", 1, 1);
       }
@@ -253,12 +302,14 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
   public void addAdditionalSaveData(CompoundTag tag) {
     super.addAdditionalSaveData(tag);
     if (home != null) tag.putLong("Home", home.asLong());
+    tag.putInt("StockVersion", STOCK_VERSION);
   }
 
   @Override
   public void readAdditionalSaveData(CompoundTag tag) {
     super.readAdditionalSaveData(tag);
     if (tag.contains("Home")) home = BlockPos.of(tag.getLong("Home"));
+    if (tag.getInt("StockVersion") < STOCK_VERSION) offers = null;
   }
 
   // ---- animation ----

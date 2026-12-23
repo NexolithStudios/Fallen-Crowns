@@ -1,0 +1,24 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:void_outpost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "fallencrowns:spaced",
+    "salt": 71040224,
+    "spacing": 13,
+    "separation": 5,
+    "away_from": [
+      {
+        "set": "fallencrowns:hollow_thrones",
+        "chunks": 8
+      },
+      {
+        "set": "minecraft:end_cities",
+        "chunks": 5
+      }
+    ]
+  }
+}

@@ -24,11 +24,12 @@ public final class StaminaHud {
     ) return;
 
     float stamina = Stamina.get(mc.player);
-    if (stamina >= Stamina.MAX) return;
+    float max = Stamina.max(mc.player);
+    if (stamina >= max) return;
 
     int x = graphics.guiWidth() / 2 + 2;
     int y = graphics.guiHeight() - mc.gui.rightHeight - 4;
-    int filled = Math.round((81 * stamina) / Stamina.MAX);
+    int filled = Math.round((81 * stamina) / max);
     graphics.blitSprite(FRAME, x, y, 97, 13);
     graphics.blitSprite(FILL, 81, 5, 0, 0, x + 8, y + 4, filled, 5);
     mc.gui.rightHeight += 14;

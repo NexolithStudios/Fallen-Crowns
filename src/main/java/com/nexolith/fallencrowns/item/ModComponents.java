@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns.item;
 
 import com.mojang.serialization.Codec;
 import com.nexolith.fallencrowns.FallenCrowns;
+import com.nexolith.fallencrowns.loot.Find;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -43,6 +44,17 @@ public final class ModComponents {
     DataComponentType<?>,
     DataComponentType<Integer>
   > PAGE = number("page");
+
+  /** The quality and bonuses of a find. */
+  public static final DeferredHolder<
+    DataComponentType<?>,
+    DataComponentType<Find>
+  > FIND = COMPONENTS.register("find", () ->
+    DataComponentType.<Find>builder()
+      .persistent(Find.CODEC)
+      .networkSynchronized(Find.STREAM_CODEC)
+      .build()
+  );
 
   private static DeferredHolder<
     DataComponentType<?>,

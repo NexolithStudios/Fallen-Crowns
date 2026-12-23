@@ -4,10 +4,14 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
+import com.nexolith.fallencrowns.loot.Bonus;
+import com.nexolith.fallencrowns.loot.Gear;
 import com.nexolith.fallencrowns.net.ModNetwork;
 import com.nexolith.fallencrowns.net.PowerPayload;
 import com.nexolith.fallencrowns.net.PowersPayload;
 import com.nexolith.fallencrowns.net.ToastPayload;
+import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.skill.Skill;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +33,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 @EventBusSubscriber(modid = FallenCrowns.MOD_ID)
 public final class Powers {
 
-  public static final int SLOTS = 3;
+  public static final int SLOTS = 4;
   public static final int EMPTY = -1;
 
   public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -42,7 +46,7 @@ public final class Powers {
     AttachmentType<?>,
     AttachmentType<Data>
   > DATA = ATTACHMENTS.register("powers", () ->
-    AttachmentType.builder(() -> new Data(0, List.of(EMPTY, EMPTY, EMPTY)))
+    AttachmentType.builder(() -> new Data(0, List.of()))
       .serialize(Data.CODEC)
       .copyOnDeath()
       .build()
@@ -80,6 +84,15 @@ public final class Powers {
       return (claimed & (1 << power.ordinal())) != 0;
     }
 
+    /** How many of the eight crowns this player has taken. */
+    public int crowns() {
+      int count = 0;
+      for (Power power : Power.values()) {
+        if (!power.isArt() && has(power)) count++;
+      }
+      return count;
+    }
+
     /** The power in a slot, or null. */
     public Power slot(int slot) {
       int index = slots.get(slot);
@@ -97,12 +110,27 @@ public final class Powers {
     return player.getData(DATA);
   }
 
-  public static void claim(ServerPlayer player, Realm realm) {
+  /** Puts it on the first free key, too. */
+  public static void learn(ServerPlayer player, Power power) {
     Data data = of(player);
-    Power power = Power.of(realm);
     data.claimed |= 1 << power.ordinal();
     int free = data.slots.indexOf(EMPTY);
     if (free >= 0) data.slots.set(free, power.ordinal());
+    sync(player);
+  }
+
+  public static void forgetArts(ServerPlayer player) {
+    Data data = of(player);
+    for (Power power : Power.values()) {
+      if (!power.isArt()) continue;
+      data.claimed &= ~(1 << power.ordinal());
+      data.slots.replaceAll(slot -> slot == power.ordinal() ? EMPTY : slot);
+    }
+    sync(player);
+  }
+
+  public static void claim(ServerPlayer player, Realm realm) {
+    learn(player, Power.of(realm));
     ModNetwork.animate(player, "claim_crown", 64, false);
     PacketDistributor.sendToPlayer(
       player,
@@ -118,7 +146,6 @@ public final class Powers {
         1,
         1
       );
-    sync(player);
   }
 
   /** A key was pressed, or the powers screen moved something. */
@@ -131,8 +158,12 @@ public final class Powers {
       Power power = data.slot(slot);
       if (power == null || data.cooldown(player, power) > 0) return;
       if (!PowerUses.use(player, power)) return;
+      float faster =
+        Heroes.percent(player, Skill.CROWN_BOND) +
+        Gear.percent(player, Bonus.FOCUS);
       data.readyAt[power.ordinal()] =
-        player.level().getGameTime() + power.cooldown;
+        player.level().getGameTime() +
+        Math.round(power.cooldown * Math.max(0.3F, 1 - faster));
     } else {
       int power = payload.power();
       if (power >= Power.values().length) return;
@@ -141,6 +172,13 @@ public final class Powers {
       if (other >= 0) data.slots.set(other, data.slots.get(slot));
       data.slots.set(slot, Math.max(EMPTY, power));
     }
+    sync(player);
+  }
+
+  /** Makes everything that is recharging ready sooner. */
+  public static void hasten(ServerPlayer player, int ticks) {
+    Data data = of(player);
+    for (int i = 0; i < data.readyAt.length; i++) data.readyAt[i] -= ticks;
     sync(player);
   }
 
