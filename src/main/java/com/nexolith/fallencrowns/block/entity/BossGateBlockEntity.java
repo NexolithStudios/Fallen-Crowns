@@ -66,6 +66,8 @@ public class BossGateBlockEntity extends BlockEntity implements GeoBlockEntity {
       )
         .triggerableAnim("open", RawAnimation.begin().thenPlay("open"))
         .triggerableAnim("slam", RawAnimation.begin().thenPlay("slam"))
+        // The marks in the animation files are only notes.
+        .setCustomInstructionKeyframeHandler(mark -> {})
     );
   }
 

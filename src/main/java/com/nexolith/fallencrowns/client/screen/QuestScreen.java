@@ -5,6 +5,7 @@ import com.nexolith.fallencrowns.quest.Quest;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
@@ -57,7 +58,7 @@ public class QuestScreen extends Screen {
     float partialTick
   ) {
     renderTransparentBackground(graphics);
-    graphics.blit(BACKGROUND, left, top, 0, 0, WIDTH, HEIGHT);
+    graphics.blit(BACKGROUND, left, top, 0, 0, WIDTH, HEIGHT, 256, 180);
   }
 
   @Override
@@ -92,9 +93,9 @@ public class QuestScreen extends Screen {
     if (i == selected) {
       graphics.fill(page, y - 2, page + PAGE_WIDTH, y + ROW - 3, 0x30A07020);
     }
-    FormattedCharSequence name = font
-      .split(quest.title(), PAGE_WIDTH - 6)
-      .getFirst();
+    FormattedCharSequence name = Language.getInstance().getVisualOrder(
+      font.ellipsize(quest.title(), PAGE_WIDTH - 6)
+    );
     graphics.drawString(font, name, page + 4, y, INK, false);
     graphics.fill(page + 4, y + 11, page + PAGE_WIDTH - 4, y + 13, 0x40604020);
     int filled = Math.round((PAGE_WIDTH - 8) * done(quest, i));

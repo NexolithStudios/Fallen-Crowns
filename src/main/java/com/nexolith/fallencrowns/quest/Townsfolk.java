@@ -281,6 +281,8 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
     for (String name : new String[] { "talk", "wave", "nod", work() }) {
       main.triggerableAnim(name, RawAnimation.begin().thenPlay(name));
     }
+    // The marks in the animation files are only notes.
+    main.setCustomInstructionKeyframeHandler(mark -> {});
     controllers.add(main);
   }
 

@@ -61,7 +61,10 @@ public abstract class GeoMagicItem extends Item implements GeoItem {
     controllers.add(
       new AnimationController<>(this, "main", 3, state ->
         state.setAndContinue(IDLE)
-      ).triggerableAnim("cast", RawAnimation.begin().thenPlay("cast"))
+      )
+        .triggerableAnim("cast", RawAnimation.begin().thenPlay("cast"))
+        // The marks in the animation files are only notes.
+        .setCustomInstructionKeyframeHandler(mark -> {})
     );
   }
 

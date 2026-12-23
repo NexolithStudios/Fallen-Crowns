@@ -46,7 +46,8 @@ public class AltarScreen extends AbstractContainerScreen<AltarMenu> {
 
   @Override
   protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-    super.renderLabels(graphics, mouseX, mouseY);
+    // The slots start so high up that the title only fits above them.
+    graphics.drawCenteredString(font, title, imageWidth / 2, -12, 0xFFD76A);
     graphics.drawWordWrap(font, hint(), 108, 19, 58, 0xCFC6E8);
   }
 

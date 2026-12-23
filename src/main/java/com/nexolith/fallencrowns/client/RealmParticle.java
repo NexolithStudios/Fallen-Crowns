@@ -1,6 +1,8 @@
 package com.nexolith.fallencrowns.client;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.Locale;
+import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
@@ -43,6 +45,13 @@ public class RealmParticle extends TextureSheetParticle {
   public void tick() {
     super.tick();
     setSpriteFromAge(sprites);
+  }
+
+  // Right in front of your eyes it would cover half the screen.
+  @Override
+  public void render(VertexConsumer buffer, Camera camera, float partialTick) {
+    if (camera.getPosition().distanceToSqr(x, y, z) < 0.64) return;
+    super.render(buffer, camera, partialTick);
   }
 
   @Override

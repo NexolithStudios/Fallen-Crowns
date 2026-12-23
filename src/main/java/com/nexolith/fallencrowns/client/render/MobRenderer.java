@@ -8,6 +8,7 @@ import java.util.Set;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
@@ -38,6 +39,15 @@ public class MobRenderer extends GeoEntityRenderer<RealmMob> {
   @Override
   protected float getDeathMaxRotation(RealmMob mob) {
     return 0;
+  }
+
+  // Bosses are so tall that their eyes are far away from the lamps.
+  @Override
+  protected int getBlockLightLevel(RealmMob mob, BlockPos pos) {
+    return Math.max(
+      super.getBlockLightLevel(mob, pos),
+      super.getBlockLightLevel(mob, mob.blockPosition())
+    );
   }
 
   @Override

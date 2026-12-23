@@ -149,6 +149,7 @@ public class StationMenu extends AbstractContainerMenu {
     if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
     else slot.setChanged();
     slot.onTake(player, stack);
+    block.setChanged();
     return before;
   }
 

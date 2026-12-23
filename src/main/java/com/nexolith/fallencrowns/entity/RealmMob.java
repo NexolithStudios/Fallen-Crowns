@@ -100,6 +100,11 @@ public class RealmMob extends Monster implements GeoEntity {
   private int quietTicks;
   private boolean justSpawned;
 
+  // Only for the walk animation: blocks per second, and how fast the legs go.
+  private double pace;
+  private double gait = 1;
+  private boolean running;
+
   public RealmMob(EntityType<? extends RealmMob> type, Level level) {
     super(type, level);
     kind = kindOf(type);
@@ -172,7 +177,7 @@ public class RealmMob extends Monster implements GeoEntity {
     MobKind kind = kindOf(getType());
     // The drowned walk on the sea floor.
     if (kind.realm != Realm.TIDE) goalSelector.addGoal(0, new FloatGoal(this));
-    goalSelector.addGoal(1, new FightGoal(this));
+    goalSelector.addGoal(1, new FightGoal(this, kind.keepsAway()));
     goalSelector.addGoal(
       5,
       switch (kind.movement) {
@@ -494,11 +499,6 @@ public class RealmMob extends Monster implements GeoEntity {
   }
 
   @Override
-  public boolean canBreatheUnderwater() {
-    return kind.realm == Realm.TIDE || super.canBreatheUnderwater();
-  }
-
-  @Override
   public boolean isPushedByFluid() {
     return kind.realm != Realm.TIDE;
   }
@@ -628,6 +628,12 @@ public class RealmMob extends Monster implements GeoEntity {
     );
     if (!kind.awaken.isEmpty()) trigger(main, kind.awaken);
     if (kind.enrages) trigger(main, MobKinds.ENRAGE.get(kind.id).animation());
+    // Attacks keep their own speed, or the hits wouldn't match what you see.
+    main.setAnimationSpeedHandler(mob ->
+      mob.isDeadOrDying() || main.isPlayingTriggeredAnimation() ? 1.0 : mob.gait
+    );
+    // The hit marks in the files are only notes, see MobKinds.
+    main.setCustomInstructionKeyframeHandler(mark -> {});
     controllers.add(main);
   }
 
@@ -639,8 +645,6 @@ public class RealmMob extends Monster implements GeoEntity {
   }
 
   private PlayState animate(AnimationState<RealmMob> state) {
-    AnimationController<RealmMob> controller = state.getController();
-    controller.setAnimationSpeed(1);
     if (isDeadOrDying()) {
       return state.setAndContinue(
         RawAnimation.begin().thenPlayAndHold("death")
@@ -649,21 +653,36 @@ public class RealmMob extends Monster implements GeoEntity {
     if (isDormant() && !kind.sleep.isEmpty()) {
       return state.setAndContinue(RawAnimation.begin().thenLoop(kind.sleep));
     }
-    double speed =
-      getPosition(1).subtract(getPosition(0)).horizontalDistance() * 20;
-    if (speed < 0.15 && kind.movement == Movement.WALK) {
+    if (isStanding()) {
       return state.setAndContinue(RawAnimation.begin().thenLoop(kind.idle));
-    }
-    boolean running =
-      !kind.run.isEmpty() && speed > (kind.walkSpeed + kind.runSpeed) / 2;
-    if (kind.movement == Movement.WALK) {
-      controller.setAnimationSpeed(
-        Mth.clamp(speed / (running ? kind.runSpeed : kind.walkSpeed), 0.5, 2.5)
-      );
     }
     return state.setAndContinue(
       RawAnimation.begin().thenLoop(running ? kind.run : kind.walk)
     );
+  }
+
+  private boolean isStanding() {
+    return pace < 0.15 && kind.movement == Movement.WALK;
+  }
+
+  @Override
+  public void tick() {
+    super.tick();
+    if (level().isClientSide) updatePace();
+  }
+
+  // Everything changes slowly here, because positions arrive in small jumps and
+  // the legs would jump along.
+  private void updatePace() {
+    double speed = position().subtract(xo, yo, zo).horizontalDistance() * 20;
+    pace = Mth.lerp(0.3, pace, speed);
+    double fast = (kind.walkSpeed + kind.runSpeed) / 2;
+    running = !kind.run.isEmpty() && pace > (running ? fast * 0.85 : fast);
+    double wanted =
+      isStanding() || kind.movement != Movement.WALK
+        ? 1
+        : pace / (running ? kind.runSpeed : kind.walkSpeed);
+    gait = Mth.lerp(0.06, gait, Mth.clamp(wanted, 0.5, 2.5));
   }
 
   @Override

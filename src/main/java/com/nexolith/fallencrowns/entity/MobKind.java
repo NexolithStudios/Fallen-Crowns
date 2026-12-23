@@ -75,6 +75,13 @@ public final class MobKind {
     return rank == Rank.BOSS;
   }
 
+  /** Casters can't hit you up close, so they stay away from you. */
+  boolean keepsAway() {
+    return attacks
+      .stream()
+      .noneMatch(attack -> attack.minRange() == 0 && attack.cooldown() == 0);
+  }
+
   /** How much poise damage it takes to stagger this creature. */
   public float poise() {
     return switch (rank) {

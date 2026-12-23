@@ -16,6 +16,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -218,11 +219,15 @@ final class MobActions {
   static void blink(RealmMob mob) {
     LivingEntity target = mob.getTarget();
     if (target == null) return;
-    Vec3 behind = target
-      .position()
-      .subtract(Vec3.directionFromRotation(0, target.getYRot()).scale(3));
+    Vec3 spot = mob.kind().keepsAway()
+      ? DefaultRandomPos.getPosAway(mob, 12, 4, target.position())
+      : null;
+    if (spot == null) {
+      Vec3 look = Vec3.directionFromRotation(0, target.getYRot());
+      spot = target.position().subtract(look.scale(3));
+    }
     mob.playSound(SoundEvents.ENDERMAN_TELEPORT, 1, 0.8F);
-    if (!mob.randomTeleport(behind.x, behind.y, behind.z, true)) {
+    if (!mob.randomTeleport(spot.x, spot.y, spot.z, true)) {
       mob.randomTeleport(target.getX() + 3, target.getY(), target.getZ(), true);
     }
     mob.faceTarget(360);

@@ -149,14 +149,13 @@ public final class Quests {
   }
 
   private static void take(ServerPlayer player, Quest quest) {
-    int left = quest.kind().goal;
-    for (ItemStack stack : player.getInventory().items) {
-      if (left <= 0) return;
-      if (!stack.is(quest.wanted())) continue;
-      int taken = Math.min(left, stack.getCount());
-      stack.shrink(taken);
-      left -= taken;
-    }
+    player
+      .getInventory()
+      .clearOrCountMatchingItems(
+        stack -> stack.is(quest.wanted()),
+        quest.kind().goal,
+        player.inventoryMenu.getCraftSlots()
+      );
   }
 
   /** Quest boards and scrolls: hand in a finished hunt, or get a new one. */

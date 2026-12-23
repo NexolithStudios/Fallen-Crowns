@@ -91,6 +91,8 @@ public class SpikeTrapBlockEntity
           RawAnimation.begin().thenPlayAndHold("trigger")
         )
         .triggerableAnim("retract", RawAnimation.begin().thenPlay("retract"))
+        // The marks in the animation files are only notes.
+        .setCustomInstructionKeyframeHandler(mark -> {})
     );
   }
 

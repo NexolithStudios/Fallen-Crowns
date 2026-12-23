@@ -103,7 +103,7 @@ public class DialogueScreen extends Screen {
     int mouseY,
     float partialTick
   ) {
-    graphics.blit(BACKGROUND, left, top, 0, 0, WIDTH, HEIGHT);
+    graphics.blit(BACKGROUND, left, top, 0, 0, WIDTH, HEIGHT, 256, 128);
     InventoryScreen.renderEntityInInventoryFollowsMouse(
       graphics,
       left + 12,
@@ -112,8 +112,8 @@ public class DialogueScreen extends Screen {
       top + 58,
       36,
       0.6F,
-      mouseX,
-      mouseY,
+      left + 50,
+      top + 36,
       folk
     );
   }

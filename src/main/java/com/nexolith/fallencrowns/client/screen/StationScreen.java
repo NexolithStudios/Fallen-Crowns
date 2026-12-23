@@ -120,6 +120,12 @@ public class StationScreen extends AbstractContainerScreen<StationMenu> {
     }
   }
 
+  // Minecraft's dark labels can't be read on these dark backgrounds.
+  @Override
+  protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+    graphics.drawString(font, title, 10, titleLabelY, 0xFFE9B0);
+  }
+
   @Override
   public void render(
     GuiGraphics graphics,

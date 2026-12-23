@@ -43,7 +43,7 @@ public final class MobKinds {
       .moves("walk", 0.27, "", 1)
       .lasts(48, 30)
       .also("spawn")
-      .attack("cast_bolt", 26, 3, 18, 10, 30).shoot(14, Spell.SPECTRAL_BLADE, 1, 0, 1)
+      .attack("cast_bolt", 26, 0, 18, 10, 30).shoot(14, Spell.SPECTRAL_BLADE, 1, 0, 1)
       .attack("cast_ritual", 52, 4, 18, 5, 160).cast(41, Spell.KINGS_FALL, 1, 1.6F)
       .attack("teleport", 24, 0, 4, 8, 120).blink(12);
     add("horn_knight", Realm.HOLD, Rank.MINI_BOSS, Movement.WALK, 0.95F, 2.7F, 185, 8.2, 0.27, 6)
@@ -278,7 +278,7 @@ public final class MobKinds {
     add("stormling", Realm.STORM, Rank.MOB, Movement.WALK, 1.05F, 1.75F, 45, 10.3, 0.28, 7)
       .moves("move", 1.6, "", 1)
       .lasts(32, 30)
-      .attack("attack_zap", 26, 3, 16, 10, 40).shoot(14, Spell.LIGHTNING_SPEAR, 1, 0, 1)
+      .attack("attack_zap", 26, 0, 16, 10, 40).shoot(14, Spell.LIGHTNING_SPEAR, 1, 0, 1)
       .attack("attack_burst", 36, 0, 4, 8, 90).slam(20, 3.4, 1.3F);
     add("storm_valkyrie", Realm.STORM, Rank.MINI_BOSS, Movement.WALK, 0.95F, 2.9F, 410, 15.4, 0.31, 11)
       .moves("walk", 1.22, "", 1)
@@ -302,7 +302,7 @@ public final class MobKinds {
       .moves("walk", 1.6, "", 1)
       .lasts(28, 30)
       .attack("attack_leap", 22, 4, 12, 7, 80).leap(7, 15).hit(15, 2.47, 130, 1.4F)
-      .attack("attack_gaze", 32, 3, 14, 8, 70).shoot(16, Spell.VOID_ORB, 1, 0, 1);
+      .attack("attack_gaze", 32, 0, 14, 8, 70).shoot(16, Spell.VOID_ORB, 1, 0, 1);
     add("rift_stalker", Realm.VOID, Rank.MOB, Movement.WALK, 0.6F, 2.75F, 77, 13.4, 0.33, 8)
       .moves("walk", 1.33, "run", 4.9)
       .lasts(40, 30)
@@ -313,7 +313,7 @@ public final class MobKinds {
     add("hollow_acolyte", Realm.VOID, Rank.MOB, Movement.WALK, 0.75F, 2.65F, 63, 12.9, 0.2, 8)
       .moves("move", 1.6, "", 1)
       .lasts(36, 30)
-      .attack("cast_void_orb", 28, 3, 18, 10, 40).shoot(16, Spell.VOID_ORB, 1, 0, 1)
+      .attack("cast_void_orb", 28, 0, 18, 10, 40).shoot(16, Spell.VOID_ORB, 1, 0, 1)
       .attack("cast_rift", 44, 3, 20, 3, 400).summon(34, "voidling", 2);
     add("crown_devourer", Realm.VOID, Rank.MINI_BOSS, Movement.WALK, 1.8F, 3.15F, 550, 18.3, 0.26, 11)
       .moves("walk", 1.01, "", 1)

@@ -259,7 +259,11 @@ public class SpellEntity extends Entity implements GeoEntity {
   }
 
   private void serverTick(ServerLevel level, int phase) {
-    if (owner != null && owner.isRemoved()) owner = null;
+    // Without its owner it couldn't tell friends from enemies anymore.
+    if (owner != null && (owner.isRemoved() || owner.level() != level)) {
+      discard();
+      return;
+    }
     Spell spell = spell();
     phaseAge++;
     switch (spell.kind) {
@@ -649,7 +653,15 @@ public class SpellEntity extends Entity implements GeoEntity {
   public void registerControllers(
     AnimatableManager.ControllerRegistrar controllers
   ) {
-    controllers.add(new AnimationController<>(this, "spell", 0, this::animate));
+    // The marks in the animation files are only notes.
+    controllers.add(
+      new AnimationController<>(
+        this,
+        "spell",
+        0,
+        this::animate
+      ).setCustomInstructionKeyframeHandler(mark -> {})
+    );
   }
 
   private PlayState animate(AnimationState<SpellEntity> state) {

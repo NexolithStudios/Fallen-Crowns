@@ -55,7 +55,7 @@ public class AltarBlockEntity
 
     @Override
     public int getSlotLimit(int slot) {
-      return slot == 0 ? 1 : 64;
+      return slot == 0 ? 1 : ORE_PER_SLOT;
     }
 
     @Override
@@ -223,7 +223,10 @@ public class AltarBlockEntity
     controllers.add(
       new AnimationController<>(this, "main", 5, state ->
         state.setAndContinue(RawAnimation.begin().thenLoop("idle"))
-      ).triggerableAnim("awaken", RawAnimation.begin().thenPlay("awaken"))
+      )
+        .triggerableAnim("awaken", RawAnimation.begin().thenPlay("awaken"))
+        // The marks in the animation files are only notes.
+        .setCustomInstructionKeyframeHandler(mark -> {})
     );
   }
 

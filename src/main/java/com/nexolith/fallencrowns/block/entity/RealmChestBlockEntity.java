@@ -181,6 +181,8 @@ public class RealmChestBlockEntity
       )
         .triggerableAnim("open", RawAnimation.begin().thenPlayAndHold("open"))
         .triggerableAnim("close", RawAnimation.begin().thenPlay("close"))
+        // The marks in the animation files are only notes.
+        .setCustomInstructionKeyframeHandler(mark -> {})
     );
   }
 
