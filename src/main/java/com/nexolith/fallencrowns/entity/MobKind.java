@@ -46,6 +46,7 @@ public final class MobKind {
   int deathTicks = 20;
   int staggerTicks = 30;
   boolean enrages;
+  boolean hides;
 
   MobKind(
     String id,
@@ -116,6 +117,12 @@ public final class MobKind {
     this.sleep = sleep;
     this.awaken = awaken;
     this.awakenTicks = awakenTicks;
+    return this;
+  }
+
+  /** Nobody sees it before it wakes up. */
+  MobKind hides() {
+    hides = true;
     return this;
   }
 

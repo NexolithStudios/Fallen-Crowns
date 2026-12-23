@@ -2,6 +2,8 @@ package com.nexolith.fallencrowns.entity;
 
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.combat.Stagger;
+import com.nexolith.fallencrowns.cutscene.Cutscenes;
+import com.nexolith.fallencrowns.cutscene.Stage;
 import com.nexolith.fallencrowns.effect.ModEffects;
 import com.nexolith.fallencrowns.entity.MobKind.Movement;
 import com.nexolith.fallencrowns.entity.MobKind.Rank;
@@ -11,11 +13,13 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -83,6 +87,9 @@ public class RealmMob extends Monster implements GeoEntity {
 
   final List<Vec3> marks = new ArrayList<>();
 
+  /** Set by a cutscene once its body is gone. */
+  public boolean vanished;
+
   private final AnimatableInstanceCache cache =
     GeckoLibUtil.createInstanceCache(this);
   private final Map<Attack, Integer> cooldowns = new HashMap<>();
@@ -94,6 +101,12 @@ public class RealmMob extends Monster implements GeoEntity {
   @Nullable
   private Attack attack;
 
+  @Nullable
+  private Stage stage;
+
+  private boolean acting;
+  private boolean onlyForShow;
+  private int visibleFrom;
   private int attackTick;
   private int pause;
   private int waking;
@@ -232,6 +245,11 @@ public class RealmMob extends Monster implements GeoEntity {
     super.addAdditionalSaveData(tag);
     tag.putBoolean("Dormant", isDormant());
     tag.putBoolean("Enraged", isEnraged());
+    if (stage != null) {
+      Stage.CODEC.encodeStart(NbtOps.INSTANCE, stage).ifSuccess(saved ->
+        tag.put("Stage", saved)
+      );
+    }
   }
 
   @Override
@@ -239,7 +257,70 @@ public class RealmMob extends Monster implements GeoEntity {
     super.readAdditionalSaveData(tag);
     entityData.set(DORMANT, tag.getBoolean("Dormant"));
     entityData.set(ENRAGED, tag.getBoolean("Enraged"));
+    Stage.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("Stage")).ifSuccess(
+      saved -> stage = saved
+    );
     if (bossBar != null) bossBar.setName(getDisplayName());
+  }
+
+  // ---- cutscenes ----
+
+  /** Where the films of this boss play, once it had one. */
+  @Nullable
+  public Stage stage() {
+    return stage;
+  }
+
+  /** Takes its place and stands still until the film is over. */
+  public void act(Stage stage) {
+    this.stage = stage;
+    acting = true;
+    stopAttack();
+    getNavigation().stop();
+    setDeltaMovement(Vec3.ZERO);
+    Vec3 pos = stage.origin();
+    moveTo(pos.x, pos.y, pos.z, stage.yaw(), 0);
+    yBodyRot = stage.yaw();
+    yHeadRot = stage.yaw();
+  }
+
+  public void play(String animation) {
+    entityData.set(DORMANT, false);
+    triggerAnim("main", animation);
+  }
+
+  public void stopActing(@Nullable Player target) {
+    acting = false;
+    if (onlyForShow) {
+      discard();
+      return;
+    }
+    entityData.set(DORMANT, false);
+    pause = 20;
+    if (target != null && !target.isCreative()) setTarget(target);
+  }
+
+  public void setDormant() {
+    entityData.set(DORMANT, true);
+  }
+
+  /** Disappears without loot at the end of its film. */
+  public void onlyForShow() {
+    onlyForShow = true;
+  }
+
+  /** Not here yet, or not here anymore. */
+  public boolean isAway() {
+    return vanished || (kind.hides && (isDormant() || tickCount < visibleFrom));
+  }
+
+  // It would be seen for a moment while it blends into its first animation.
+  @Override
+  public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+    super.onSyncedDataUpdated(key);
+    if (DORMANT.equals(key) && !isDormant()) {
+      visibleFrom = tickCount + BLEND_TICKS + 1;
+    }
   }
 
   // ---- state ----
@@ -389,6 +470,7 @@ public class RealmMob extends Monster implements GeoEntity {
     return (
       super.isImmobile() ||
       isDormant() ||
+      acting ||
       waking > 0 ||
       hasEffect(Stagger.STAGGERED)
     );
@@ -401,9 +483,9 @@ public class RealmMob extends Monster implements GeoEntity {
 
     if (bossBar != null) {
       bossBar.setProgress(getHealth() / getMaxHealth());
-      bossBar.setVisible(!isDormant() && getTarget() != null);
+      bossBar.setVisible(!isDormant() && !acting && getTarget() != null);
     }
-    if (isDeadOrDying()) return;
+    if (isDeadOrDying() || acting) return;
     if (justSpawned && tickCount > 1) {
       justSpawned = false;
       if (kind.extras.contains("spawn")) triggerAnim("main", "spawn");
@@ -437,6 +519,7 @@ public class RealmMob extends Monster implements GeoEntity {
     Player player = level().getNearestPlayer(this, kind.isBoss() ? 14 : 7);
     if (player == null || player.isCreative() || player.isSpectator()) return;
     if (!hasLineOfSight(player)) return;
+    if (kind.isBoss() && Cutscenes.onApproach(this)) return;
     waking = kind.awakenTicks + BLEND_TICKS;
     setTarget(player);
     faceTarget(360);
@@ -508,6 +591,11 @@ public class RealmMob extends Monster implements GeoEntity {
     return kind.rank == Rank.MOB && super.removeWhenFarAway(distance);
   }
 
+  @Override
+  public boolean canUsePortal(boolean allowPassengers) {
+    return !kind.isBoss() && super.canUsePortal(allowPassengers);
+  }
+
   // No boats and minecarts for bosses.
   @Override
   protected boolean canRide(Entity vehicle) {
@@ -536,11 +624,18 @@ public class RealmMob extends Monster implements GeoEntity {
     triggerAnim("main", "death");
   }
 
+  @Override
+  protected void dropAllDeathLoot(ServerLevel level, DamageSource source) {
+    if (kind.isBoss()) Cutscenes.onDefeat(this);
+    super.dropAllDeathLoot(level, source);
+  }
+
   // The death animation has to finish before the body disappears.
   @Override
   protected void tickDeath() {
     deathTime++;
     if (
+      !acting &&
       deathTime >= kind.deathTicks + BLEND_TICKS &&
       !level().isClientSide &&
       !isRemoved()
@@ -622,6 +717,7 @@ public class RealmMob extends Monster implements GeoEntity {
     for (Attack option : kind.attacks) trigger(main, option.animation());
     for (String extra : kind.extras) trigger(main, extra);
     trigger(main, "stagger");
+    if (kind.isBoss()) trigger(main, "entrance");
     main.triggerableAnim(
       "death",
       RawAnimation.begin().thenPlayAndHold("death")

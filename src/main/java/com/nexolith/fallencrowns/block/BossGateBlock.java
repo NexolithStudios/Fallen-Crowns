@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns.block;
 
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.block.entity.BossGateBlockEntity;
+import com.nexolith.fallencrowns.cutscene.Cutscenes;
 import com.nexolith.fallencrowns.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +32,10 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/** Three wide, five tall, opened with the realm's key. Shuts after a while. */
+/**
+ * Three wide, five tall, opened with the realm's key. Shuts some time after its
+ * boss was beaten.
+ */
 public class BossGateBlock extends RealmBlock {
 
   public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
@@ -124,6 +128,9 @@ public class BossGateBlock extends RealmBlock {
         setOpen(level, pos, state, true);
         gate.triggerAnim("main", "open");
         level.scheduleTick(pos, state.getBlock(), OPEN_TICKS);
+        if (level instanceof ServerLevel server) {
+          Cutscenes.onGateOpened(server, pos, state.getValue(FACING));
+        }
       }
       return true;
     }
@@ -175,7 +182,7 @@ public class BossGateBlock extends RealmBlock {
     );
   }
 
-  // Never shuts on somebody.
+  // Never shuts on somebody, and never before its boss is beaten.
   @Override
   protected void tick(
     BlockState state,
@@ -185,6 +192,7 @@ public class BossGateBlock extends RealmBlock {
   ) {
     if (!state.getValue(OPEN)) return;
     if (
+      Cutscenes.bossBehind(level, pos, state.getValue(FACING)).isPresent() ||
       !level
         .getEntitiesOfClass(Player.class, new AABB(pos).inflate(24))
         .isEmpty()

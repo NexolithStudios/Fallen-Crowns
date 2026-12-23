@@ -76,6 +76,13 @@ public class SpellEntity extends Entity implements GeoEntity {
   @Nullable
   private Vec3 exit;
 
+  // The server never uses negative numbers, so these can't get mixed up.
+  private static int nextPropId = -1000;
+
+  /** Only props are bigger or smaller than usual. */
+  public float size = 1;
+
+  private int propTicks;
   private double floor; // where a meteor comes down
   private float damage;
   private int phaseAge;
@@ -147,6 +154,40 @@ public class SpellEntity extends Entity implements GeoEntity {
       0
     );
     effect.spawn();
+  }
+
+  /** Below zero, so they never meet the numbers of real entities. */
+  public static int nextPropId() {
+    return nextPropId--;
+  }
+
+  /** For cutscenes: only looks, only on one client, for so many ticks. */
+  public static SpellEntity prop(
+    Level level,
+    Spell spell,
+    @Nullable Realm realm,
+    Vec3 at,
+    float yaw,
+    float size,
+    int ticks
+  ) {
+    SpellEntity prop = create(
+      level,
+      spell,
+      realm == null ? Realm.HOLD : realm,
+      null,
+      at,
+      0
+    );
+    prop.setYRot(yaw);
+    prop.yRotO = yaw;
+    prop.setId(nextPropId());
+    prop.size = size;
+    prop.propTicks = ticks;
+    prop.noCulling = true;
+    prop.refreshDimensions();
+    prop.entityData.set(PHASE, prop.firstPhase());
+    return prop;
   }
 
   /** Two linked gates. Walking into one comes out of the other. */
@@ -240,7 +281,10 @@ public class SpellEntity extends Entity implements GeoEntity {
     if (phase != END) move();
     if (level() instanceof ServerLevel level) {
       serverTick(level, phase);
-    } else if (phase != END && random.nextInt(2) == 0) {
+      return;
+    }
+    if (propTicks > 0) propTick(phase);
+    if (phase != END && random.nextInt(2) == 0) {
       level().addParticle(
         ModParticles.of(realm(), spell().kind == Kind.BOLT ? "wisp" : "spark"),
         getRandomX(0.7),
@@ -250,6 +294,19 @@ public class SpellEntity extends Entity implements GeoEntity {
         0.02,
         0
       );
+    }
+  }
+
+  // Nobody else tells a prop when to end.
+  private void propTick(int phase) {
+    Spell spell = spell();
+    phaseAge++;
+    if (phase == END) {
+      if (phaseAge >= spell.endTicks) discard();
+    } else if (tickCount >= propTicks - spell.endTicks) {
+      setPhase(END);
+    } else if (phase == START && phaseAge >= spell.startTicks) {
+      setPhase(spell.middleTicks > 0 ? MIDDLE : END);
     }
   }
 

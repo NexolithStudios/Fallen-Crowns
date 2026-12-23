@@ -23544,6 +23544,3800 @@
         }
       },
       "timeline": { "0.1": "roar;", "2.8": "collapse;" }
+    },
+    "entrance": {
+      "animation_length": 8.8,
+      "bones": {
+        "rootleg1_1": {
+          "rotation": {
+            "0.0": { "vector": [-1.6, 0, 0] },
+            "1.51": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [-1.599, 0, 0], "easing": "easeInOutSine" },
+            "4.58": { "vector": [1.598, 0, 0], "easing": "easeOutCubic" },
+            "5.13": { "vector": [0.832, 0.001, 0.003], "easing": "easeInSine" },
+            "5.45": { "vector": [7.487, 2.508, 2.632], "easing": "easeInSine" },
+            "5.52": { "vector": [7.925, 4.177, 2.112] },
+            "5.68": {
+              "vector": [5.632, 5.663, -1.336],
+              "easing": "easeOutSine"
+            },
+            "5.82": {
+              "vector": [6.261, 5.534, -1.995],
+              "easing": "easeOutSine"
+            },
+            "6.07": {
+              "vector": [5.725, 3.143, -0.576],
+              "easing": "easeInSine"
+            },
+            "6.57": { "vector": [3.33, 0.137, 3.308], "easing": "easeOutQuad" },
+            "6.89": { "vector": [3.819, 2.32, 0.203] },
+            "7.14": { "vector": [2.431, 1.265, -0.961] },
+            "7.81": {
+              "vector": [-1.81, -0.028, 0.101],
+              "easing": "easeOutQuad"
+            },
+            "8.8": { "vector": [-0.796, 0.014, -0.018], "easing": "easeInQuad" }
+          }
+        },
+        "rootleg1_2": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "0.37": { "vector": [-1.58, 0, 0], "easing": "easeOutSine" },
+            "1.87": { "vector": [1.569, 0, 0], "easing": "easeInOutQuad" },
+            "3.2": { "vector": [-0.924, 0, 0], "easing": "easeInOutQuad" },
+            "4.68": { "vector": [1.143, 0, 0], "easing": "easeInQuad" },
+            "5.6": { "vector": [2.451, -0.049, -0.11], "easing": "easeInQuad" },
+            "7.2": {
+              "vector": [0.762, 0.006, -0.156],
+              "easing": "easeOutCubic"
+            },
+            "8.8": {
+              "vector": [-0.973, 0.002, -0.003],
+              "easing": "easeOutCubic"
+            }
+          }
+        },
+        "rootleg1_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.75": { "vector": [-1.6, 0, 0], "easing": "easeOutSine" },
+            "2.25": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.61": { "vector": [-1.493, 0, 0], "easing": "easeInOutCubic" },
+            "5.09": { "vector": [1.322, 0, 0], "easing": "easeInSine" },
+            "6.2": { "vector": [-1.575, 0, 0], "easing": "easeInOutCubic" },
+            "7.2": { "vector": [1.58, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-1.407, 0, 0] }
+          }
+        },
+        "rootleg1_4": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "1.43": { "vector": [-1.285, 0, 0], "easing": "easeOutCubic" },
+            "2.49": { "vector": [1.041, 0, 0], "easing": "easeOutQuad" },
+            "3.8": { "vector": [-1.285, 0, 0], "easing": "easeInOutCubic" },
+            "5.4": { "vector": [1.075, 0, 0], "easing": "easeInCubic" },
+            "6.19": { "vector": [-1.256, 0, 0], "easing": "easeInSine" },
+            "7.78": { "vector": [1.132, 0, 0], "easing": "easeInOutCubic" },
+            "8.8": { "vector": [-0.787, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg2_1": {
+          "rotation": {
+            "0.0": { "vector": [1.6, 0, 0] },
+            "1.51": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "2.97": { "vector": [1.597, 0, 0], "easing": "easeInOutSine" },
+            "3.3": { "vector": [-0.149, 0, 0], "easing": "easeInOutCubic" },
+            "4.9": { "vector": [-1.322, 0, 0], "easing": "easeOutCubic" },
+            "5.38": {
+              "vector": [0.659, -1.224, 2.913],
+              "easing": "easeInCubic"
+            },
+            "5.49": { "vector": [3.687, -1.526, 4.707] },
+            "5.76": {
+              "vector": [7.524, -1.715, 6.244],
+              "easing": "easeOutCubic"
+            },
+            "6.18": {
+              "vector": [5.309, 3.638, 7.775],
+              "easing": "easeInOutSine"
+            },
+            "6.52": {
+              "vector": [1.483, -0.431, 4.827],
+              "easing": "easeInOutSine"
+            },
+            "6.79": {
+              "vector": [0.993, 0.492, 5.924],
+              "easing": "easeInOutQuad"
+            },
+            "7.24": { "vector": [1.965, 0.555, 2.244] },
+            "8.47": {
+              "vector": [1.071, -0.002, -0.802],
+              "easing": "easeOutCubic"
+            },
+            "8.5": {
+              "vector": [1.365, -0.001, -1.143],
+              "easing": "easeInCubic"
+            },
+            "8.51": { "vector": [1.848, 0, -1.642], "easing": "easeInCubic" },
+            "8.52": { "vector": [7.769, 0, -7.578], "easing": "easeInOutSine" },
+            "8.53": { "vector": [-0.89, 0, 1.067], "easing": "easeInOutCubic" },
+            "8.55": { "vector": [0.188, 0, -0.041], "easing": "easeInOutSine" },
+            "8.8": {
+              "vector": [-0.017, 0.001, -0.183],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "rootleg2_2": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "0.57": { "vector": [1.508, 0, 0], "easing": "easeOutCubic" },
+            "2.14": { "vector": [-1.317, 0, 0], "easing": "easeOutQuad" },
+            "3.45": { "vector": [0.766, 0, 0], "easing": "easeOutCubic" },
+            "5.05": { "vector": [-1.323, 0, 0], "easing": "easeInOutSine" },
+            "5.56": { "vector": [-5.309, 1.614, 1.61], "easing": "easeInSine" },
+            "6.09": {
+              "vector": [-5.772, -0.527, -1.577],
+              "easing": "easeInOutSine"
+            },
+            "6.33": {
+              "vector": [-5.281, 0.224, -0.486],
+              "easing": "easeInSine"
+            },
+            "6.59": {
+              "vector": [-8.404, 0.807, -0.252],
+              "easing": "easeInOutSine"
+            },
+            "7.03": {
+              "vector": [-2.066, -0.249, -0.362],
+              "easing": "easeInOutQuad"
+            },
+            "7.8": { "vector": [1.227, -0.022, -0.021] },
+            "8.8": {
+              "vector": [1.332, 0.004, -0.003],
+              "easing": "easeInOutCubic"
+            }
+          }
+        },
+        "rootleg2_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [1.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.59": { "vector": [1.504, 0, 0], "easing": "easeInOutCubic" },
+            "5.15": { "vector": [-1.418, 0, 0], "easing": "easeInSine" },
+            "6.18": {
+              "vector": [1.608, -0.002, 0],
+              "easing": "easeInOutCubic"
+            },
+            "7.2": { "vector": [-1.59, 0.002, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [1.407, 0, 0] }
+          }
+        },
+        "rootleg2_4": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "1.43": { "vector": [1.285, 0, 0], "easing": "easeOutCubic" },
+            "2.49": { "vector": [-1.041, 0, 0], "easing": "easeOutQuad" },
+            "3.8": { "vector": [1.285, 0, 0], "easing": "easeInOutCubic" },
+            "5.4": { "vector": [-1.075, 0, 0], "easing": "easeInCubic" },
+            "6.19": { "vector": [1.256, 0, 0], "easing": "easeInSine" },
+            "7.78": { "vector": [-1.132, 0, 0], "easing": "easeInOutCubic" },
+            "8.8": { "vector": [0.787, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg3_1": {
+          "rotation": {
+            "0.0": { "vector": [-1.6, 0, 0] },
+            "1.51": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [-1.599, 0, 0], "easing": "easeInOutSine" },
+            "4.58": { "vector": [1.598, 0, 0], "easing": "easeOutCubic" },
+            "5.2": {
+              "vector": [0.84, -0.096, -0.008],
+              "easing": "easeInOutSine"
+            },
+            "5.6": {
+              "vector": [6.694, -3.692, -0.052],
+              "easing": "easeInOutSine"
+            },
+            "5.9": { "vector": [5.872, 0.383, 1.482], "easing": "easeInSine" },
+            "6.29": { "vector": [5.663, 4.774, 1.32], "easing": "easeOutSine" },
+            "6.83": {
+              "vector": [7.478, 4.405, 1.975],
+              "easing": "easeOutCubic"
+            },
+            "7.1": { "vector": [5.315, 2.764, 1.953], "easing": "easeInSine" },
+            "8.09": {
+              "vector": [-0.902, 0.036, 0.39],
+              "easing": "easeOutCubic"
+            },
+            "8.8": { "vector": [-0.507, 0.003, 0.143], "easing": "easeInCubic" }
+          }
+        },
+        "rootleg3_2": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "0.57": { "vector": [-1.508, 0, 0], "easing": "easeOutCubic" },
+            "2.14": { "vector": [1.317, 0, 0], "easing": "easeOutQuad" },
+            "3.45": { "vector": [-0.766, 0, 0], "easing": "easeOutCubic" },
+            "5.05": { "vector": [1.323, 0, 0], "easing": "easeInOutSine" },
+            "5.74": {
+              "vector": [-8.329, 1.012, 1.722],
+              "easing": "easeInOutCubic"
+            },
+            "6.12": {
+              "vector": [-8.456, -2.175, -0.926],
+              "easing": "easeOutSine"
+            },
+            "6.53": {
+              "vector": [-4.072, -1.256, -1.943],
+              "easing": "easeInSine"
+            },
+            "8.02": {
+              "vector": [-1.038, 0.068, -0.068],
+              "easing": "easeInOutCubic"
+            },
+            "8.8": {
+              "vector": [-1.029, -0.004, 0.002],
+              "easing": "easeOutCubic"
+            }
+          }
+        },
+        "rootleg3_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [-1.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.59": { "vector": [-1.504, 0, 0], "easing": "easeInOutCubic" },
+            "5.17": { "vector": [1.445, 0, 0], "easing": "easeInSine" },
+            "6.14": {
+              "vector": [-6.713, -1.068, 0.369],
+              "easing": "easeInOutQuad"
+            },
+            "7.42": {
+              "vector": [1.441, -0.002, 0.001],
+              "easing": "easeOutCubic"
+            },
+            "8.8": { "vector": [-1.407, 0, 0], "easing": "easeOutSine" }
+          }
+        },
+        "rootleg3_4": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "1.43": { "vector": [-1.285, 0, 0], "easing": "easeOutCubic" },
+            "2.49": { "vector": [1.041, 0, 0], "easing": "easeOutQuad" },
+            "3.8": { "vector": [-1.285, 0, 0], "easing": "easeInOutCubic" },
+            "5.4": { "vector": [1.075, 0, 0], "easing": "easeInCubic" },
+            "6.19": { "vector": [-1.256, 0, 0], "easing": "easeInSine" },
+            "7.78": { "vector": [1.132, 0, 0], "easing": "easeInOutCubic" },
+            "8.8": { "vector": [-0.787, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg4_1": {
+          "rotation": {
+            "0.0": { "vector": [1.6, 0, 0] },
+            "1.51": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [1.599, 0, 0], "easing": "easeInOutSine" },
+            "4.58": { "vector": [-1.598, 0, 0], "easing": "easeOutCubic" },
+            "5.07": { "vector": [-0.971, 0, 0], "easing": "easeInQuad" },
+            "5.5": { "vector": [5.921, -2.349, 0.182], "easing": "easeInSine" },
+            "5.57": { "vector": [6.869, -1.624, 0.254] },
+            "5.86": {
+              "vector": [6.909, 4.899, 0.312],
+              "easing": "easeOutSine"
+            },
+            "6.28": {
+              "vector": [5.856, 2.244, -0.454],
+              "easing": "easeInOutSine"
+            },
+            "6.68": {
+              "vector": [5.357, 2.024, 0.111],
+              "easing": "easeOutQuad"
+            },
+            "7.09": { "vector": [4.671, 3.013, -0.823] },
+            "7.41": { "vector": [2.901, 0.995, -0.614] },
+            "7.74": { "vector": [1.019, 0.092, 0.063] },
+            "8.8": { "vector": [0.474, 0, 0], "easing": "easeInCubic" }
+          }
+        },
+        "rootleg4_2": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "0.46": { "vector": [1.585, 0, 0], "easing": "easeOutQuad" },
+            "1.76": { "vector": [-1.573, 0, 0], "easing": "easeInOutSine" },
+            "3.36": { "vector": [0.815, 0, 0], "easing": "easeInOutCubic" },
+            "4.96": { "vector": [-1.375, 0, 0], "easing": "easeInSine" },
+            "5.47": {
+              "vector": [-6.342, 0.635, -0.041],
+              "easing": "easeInCubic"
+            },
+            "5.58": { "vector": [-7.963, -0.192, -1.259] },
+            "5.89": {
+              "vector": [-8.023, -2.757, -4.253],
+              "easing": "easeOutSine"
+            },
+            "6.51": {
+              "vector": [-9.517, 0.554, -2.341],
+              "easing": "easeOutSine"
+            },
+            "6.92": {
+              "vector": [-7.371, -1.431, -2.348],
+              "easing": "easeInSine"
+            },
+            "7.34": {
+              "vector": [-1.737, -0.205, -0.134],
+              "easing": "easeOutSine"
+            },
+            "7.93": {
+              "vector": [1.371, -0.004, 0.006],
+              "easing": "easeInOutQuad"
+            },
+            "8.8": { "vector": [1.426, 0, 0], "easing": "easeInOutCubic" }
+          }
+        },
+        "rootleg4_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.75": { "vector": [1.6, 0, 0], "easing": "easeOutSine" },
+            "2.24": { "vector": [-1.599, 0, 0], "easing": "easeInOutSine" },
+            "3.62": { "vector": [1.488, 0, 0], "easing": "easeInOutCubic" },
+            "4.96": { "vector": [-1.059, 0, 0], "easing": "easeInSine" },
+            "6.56": { "vector": [-5.575, 1.495, -0.597] },
+            "7.78": {
+              "vector": [-0.043, 0.006, -0.003],
+              "easing": "easeOutSine"
+            },
+            "8.8": { "vector": [1.407, 0, 0], "easing": "easeInOutCubic" }
+          }
+        },
+        "rootleg4_4": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "1.43": { "vector": [1.285, 0, 0], "easing": "easeOutCubic" },
+            "2.49": { "vector": [-1.041, 0, 0], "easing": "easeOutQuad" },
+            "3.8": { "vector": [1.285, 0, 0], "easing": "easeInOutCubic" },
+            "5.4": { "vector": [-1.075, 0, 0], "easing": "easeInCubic" },
+            "6.19": { "vector": [1.256, 0, 0], "easing": "easeInSine" },
+            "7.78": { "vector": [-1.132, 0, 0], "easing": "easeInOutCubic" },
+            "8.8": { "vector": [0.787, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg5_1": {
+          "rotation": {
+            "0.0": { "vector": [-1.6, 0, 0] },
+            "1.51": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [-1.599, 0, 0], "easing": "easeInOutSine" },
+            "4.58": { "vector": [1.598, 0, 0], "easing": "easeOutCubic" },
+            "5.01": { "vector": [1.108, 0, 0], "easing": "easeInQuad" },
+            "5.22": {
+              "vector": [-0.166, -0.062, -1.087],
+              "easing": "easeInOutCubic"
+            },
+            "5.57": {
+              "vector": [2.372, -1.556, -4.297],
+              "easing": "easeInOutSine"
+            },
+            "6.04": {
+              "vector": [3.069, 1.325, -3.715],
+              "easing": "easeOutQuad"
+            },
+            "6.66": {
+              "vector": [7.021, 2.262, -5.566],
+              "easing": "easeInOutCubic"
+            },
+            "7.03": {
+              "vector": [1.792, 0.679, -1.019],
+              "easing": "easeInOutSine"
+            },
+            "7.51": {
+              "vector": [-0.363, -0.097, -0.597],
+              "easing": "easeOutSine"
+            },
+            "7.8": { "vector": [0.135, 0.091, -1.709], "easing": "easeInSine" },
+            "8.43": {
+              "vector": [-0.811, 0.006, -0.62],
+              "easing": "easeInOutSine"
+            },
+            "8.8": { "vector": [0.021, 0.001, -0.187], "easing": "easeOutSine" }
+          }
+        },
+        "rootleg5_2": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "0.46": { "vector": [-1.585, 0, 0], "easing": "easeOutQuad" },
+            "1.75": { "vector": [1.57, 0, 0], "easing": "easeInOutSine" },
+            "3.32": { "vector": [-0.835, 0, 0], "easing": "easeInOutCubic" },
+            "4.92": { "vector": [1.392, 0, 0], "easing": "easeInSine" },
+            "5.48": {
+              "vector": [-5.81, 1.472, 0.677],
+              "easing": "easeInCubic"
+            },
+            "5.58": { "vector": [-7.733, 1.456, 0.458] },
+            "5.97": {
+              "vector": [-8.622, -0.53, -1.289],
+              "easing": "easeOutSine"
+            },
+            "6.53": {
+              "vector": [-5.725, -0.232, -0.541],
+              "easing": "easeInOutCubic"
+            },
+            "7.2": {
+              "vector": [1.868, 0.052, 0.025],
+              "easing": "easeInOutCubic"
+            },
+            "7.79": {
+              "vector": [-1.721, 0.014, -0.13],
+              "easing": "easeInOutSine"
+            },
+            "8.8": {
+              "vector": [-1.332, 0.007, -0.005],
+              "easing": "easeOutCubic"
+            }
+          }
+        },
+        "rootleg5_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.75": { "vector": [-1.6, 0, 0], "easing": "easeOutSine" },
+            "2.25": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.6": { "vector": [-1.499, 0, 0], "easing": "easeInOutCubic" },
+            "5.12": { "vector": [1.372, 0, 0], "easing": "easeInSine" },
+            "6.07": {
+              "vector": [-2.431, 0.034, -0.014],
+              "easing": "easeInOutCubic"
+            },
+            "7.2": { "vector": [1.588, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-1.407, 0, 0] }
+          }
+        },
+        "rootleg5_4": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "1.43": { "vector": [-1.285, 0, 0], "easing": "easeOutCubic" },
+            "2.49": { "vector": [1.041, 0, 0], "easing": "easeOutQuad" },
+            "3.8": { "vector": [-1.285, 0, 0], "easing": "easeInOutCubic" },
+            "5.4": { "vector": [1.075, 0, 0], "easing": "easeInCubic" },
+            "6.19": { "vector": [-1.256, 0, 0], "easing": "easeInSine" },
+            "7.78": { "vector": [1.132, 0, 0], "easing": "easeInOutCubic" },
+            "8.8": { "vector": [-0.787, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg6_1": {
+          "rotation": {
+            "0.0": { "vector": [1.6, 0, 0] },
+            "1.51": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [1.599, 0, 0], "easing": "easeInOutSine" },
+            "4.58": { "vector": [-1.598, 0, 0], "easing": "easeOutCubic" },
+            "5.14": {
+              "vector": [-0.78, 0.013, -0.004],
+              "easing": "easeInQuad"
+            },
+            "5.45": {
+              "vector": [7.043, 5.114, -2.164],
+              "easing": "easeInSine"
+            },
+            "5.56": { "vector": [10.403, 5.821, -2.51] },
+            "5.8": {
+              "vector": [12.001, 4.678, -2.288],
+              "easing": "easeOutQuad"
+            },
+            "6.13": {
+              "vector": [6.761, 4.268, -1.036],
+              "easing": "easeInSine"
+            },
+            "6.35": { "vector": [5.037, 6.434, -1.612] },
+            "6.59": {
+              "vector": [3.901, 7.633, -3.33],
+              "easing": "easeOutSine"
+            },
+            "7.04": {
+              "vector": [3.634, 0.899, -1.088],
+              "easing": "easeInOutSine"
+            },
+            "7.33": { "vector": [1.867, -0.198, -0.336] },
+            "8.8": { "vector": [0.452, 0.001, 0.124], "easing": "easeOutQuad" }
+          }
+        },
+        "rootleg6_2": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "0.46": { "vector": [1.585, 0, 0], "easing": "easeOutQuad" },
+            "1.76": { "vector": [-1.573, 0, 0], "easing": "easeInOutSine" },
+            "3.36": { "vector": [0.815, 0, 0], "easing": "easeInOutCubic" },
+            "4.96": { "vector": [-1.375, 0, 0], "easing": "easeInSine" },
+            "5.88": {
+              "vector": [-5.276, -1.861, -3.802],
+              "easing": "easeInOutCubic"
+            },
+            "6.26": {
+              "vector": [-1.248, -0.347, -0.714],
+              "easing": "easeInOutSine"
+            },
+            "7.07": {
+              "vector": [-1.872, -0.601, -0.502],
+              "easing": "easeInCubic"
+            },
+            "7.81": { "vector": [1.28, 0.095, 0.098], "easing": "easeInSine" },
+            "8.8": { "vector": [1.416, 0, 0], "easing": "easeInOutCubic" }
+          }
+        },
+        "rootleg6_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.75": { "vector": [1.6, 0, 0], "easing": "easeOutSine" },
+            "2.25": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.61": { "vector": [1.493, 0, 0], "easing": "easeInOutCubic" },
+            "5.09": { "vector": [-1.322, 0, 0], "easing": "easeInSine" },
+            "6.2": { "vector": [1.575, 0, 0], "easing": "easeInOutCubic" },
+            "7.2": { "vector": [-1.58, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [1.407, 0, 0] }
+          }
+        },
+        "rootleg6_4": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "1.43": { "vector": [1.285, 0, 0], "easing": "easeOutCubic" },
+            "2.49": { "vector": [-1.041, 0, 0], "easing": "easeOutQuad" },
+            "3.8": { "vector": [1.285, 0, 0], "easing": "easeInOutCubic" },
+            "5.4": { "vector": [-1.075, 0, 0], "easing": "easeInCubic" },
+            "6.19": { "vector": [1.256, 0, 0], "easing": "easeInSine" },
+            "7.78": { "vector": [-1.132, 0, 0], "easing": "easeInOutCubic" },
+            "8.8": { "vector": [0.787, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "sepal1": {
+          "rotation": {
+            "0.0": { "vector": [-22.5, 0, 0] },
+            "1.5": { "vector": [-21.6, 0, 0], "easing": "easeInOutSine" },
+            "2.99": { "vector": [-22.5, 0, 0], "easing": "easeInOutSine" },
+            "3.18": { "vector": [-24.741, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [3.078, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [7.631, 0, 0], "easing": "easeOutQuad" },
+            "5.2": { "vector": [3.094, 0, 0], "easing": "easeOutSine" },
+            "5.65": { "vector": [7.96, 0, 0], "easing": "easeInOutSine" },
+            "6.65": { "vector": [7.069, 0, 0] },
+            "7.81": { "vector": [-0.899, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-0.428, 0, 0], "easing": "easeInCubic" }
+          }
+        },
+        "sepal2": {
+          "rotation": {
+            "0.0": { "vector": [-22.05, 0, 0] },
+            "1.4": { "vector": [-22.139, 0, 0], "easing": "easeOutCubic" },
+            "2.98": { "vector": [-22.05, 0, 0], "easing": "easeOutCubic" },
+            "3.19": { "vector": [-24.809, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [3.078, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [7.631, 0, 0], "easing": "easeOutQuad" },
+            "5.09": { "vector": [3.469, 0, 0], "easing": "easeOutSine" },
+            "5.77": { "vector": [7.887, 0, 0], "easing": "easeInOutCubic" },
+            "7.37": { "vector": [2.193, 0, 0], "easing": "easeInCubic" },
+            "8.8": { "vector": [-0.791, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "sepal3": {
+          "rotation": {
+            "0.0": { "vector": [-22.05, 0, 0] },
+            "1.4": { "vector": [-22.139, 0, 0], "easing": "easeOutCubic" },
+            "2.98": { "vector": [-22.05, 0, 0], "easing": "easeOutCubic" },
+            "3.19": { "vector": [-24.809, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [3.078, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [7.631, 0, 0], "easing": "easeOutQuad" },
+            "5.09": { "vector": [3.469, 0, 0], "easing": "easeOutSine" },
+            "5.77": { "vector": [7.887, 0, 0], "easing": "easeInOutCubic" },
+            "7.37": { "vector": [2.193, 0, 0], "easing": "easeInCubic" },
+            "8.8": { "vector": [-0.791, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "sepal4": {
+          "rotation": {
+            "0.0": { "vector": [-21.6, 0, 0] },
+            "1.51": { "vector": [-22.5, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [-21.6, 0, 0], "easing": "easeInOutSine" },
+            "3.19": { "vector": [-24.768, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [3.078, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [7.631, 0, 0], "easing": "easeOutQuad" },
+            "5.08": { "vector": [3.615, 0, 0], "easing": "easeOutQuad" },
+            "5.77": { "vector": [7.843, 0, 0], "easing": "easeInOutCubic" },
+            "7.37": { "vector": [2.813, 0, 0], "easing": "easeInCubic" },
+            "8.8": { "vector": [0.428, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "sepal5": {
+          "rotation": {
+            "0.0": { "vector": [-22.05, 0, 0] },
+            "1.6": { "vector": [-22.139, 0, 0], "easing": "easeInCubic" },
+            "2.98": { "vector": [-22.054, 0, 0], "easing": "easeInCubic" },
+            "3.19": { "vector": [-24.806, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [3.078, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [7.631, 0, 0], "easing": "easeOutQuad" },
+            "5.19": { "vector": [3.246, 0, 0], "easing": "easeOutQuad" },
+            "5.65": { "vector": [7.964, 0, 0], "easing": "easeInOutSine" },
+            "6.64": { "vector": [7.082, 0, 0] },
+            "7.81": { "vector": [-0.005, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [0.791, 0, 0], "easing": "easeInOutQuad" }
+          }
+        },
+        "sepal6": {
+          "rotation": {
+            "0.0": { "vector": [-22.05, 0, 0] },
+            "1.6": { "vector": [-22.139, 0, 0], "easing": "easeInCubic" },
+            "2.98": { "vector": [-22.054, 0, 0], "easing": "easeInCubic" },
+            "3.19": { "vector": [-24.806, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [3.078, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [7.631, 0, 0], "easing": "easeOutQuad" },
+            "5.19": { "vector": [3.246, 0, 0], "easing": "easeOutQuad" },
+            "5.65": { "vector": [7.964, 0, 0], "easing": "easeInOutSine" },
+            "6.64": { "vector": [7.082, 0, 0] },
+            "7.81": { "vector": [-0.005, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [0.791, 0, 0], "easing": "easeInOutQuad" }
+          }
+        },
+        "outer1": {
+          "rotation": {
+            "0.0": { "vector": [-75, 0, 0] },
+            "1.5": { "vector": [-72, 0, 0], "easing": "easeInOutSine" },
+            "3.03": { "vector": [-75.122, 0, 0], "easing": "easeInOutSine" },
+            "3.19": { "vector": [-82.137, 0, 0], "easing": "easeInOutSine" },
+            "3.87": { "vector": [-13.719, 0, 0], "easing": "easeInQuad" },
+            "3.98": { "vector": [10.957, 0, 0] },
+            "4.08": { "vector": [23.674, 0, 0], "easing": "easeOutSine" },
+            "4.69": { "vector": [14.107, 0, 0], "easing": "easeInOutSine" },
+            "5.17": { "vector": [10.922, 0, 0], "easing": "easeInQuad" },
+            "5.68": { "vector": [27.557, 0, 0], "easing": "easeInOutQuad" },
+            "6.64": { "vector": [24.322, 0, 0] },
+            "7.81": { "vector": [-2.998, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-0.927, 0, 0], "easing": "easeInCubic" }
+          },
+          "scale": {
+            "0.0": { "vector": [1, 1, 1] },
+            "0.82": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInCubic"
+            },
+            "1.06": {
+              "vector": [1.086, 1.052, 1.086],
+              "easing": "easeInOutCubic"
+            },
+            "1.39": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeOutSine"
+            },
+            "1.58": {
+              "vector": [1.059, 1.035, 1.059],
+              "easing": "easeInOutQuad"
+            },
+            "2.24": {
+              "vector": [0.997, 0.998, 0.997],
+              "easing": "easeOutCubic"
+            },
+            "2.43": {
+              "vector": [1.128, 1.077, 1.128],
+              "easing": "easeInOutQuad"
+            },
+            "2.73": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInOutSine"
+            },
+            "2.94": {
+              "vector": [1.079, 1.047, 1.079],
+              "easing": "easeInOutQuad"
+            },
+            "3.21": {
+              "vector": [1.001, 1.001, 1.001],
+              "easing": "easeInOutSine"
+            },
+            "4.0": { "vector": [1, 1, 1], "easing": "easeOutCubic" },
+            "5.6": { "vector": [1, 1, 1] },
+            "7.2": { "vector": [1, 1, 1] },
+            "8.8": { "vector": [1, 1, 1] }
+          }
+        },
+        "outer2": {
+          "rotation": {
+            "0.0": { "vector": [-73.5, 0, 0] },
+            "0.8": { "vector": [-74.988, 0, 0], "easing": "easeOutQuad" },
+            "2.17": { "vector": [-72.026, 0, 0], "easing": "easeInOutSine" },
+            "3.04": { "vector": [-73.948, 0, 0], "easing": "easeInCubic" },
+            "3.19": { "vector": [-82.059, 0, 0], "easing": "easeInOutSine" },
+            "3.87": { "vector": [-13.719, 0, 0], "easing": "easeInQuad" },
+            "3.98": { "vector": [10.957, 0, 0] },
+            "4.08": { "vector": [23.674, 0, 0], "easing": "easeOutSine" },
+            "4.69": { "vector": [14.105, 0, 0], "easing": "easeInOutSine" },
+            "5.17": { "vector": [11.485, 0, 0], "easing": "easeInSine" },
+            "5.67": { "vector": [27.57, 0, 0], "easing": "easeInOutQuad" },
+            "6.64": { "vector": [24.313, 0, 0] },
+            "7.81": { "vector": [0.016, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-2.639, 0, 0], "easing": "easeInOutQuad" }
+          },
+          "scale": {
+            "0.0": { "vector": [1, 1, 1] },
+            "0.82": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInCubic"
+            },
+            "1.06": {
+              "vector": [1.086, 1.052, 1.086],
+              "easing": "easeInOutCubic"
+            },
+            "1.39": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeOutSine"
+            },
+            "1.58": {
+              "vector": [1.059, 1.035, 1.059],
+              "easing": "easeInOutQuad"
+            },
+            "2.24": {
+              "vector": [0.997, 0.998, 0.997],
+              "easing": "easeOutCubic"
+            },
+            "2.43": {
+              "vector": [1.128, 1.077, 1.128],
+              "easing": "easeInOutQuad"
+            },
+            "2.73": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInOutSine"
+            },
+            "2.94": {
+              "vector": [1.079, 1.047, 1.079],
+              "easing": "easeInOutQuad"
+            },
+            "3.21": {
+              "vector": [1.001, 1.001, 1.001],
+              "easing": "easeInOutSine"
+            },
+            "4.0": { "vector": [1, 1, 1], "easing": "easeOutCubic" },
+            "5.6": { "vector": [1, 1, 1] },
+            "7.2": { "vector": [1, 1, 1] },
+            "8.8": { "vector": [1, 1, 1] }
+          }
+        },
+        "outer3": {
+          "rotation": {
+            "0.0": { "vector": [-73.5, 0, 0] },
+            "0.8": { "vector": [-74.988, 0, 0], "easing": "easeOutQuad" },
+            "2.17": { "vector": [-72.026, 0, 0], "easing": "easeInOutSine" },
+            "3.04": { "vector": [-73.948, 0, 0], "easing": "easeInCubic" },
+            "3.19": { "vector": [-82.059, 0, 0], "easing": "easeInOutSine" },
+            "3.87": { "vector": [-13.719, 0, 0], "easing": "easeInQuad" },
+            "3.98": { "vector": [10.957, 0, 0] },
+            "4.08": { "vector": [23.674, 0, 0], "easing": "easeOutSine" },
+            "4.69": { "vector": [14.105, 0, 0], "easing": "easeInOutSine" },
+            "5.17": { "vector": [11.485, 0, 0], "easing": "easeInSine" },
+            "5.67": { "vector": [27.57, 0, 0], "easing": "easeInOutQuad" },
+            "6.64": { "vector": [24.313, 0, 0] },
+            "7.81": { "vector": [0.016, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-2.639, 0, 0], "easing": "easeInOutQuad" }
+          },
+          "scale": {
+            "0.0": { "vector": [1, 1, 1] },
+            "0.82": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInCubic"
+            },
+            "1.06": {
+              "vector": [1.086, 1.052, 1.086],
+              "easing": "easeInOutCubic"
+            },
+            "1.39": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeOutSine"
+            },
+            "1.58": {
+              "vector": [1.059, 1.035, 1.059],
+              "easing": "easeInOutQuad"
+            },
+            "2.24": {
+              "vector": [0.997, 0.998, 0.997],
+              "easing": "easeOutCubic"
+            },
+            "2.43": {
+              "vector": [1.128, 1.077, 1.128],
+              "easing": "easeInOutQuad"
+            },
+            "2.73": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInOutSine"
+            },
+            "2.94": {
+              "vector": [1.079, 1.047, 1.079],
+              "easing": "easeInOutQuad"
+            },
+            "3.21": {
+              "vector": [1.001, 1.001, 1.001],
+              "easing": "easeInOutSine"
+            },
+            "4.0": { "vector": [1, 1, 1], "easing": "easeOutCubic" },
+            "5.6": { "vector": [1, 1, 1] },
+            "7.2": { "vector": [1, 1, 1] },
+            "8.8": { "vector": [1, 1, 1] }
+          }
+        },
+        "outer4": {
+          "rotation": {
+            "0.0": { "vector": [-72, 0, 0] },
+            "1.46": { "vector": [-74.995, 0, 0], "easing": "easeInOutSine" },
+            "3.03": { "vector": [-72.171, 0, 0], "easing": "easeInOutQuad" },
+            "3.2": { "vector": [-82.119, 0, 0], "easing": "easeInOutSine" },
+            "3.65": { "vector": [-50.814, 0, 0], "easing": "easeInQuad" },
+            "3.73": { "vector": [-39.36, 0, 0] },
+            "3.8": { "vector": [-27.524, 0, 0] },
+            "3.87": { "vector": [-13.719, 0, 0] },
+            "3.98": { "vector": [10.957, 0, 0] },
+            "4.08": { "vector": [23.674, 0, 0], "easing": "easeOutSine" },
+            "4.69": { "vector": [14.104, 0, 0], "easing": "easeInOutSine" },
+            "5.16": { "vector": [12.081, 0, 0], "easing": "easeInQuad" },
+            "5.67": { "vector": [27.574, 0, 0], "easing": "easeInOutQuad" },
+            "6.63": { "vector": [24.362, 0, 0] },
+            "7.81": { "vector": [2.998, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [0.927, 0, 0], "easing": "easeInCubic" }
+          },
+          "scale": {
+            "0.0": { "vector": [1, 1, 1] },
+            "0.82": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInCubic"
+            },
+            "1.06": {
+              "vector": [1.086, 1.052, 1.086],
+              "easing": "easeInOutCubic"
+            },
+            "1.39": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeOutSine"
+            },
+            "1.58": {
+              "vector": [1.059, 1.035, 1.059],
+              "easing": "easeInOutQuad"
+            },
+            "2.24": {
+              "vector": [0.997, 0.998, 0.997],
+              "easing": "easeOutCubic"
+            },
+            "2.43": {
+              "vector": [1.128, 1.077, 1.128],
+              "easing": "easeInOutQuad"
+            },
+            "2.73": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInOutSine"
+            },
+            "2.94": {
+              "vector": [1.079, 1.047, 1.079],
+              "easing": "easeInOutQuad"
+            },
+            "3.21": {
+              "vector": [1.001, 1.001, 1.001],
+              "easing": "easeInOutSine"
+            },
+            "4.0": { "vector": [1, 1, 1], "easing": "easeOutCubic" },
+            "5.6": { "vector": [1, 1, 1] },
+            "7.2": { "vector": [1, 1, 1] },
+            "8.8": { "vector": [1, 1, 1] }
+          }
+        },
+        "outer5": {
+          "rotation": {
+            "0.0": { "vector": [-72, 0, 0] },
+            "1.46": { "vector": [-74.995, 0, 0], "easing": "easeInOutSine" },
+            "3.03": { "vector": [-72.171, 0, 0], "easing": "easeInOutQuad" },
+            "3.2": { "vector": [-82.119, 0, 0], "easing": "easeInOutSine" },
+            "3.65": { "vector": [-50.814, 0, 0], "easing": "easeInQuad" },
+            "3.73": { "vector": [-39.36, 0, 0] },
+            "3.8": { "vector": [-27.524, 0, 0] },
+            "3.87": { "vector": [-13.719, 0, 0] },
+            "3.98": { "vector": [10.957, 0, 0] },
+            "4.08": { "vector": [23.674, 0, 0], "easing": "easeOutSine" },
+            "4.69": { "vector": [14.104, 0, 0], "easing": "easeInOutSine" },
+            "5.16": { "vector": [12.081, 0, 0], "easing": "easeInQuad" },
+            "5.67": { "vector": [27.574, 0, 0], "easing": "easeInOutQuad" },
+            "6.63": { "vector": [24.362, 0, 0] },
+            "7.81": { "vector": [2.998, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [0.927, 0, 0], "easing": "easeInCubic" }
+          },
+          "scale": {
+            "0.0": { "vector": [1, 1, 1] },
+            "0.82": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInCubic"
+            },
+            "1.06": {
+              "vector": [1.086, 1.052, 1.086],
+              "easing": "easeInOutCubic"
+            },
+            "1.39": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeOutSine"
+            },
+            "1.58": {
+              "vector": [1.059, 1.035, 1.059],
+              "easing": "easeInOutQuad"
+            },
+            "2.24": {
+              "vector": [0.997, 0.998, 0.997],
+              "easing": "easeOutCubic"
+            },
+            "2.43": {
+              "vector": [1.128, 1.077, 1.128],
+              "easing": "easeInOutQuad"
+            },
+            "2.73": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInOutSine"
+            },
+            "2.94": {
+              "vector": [1.079, 1.047, 1.079],
+              "easing": "easeInOutQuad"
+            },
+            "3.21": {
+              "vector": [1.001, 1.001, 1.001],
+              "easing": "easeInOutSine"
+            },
+            "4.0": { "vector": [1, 1, 1], "easing": "easeOutCubic" },
+            "5.6": { "vector": [1, 1, 1] },
+            "7.2": { "vector": [1, 1, 1] },
+            "8.8": { "vector": [1, 1, 1] }
+          }
+        },
+        "outer6": {
+          "rotation": {
+            "0.0": { "vector": [-73.5, 0, 0] },
+            "0.75": { "vector": [-72, 0, 0], "easing": "easeOutSine" },
+            "2.25": { "vector": [-75, 0, 0], "easing": "easeInOutSine" },
+            "3.05": { "vector": [-73.942, 0, 0], "easing": "easeInOutCubic" },
+            "3.19": { "vector": [-81.949, 0, 0], "easing": "easeInOutSine" },
+            "3.87": { "vector": [-13.719, 0, 0], "easing": "easeInQuad" },
+            "3.98": { "vector": [10.957, 0, 0] },
+            "4.08": { "vector": [23.674, 0, 0], "easing": "easeOutSine" },
+            "4.69": { "vector": [14.105, 0, 0], "easing": "easeInOutSine" },
+            "5.17": { "vector": [11.485, 0, 0], "easing": "easeInSine" },
+            "5.67": { "vector": [27.57, 0, 0], "easing": "easeInOutQuad" },
+            "6.64": { "vector": [24.313, 0, 0] },
+            "7.81": { "vector": [-0.016, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [2.639, 0, 0], "easing": "easeInOutQuad" }
+          },
+          "scale": {
+            "0.0": { "vector": [1, 1, 1] },
+            "0.82": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInCubic"
+            },
+            "1.06": {
+              "vector": [1.086, 1.052, 1.086],
+              "easing": "easeInOutCubic"
+            },
+            "1.39": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeOutSine"
+            },
+            "1.58": {
+              "vector": [1.059, 1.035, 1.059],
+              "easing": "easeInOutQuad"
+            },
+            "2.24": {
+              "vector": [0.997, 0.998, 0.997],
+              "easing": "easeOutCubic"
+            },
+            "2.43": {
+              "vector": [1.128, 1.077, 1.128],
+              "easing": "easeInOutQuad"
+            },
+            "2.73": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInOutSine"
+            },
+            "2.94": {
+              "vector": [1.079, 1.047, 1.079],
+              "easing": "easeInOutQuad"
+            },
+            "3.21": {
+              "vector": [1.001, 1.001, 1.001],
+              "easing": "easeInOutSine"
+            },
+            "4.0": { "vector": [1, 1, 1], "easing": "easeOutCubic" },
+            "5.6": { "vector": [1, 1, 1] },
+            "7.2": { "vector": [1, 1, 1] },
+            "8.8": { "vector": [1, 1, 1] }
+          }
+        },
+        "outer7": {
+          "rotation": {
+            "0.0": { "vector": [-73.5, 0, 0] },
+            "0.75": { "vector": [-72, 0, 0], "easing": "easeOutSine" },
+            "2.25": { "vector": [-75, 0, 0], "easing": "easeInOutSine" },
+            "3.05": { "vector": [-73.942, 0, 0], "easing": "easeInOutCubic" },
+            "3.19": { "vector": [-81.949, 0, 0], "easing": "easeInOutSine" },
+            "3.87": { "vector": [-13.719, 0, 0], "easing": "easeInQuad" },
+            "3.98": { "vector": [10.957, 0, 0] },
+            "4.08": { "vector": [23.674, 0, 0], "easing": "easeOutSine" },
+            "4.69": { "vector": [14.105, 0, 0], "easing": "easeInOutSine" },
+            "5.17": { "vector": [11.485, 0, 0], "easing": "easeInSine" },
+            "5.67": { "vector": [27.57, 0, 0], "easing": "easeInOutQuad" },
+            "6.64": { "vector": [24.313, 0, 0] },
+            "7.81": { "vector": [-0.016, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [2.639, 0, 0], "easing": "easeInOutQuad" }
+          },
+          "scale": {
+            "0.0": { "vector": [1, 1, 1] },
+            "0.82": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInCubic"
+            },
+            "1.06": {
+              "vector": [1.086, 1.052, 1.086],
+              "easing": "easeInOutCubic"
+            },
+            "1.39": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeOutSine"
+            },
+            "1.58": {
+              "vector": [1.059, 1.035, 1.059],
+              "easing": "easeInOutQuad"
+            },
+            "2.24": {
+              "vector": [0.997, 0.998, 0.997],
+              "easing": "easeOutCubic"
+            },
+            "2.43": {
+              "vector": [1.128, 1.077, 1.128],
+              "easing": "easeInOutQuad"
+            },
+            "2.73": {
+              "vector": [0.998, 0.999, 0.998],
+              "easing": "easeInOutSine"
+            },
+            "2.94": {
+              "vector": [1.079, 1.047, 1.079],
+              "easing": "easeInOutQuad"
+            },
+            "3.21": {
+              "vector": [1.001, 1.001, 1.001],
+              "easing": "easeInOutSine"
+            },
+            "4.0": { "vector": [1, 1, 1], "easing": "easeOutCubic" },
+            "5.6": { "vector": [1, 1, 1] },
+            "7.2": { "vector": [1, 1, 1] },
+            "8.8": { "vector": [1, 1, 1] }
+          }
+        },
+        "mid1": {
+          "rotation": {
+            "0.0": { "vector": [-60, 0, 0] },
+            "1.51": { "vector": [-57.6, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [-59.999, 0, 0], "easing": "easeInOutSine" },
+            "3.19": { "vector": [-65.641, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [7.178, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [19.197, 0, 0], "easing": "easeOutQuad" },
+            "4.66": { "vector": [11.221, 0, 0], "easing": "easeInOutSine" },
+            "5.17": { "vector": [8.566, 0, 0], "easing": "easeInQuad" },
+            "5.68": { "vector": [21.7, 0, 0], "easing": "easeInOutQuad" },
+            "6.64": { "vector": [19.244, 0, 0] },
+            "7.81": { "vector": [-2.399, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-0.71, 0, 0], "easing": "easeInCubic" }
+          }
+        },
+        "mid2": {
+          "rotation": {
+            "0.0": { "vector": [-58.8, 0, 0] },
+            "0.74": { "vector": [-60, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-57.6, 0, 0], "easing": "easeInOutSine" },
+            "2.97": { "vector": [-58.724, 0, 0], "easing": "easeInSine" },
+            "3.19": { "vector": [-65.585, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [7.178, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [19.197, 0, 0], "easing": "easeOutQuad" },
+            "4.66": { "vector": [11.22, 0, 0], "easing": "easeInOutSine" },
+            "5.18": { "vector": [8.996, 0, 0], "easing": "easeInSine" },
+            "5.66": { "vector": [21.708, 0, 0], "easing": "easeInOutSine" },
+            "6.64": { "vector": [19.237, 0, 0] },
+            "7.81": { "vector": [0.013, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-2.11, 0, 0], "easing": "easeInOutQuad" }
+          }
+        },
+        "mid3": {
+          "rotation": {
+            "0.0": { "vector": [-58.8, 0, 0] },
+            "0.74": { "vector": [-60, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-57.6, 0, 0], "easing": "easeInOutSine" },
+            "2.97": { "vector": [-58.724, 0, 0], "easing": "easeInSine" },
+            "3.19": { "vector": [-65.585, 0, 0], "easing": "easeInSine" },
+            "3.97": { "vector": [7.178, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [19.197, 0, 0], "easing": "easeOutQuad" },
+            "4.66": { "vector": [11.22, 0, 0], "easing": "easeInOutSine" },
+            "5.18": { "vector": [8.996, 0, 0], "easing": "easeInSine" },
+            "5.66": { "vector": [21.708, 0, 0], "easing": "easeInOutSine" },
+            "6.64": { "vector": [19.237, 0, 0] },
+            "7.81": { "vector": [0.013, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-2.11, 0, 0], "easing": "easeInOutQuad" }
+          }
+        },
+        "mid4": {
+          "rotation": {
+            "0.0": { "vector": [-57.6, 0, 0] },
+            "1.51": { "vector": [-60, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [-57.601, 0, 0], "easing": "easeInOutSine" },
+            "3.19": { "vector": [-65.439, 0, 0], "easing": "easeInSine" },
+            "3.98": { "vector": [8.956, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [19.197, 0, 0], "easing": "easeOutQuad" },
+            "4.66": { "vector": [11.218, 0, 0], "easing": "easeInOutSine" },
+            "5.16": { "vector": [9.494, 0, 0], "easing": "easeInSine" },
+            "5.67": { "vector": [21.713, 0, 0], "easing": "easeInOutQuad" },
+            "6.63": { "vector": [19.275, 0, 0] },
+            "7.81": { "vector": [2.399, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [0.71, 0, 0], "easing": "easeInCubic" }
+          }
+        },
+        "mid5": {
+          "rotation": {
+            "0.0": { "vector": [-58.8, 0, 0] },
+            "0.74": { "vector": [-57.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-60, 0, 0], "easing": "easeInOutSine" },
+            "2.99": { "vector": [-58.825, 0, 0], "easing": "easeInSine" },
+            "3.19": { "vector": [-65.497, 0, 0], "easing": "easeInSine" },
+            "3.98": { "vector": [8.956, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [19.197, 0, 0], "easing": "easeOutQuad" },
+            "4.66": { "vector": [11.22, 0, 0], "easing": "easeInOutSine" },
+            "5.18": { "vector": [8.996, 0, 0], "easing": "easeInSine" },
+            "5.66": { "vector": [21.708, 0, 0], "easing": "easeInOutSine" },
+            "6.64": { "vector": [19.237, 0, 0] },
+            "7.81": { "vector": [-0.013, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [2.11, 0, 0], "easing": "easeInOutQuad" }
+          }
+        },
+        "mid6": {
+          "rotation": {
+            "0.0": { "vector": [-58.8, 0, 0] },
+            "0.74": { "vector": [-57.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-60, 0, 0], "easing": "easeInOutSine" },
+            "2.99": { "vector": [-58.825, 0, 0], "easing": "easeInSine" },
+            "3.19": { "vector": [-65.497, 0, 0], "easing": "easeInSine" },
+            "3.98": { "vector": [8.956, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [19.197, 0, 0], "easing": "easeOutQuad" },
+            "4.66": { "vector": [11.22, 0, 0], "easing": "easeInOutSine" },
+            "5.18": { "vector": [8.996, 0, 0], "easing": "easeInSine" },
+            "5.66": { "vector": [21.708, 0, 0], "easing": "easeInOutSine" },
+            "6.64": { "vector": [19.237, 0, 0] },
+            "7.81": { "vector": [-0.013, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [2.11, 0, 0], "easing": "easeInOutQuad" }
+          }
+        },
+        "inner1": {
+          "rotation": {
+            "0.0": { "vector": [-45, 0, 0] },
+            "1.5": { "vector": [-43.2, 0, 0], "easing": "easeInOutSine" },
+            "2.99": { "vector": [-45, 0, 0], "easing": "easeInOutSine" },
+            "3.18": { "vector": [-49.48, 0, 0], "easing": "easeInSine" },
+            "3.94": { "vector": [1.079, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [14.371, 0, 0], "easing": "easeOutSine" },
+            "5.2": { "vector": [6.229, 0, 0], "easing": "easeOutSine" },
+            "5.65": { "vector": [16.569, 0, 0], "easing": "easeInOutSine" },
+            "6.63": { "vector": [14.272, 0, 0] },
+            "7.81": { "vector": [-1.799, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-0.533, 0, 0], "easing": "easeInCubic" }
+          }
+        },
+        "inner2": {
+          "rotation": {
+            "0.0": { "vector": [-44.1, 0, 0] },
+            "1.19": { "vector": [-44.638, 0, 0], "easing": "easeOutCubic" },
+            "2.79": { "vector": [-43.712, 0, 0], "easing": "easeOutCubic" },
+            "3.19": { "vector": [-49.643, 0, 0], "easing": "easeInCubic" },
+            "3.93": { "vector": [-0.248, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [14.371, 0, 0], "easing": "easeOutSine" },
+            "5.18": { "vector": [6.56, 0, 0], "easing": "easeOutSine" },
+            "5.65": { "vector": [16.576, 0, 0], "easing": "easeInOutSine" },
+            "6.61": { "vector": [14.32, 0, 0] },
+            "7.81": { "vector": [0.01, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [-1.583, 0, 0], "easing": "easeInOutQuad" }
+          }
+        },
+        "inner3": {
+          "rotation": {
+            "0.0": { "vector": [-43.2, 0, 0] },
+            "1.51": { "vector": [-45, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [-43.201, 0, 0], "easing": "easeInOutSine" },
+            "3.19": { "vector": [-49.534, 0, 0], "easing": "easeInSine" },
+            "3.93": { "vector": [-0.248, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [14.371, 0, 0], "easing": "easeOutSine" },
+            "5.17": { "vector": [6.872, 0, 0], "easing": "easeOutQuad" },
+            "5.65": { "vector": [16.582, 0, 0], "easing": "easeInOutSine" },
+            "6.6": { "vector": [14.347, 0, 0] },
+            "7.81": { "vector": [1.799, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [0.533, 0, 0], "easing": "easeInCubic" }
+          }
+        },
+        "inner4": {
+          "rotation": {
+            "0.0": { "vector": [-43.2, 0, 0] },
+            "1.51": { "vector": [-45, 0, 0], "easing": "easeInOutSine" },
+            "2.98": { "vector": [-43.201, 0, 0], "easing": "easeInOutSine" },
+            "3.19": { "vector": [-49.534, 0, 0], "easing": "easeInSine" },
+            "3.93": { "vector": [-0.248, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [14.371, 0, 0], "easing": "easeOutSine" },
+            "5.17": { "vector": [6.872, 0, 0], "easing": "easeOutQuad" },
+            "5.65": { "vector": [16.582, 0, 0], "easing": "easeInOutSine" },
+            "6.6": { "vector": [14.347, 0, 0] },
+            "7.81": { "vector": [1.799, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [0.533, 0, 0], "easing": "easeInCubic" }
+          }
+        },
+        "inner5": {
+          "rotation": {
+            "0.0": { "vector": [-44.1, 0, 0] },
+            "1.29": { "vector": [-43.722, 0, 0], "easing": "easeOutCubic" },
+            "2.89": { "vector": [-44.308, 0, 0], "easing": "easeOutCubic" },
+            "3.19": { "vector": [-49.577, 0, 0], "easing": "easeInCubic" },
+            "3.93": { "vector": [-0.248, 0, 0], "easing": "easeInQuad" },
+            "4.1": { "vector": [14.371, 0, 0], "easing": "easeOutSine" },
+            "5.18": { "vector": [6.56, 0, 0], "easing": "easeOutSine" },
+            "5.65": { "vector": [16.576, 0, 0], "easing": "easeInOutSine" },
+            "6.61": { "vector": [14.32, 0, 0] },
+            "7.81": { "vector": [-0.01, 0, 0], "easing": "easeInOutSine" },
+            "8.8": { "vector": [1.583, 0, 0], "easing": "easeInOutQuad" }
+          }
+        },
+        "hips": {
+          "position": {
+            "0.0": { "vector": [0, -12.6, 0] },
+            "1.5": { "vector": [0, -13.4, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, -12.6, 0], "easing": "easeInOutSine" },
+            "3.37": { "vector": [0, -12.676, 0], "easing": "easeInOutQuad" },
+            "3.55": { "vector": [0, -8.518, 0], "easing": "easeInSine" },
+            "3.69": { "vector": [0, -4.144, 0] },
+            "3.78": { "vector": [0, -0.896, 0] },
+            "3.93": { "vector": [0, 3.013, 0], "easing": "easeOutSine" },
+            "4.7": { "vector": [0, 1.125, 0], "easing": "easeInOutSine" },
+            "5.6": { "vector": [0, 0, 0], "easing": "easeInOutCubic" },
+            "7.2": { "vector": [0, 0, 0] },
+            "8.8": { "vector": [0, 0, 0] }
+          }
+        },
+        "torso": {
+          "rotation": {
+            "0.0": { "vector": [56, 0, 0] },
+            "1.42": { "vector": [57.864, 0, 0], "easing": "easeInSine" },
+            "3.02": { "vector": [59.988, 0, 0], "easing": "easeOutSine" },
+            "3.29": { "vector": [59.207, 0, 0], "easing": "easeInSine" },
+            "3.48": { "vector": [52.721, 0, 0], "easing": "easeInCubic" },
+            "3.7": { "vector": [28.299, 0, 0] },
+            "3.78": { "vector": [17.887, 0, 0] },
+            "3.95": { "vector": [2.724, 0, 0], "easing": "easeOutSine" },
+            "4.05": { "vector": [-0.603, 0, 0] },
+            "4.21": { "vector": [-8.331, 0, 0] },
+            "4.68": { "vector": [-24.987, 0, 0], "easing": "easeOutSine" },
+            "5.08": {
+              "vector": [-17.209, -0.151, 0.073],
+              "easing": "easeInOutSine"
+            },
+            "5.58": {
+              "vector": [-19.122, 0.074, -0.061],
+              "easing": "easeOutSine"
+            },
+            "6.19": {
+              "vector": [-19.361, -1.206, 1.108],
+              "easing": "easeInSine"
+            },
+            "6.48": { "vector": [-19.813, -1.157, 0.67] },
+            "7.05": {
+              "vector": [-9.155, -1.165, 0.259],
+              "easing": "easeInSine"
+            },
+            "7.36": { "vector": [-1.489, 0.169, -0.504] },
+            "7.85": {
+              "vector": [3.327, -0.141, 0.359],
+              "easing": "easeOutCubic"
+            },
+            "8.24": {
+              "vector": [2.628, -0.237, 1.219],
+              "easing": "easeInCubic"
+            },
+            "8.51": {
+              "vector": [1.426, -0.877, -0.246],
+              "easing": "easeInOutSine"
+            },
+            "8.8": { "vector": [2.102, -1.305, 0.416], "easing": "easeOutSine" }
+          }
+        },
+        "arm_r": {
+          "rotation": {
+            "0.0": { "vector": [-60, 30, 0] },
+            "1.6": { "vector": [-60, 30, 0] },
+            "3.2": { "vector": [-60, 30, 0] },
+            "3.29": { "vector": [-60, 30, 0] },
+            "3.41": {
+              "vector": [-60.256, 31.209, 3.156],
+              "easing": "easeInCubic"
+            },
+            "3.43": { "vector": [-59.808, 31.468, 5.226] },
+            "3.45": { "vector": [-58.945, 31.56, 7.922] },
+            "3.47": { "vector": [-57.621, 31.41, 11.19] },
+            "3.5": { "vector": [-54.821, 30.621, 16.877] },
+            "3.55": { "vector": [-48.937, 27.928, 26.64] },
+            "3.65": { "vector": [-36.902, 21.085, 42.55] },
+            "3.7": { "vector": [-29.969, 17.119, 51.458] },
+            "3.73": { "vector": [-25.358, 14.484, 57.384] },
+            "3.83": { "vector": [-8.388, 4.791, 79.215] },
+            "3.93": {
+              "vector": [0.195, -0.111, 90.245],
+              "easing": "easeOutQuad"
+            },
+            "3.96": {
+              "vector": [0.375, -0.214, 90.451],
+              "easing": "easeOutQuad"
+            },
+            "4.7": { "vector": [0.004, 0, 87.178] },
+            "4.93": { "vector": [-0.071, 0.039, 85.479] },
+            "5.01": { "vector": [-1.128, 0.273, 84.73] },
+            "5.08": {
+              "vector": [-1.789, -0.445, 86.405],
+              "easing": "easeInSine"
+            },
+            "5.18": { "vector": [-2.326, -1.799, 91.89] },
+            "5.3": { "vector": [-5.433, -1.966, 97.181] },
+            "5.38": { "vector": [-7.241, -1.397, 98.987] },
+            "5.52": { "vector": [-9.378, -0.106, 99.035] },
+            "5.79": {
+              "vector": [-10.367, 0.557, 97.923],
+              "easing": "easeOutQuad"
+            },
+            "6.37": {
+              "vector": [-10.448, 0.925, 95.998],
+              "easing": "easeInSine"
+            },
+            "6.75": {
+              "vector": [-13.944, -1.021, 91.994],
+              "easing": "easeInCubic"
+            },
+            "6.84": { "vector": [-16.364, -2.155, 87.994] },
+            "6.91": { "vector": [-19.113, -3.038, 83.699] },
+            "6.97": { "vector": [-21.993, -3.966, 78.516] },
+            "7.05": { "vector": [-25.38, -5.105, 68.891] },
+            "7.09": { "vector": [-25.608, -4.773, 64.31] },
+            "7.21": { "vector": [-22.998, -1.096, 53.092] },
+            "7.3": { "vector": [-22.705, 1.701, 45.253] },
+            "7.41": { "vector": [-23.735, 4.635, 36.81] },
+            "7.53": { "vector": [-26.455, 7.898, 27.959] },
+            "7.58": { "vector": [-28.841, 8.871, 23.303] },
+            "7.64": { "vector": [-33.753, 9.426, 17.08] },
+            "7.69": {
+              "vector": [-37.107, 9.736, 13.353],
+              "easing": "easeOutSine"
+            },
+            "8.04": {
+              "vector": [-35.713, 10.114, 13.198],
+              "easing": "easeInQuad"
+            },
+            "8.3": {
+              "vector": [-31.507, 8.12, 20.394],
+              "easing": "easeInOutSine"
+            },
+            "8.38": {
+              "vector": [-32.607, 9.504, 18.796],
+              "easing": "easeInSine"
+            },
+            "8.53": {
+              "vector": [-34.518, 11.062, 14.356],
+              "easing": "easeOutSine"
+            },
+            "8.7": {
+              "vector": [-32.123, 8.498, 14.044],
+              "easing": "easeInOutSine"
+            },
+            "8.8": {
+              "vector": [-32.224, 8.155, 13.488],
+              "easing": "easeInOutSine"
+            }
+          },
+          "position": {
+            "0.0": { "vector": [0, 0, 0] },
+            "1.6": { "vector": [0, 0, 0] },
+            "3.2": { "vector": [0, 0, 0] },
+            "4.76": { "vector": [0, 0, 0] },
+            "5.2": {
+              "vector": [-0.612, -0.281, 0.736],
+              "easing": "easeInCubic"
+            },
+            "5.32": { "vector": [-1.038, -0.465, 0.724] },
+            "5.66": {
+              "vector": [-1.251, -0.546, 0.258],
+              "easing": "easeOutQuad"
+            },
+            "6.3": {
+              "vector": [-1.121, -0.504, 0.404],
+              "easing": "easeInOutSine"
+            },
+            "6.94": {
+              "vector": [-0.966, -0.371, -0.728],
+              "easing": "easeInCubic"
+            },
+            "7.05": {
+              "vector": [-0.898, -0.663, -1.02],
+              "easing": "easeOutSine"
+            },
+            "7.3": { "vector": [-0.44, -0.162, 1.501] },
+            "7.41": { "vector": [-0.112, 0.402, 1.855] },
+            "7.54": { "vector": [0.011, 1.218, 1.402] },
+            "7.72": {
+              "vector": [0.197, 1.753, -0.188],
+              "easing": "easeOutSine"
+            },
+            "7.99": {
+              "vector": [0.185, 1.876, -0.291],
+              "easing": "easeInSine"
+            },
+            "8.28": { "vector": [0.127, 0.782, 0.19], "easing": "easeInSine" },
+            "8.8": {
+              "vector": [0.053, 1.65, -1.449],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "fore_r": {
+          "rotation": {
+            "0.0": { "vector": [-90, 0, 0] },
+            "1.6": { "vector": [-90, 0, 0] },
+            "3.2": { "vector": [-90, 0, 0] },
+            "3.32": {
+              "vector": [-89.805, -0.002, -0.003],
+              "easing": "easeInCubic"
+            },
+            "3.47": {
+              "vector": [-42.102, -0.179, -0.695],
+              "easing": "easeInSine"
+            },
+            "3.49": { "vector": [-32.861, -0.141, -0.792] },
+            "3.51": { "vector": [-24.76, -0.095, -0.855] },
+            "3.52": { "vector": [-21.294, -0.073, -0.873] },
+            "3.53": { "vector": [-18.28, -0.053, -0.883] },
+            "3.6": { "vector": [-9.395, 0, -0.783], "easing": "easeOutQuad" },
+            "3.67": { "vector": [-7.235, 0, -0.603] },
+            "3.96": { "vector": [0.056, 0, 0.005], "easing": "easeOutSine" },
+            "4.97": {
+              "vector": [-7.567, -0.132, -0.339],
+              "easing": "easeInSine"
+            },
+            "5.09": { "vector": [-8.353, -0.54, 1.765] },
+            "5.21": {
+              "vector": [-7.817, 0.018, 2.532],
+              "easing": "easeOutSine"
+            },
+            "5.42": { "vector": [-7.848, 0.721, -0.516] },
+            "5.77": { "vector": [-11.312, 0.036, -0.811] },
+            "6.22": { "vector": [-18.173, 0.11, -1.218] },
+            "6.6": { "vector": [-25.934, -0.139, -2.243] },
+            "6.71": { "vector": [-27.44, -1.157, -2.056] },
+            "6.98": { "vector": [-27.606, -5.593, 0.797] },
+            "7.1": {
+              "vector": [-28.711, -5.728, 0.432],
+              "easing": "easeOutSine"
+            },
+            "7.23": { "vector": [-26.993, -2.567, 2.277] },
+            "7.31": { "vector": [-24.285, -0.739, 3.26] },
+            "7.54": { "vector": [-11.028, 4.263, 5.887] },
+            "7.58": { "vector": [-9.191, 5.382, 5.586] },
+            "7.71": {
+              "vector": [-6.599, 8.466, 3.462],
+              "easing": "easeOutSine"
+            },
+            "7.98": {
+              "vector": [-7.399, 7.949, 3.101],
+              "easing": "easeInQuad"
+            },
+            "8.38": {
+              "vector": [-10.334, 0.042, 1.885],
+              "easing": "easeInOutSine"
+            },
+            "8.46": { "vector": [-10.212, 1.34, 1.77], "easing": "easeInSine" },
+            "8.69": {
+              "vector": [-8.816, 4.802, 1.766],
+              "easing": "easeOutSine"
+            },
+            "8.8": {
+              "vector": [-8.915, 5.345, 2.899],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "hand_r": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "1.6": { "vector": [0, 0, 0] },
+            "3.2": { "vector": [0, 0, 0] },
+            "4.8": { "vector": [0, 0, 0] },
+            "5.01": {
+              "vector": [0.16, 0.048, -0.013],
+              "easing": "easeInCubic"
+            },
+            "6.61": {
+              "vector": [-0.208, 0.014, -0.477],
+              "easing": "easeInQuad"
+            },
+            "7.04": {
+              "vector": [2.318, -1.917, -1.072],
+              "easing": "easeInOutQuad"
+            },
+            "7.21": { "vector": [1.067, -1.122, -0.315] },
+            "7.67": {
+              "vector": [10.09, 1.659, -5.309],
+              "easing": "easeInSine"
+            },
+            "7.99": {
+              "vector": [9.847, 1.443, -5.273],
+              "easing": "easeInCubic"
+            },
+            "8.25": {
+              "vector": [8.792, 0.109, -8.611],
+              "easing": "easeInSine"
+            },
+            "8.35": { "vector": [10.16, -0.034, -9.359] },
+            "8.46": { "vector": [11.265, 0.15, -7.415] },
+            "8.62": {
+              "vector": [10.456, 0.521, -5.144],
+              "easing": "easeOutSine"
+            },
+            "8.8": { "vector": [10.65, 0.832, -5.395], "easing": "easeInSine" }
+          }
+        },
+        "whip1_r": {
+          "rotation": {
+            "0.0": { "vector": [-4.216, 0, 2.108] },
+            "0.37": { "vector": [-5.998, 0, 2.999], "easing": "easeOutSine" },
+            "1.89": { "vector": [5.995, 0, -2.997], "easing": "easeInOutSine" },
+            "3.35": {
+              "vector": [-5.888, -0.001, 2.944],
+              "easing": "easeInOutSine"
+            },
+            "3.59": { "vector": [-1.758, 0, 0.879], "easing": "easeInOutSine" },
+            "4.68": { "vector": [4.748, 0, -2.374] },
+            "5.07": {
+              "vector": [7.364, 0.742, -2.866],
+              "easing": "easeInQuad"
+            },
+            "5.2": { "vector": [4.924, 1.689, -0.932], "easing": "easeInQuad" },
+            "5.35": { "vector": [-4.29, 1.258, 3.078] },
+            "5.65": {
+              "vector": [-11.439, -0.16, 5.918],
+              "easing": "easeOutQuad"
+            },
+            "6.25": {
+              "vector": [-1.558, 0.216, 1.265],
+              "easing": "easeInSine"
+            },
+            "6.47": { "vector": [3.328, 0.381, -3.455] },
+            "6.61": { "vector": [6.851, -0.294, -8.338] },
+            "6.71": { "vector": [11.72, -1.358, -12.812] },
+            "6.79": { "vector": [17.804, -2.517, -16.366] },
+            "6.89": { "vector": [27.405, -4.377, -19.019] },
+            "6.94": { "vector": [31.829, -5.412, -19.164] },
+            "7.0": {
+              "vector": [34.521, -6.486, -18.323],
+              "easing": "easeOutSine"
+            },
+            "7.08": {
+              "vector": [30.04, -7.264, -14.583],
+              "easing": "easeInSine"
+            },
+            "7.15": { "vector": [22.792, -6.915, -9.216] },
+            "7.26": { "vector": [9.941, -5.204, -1.647] },
+            "7.36": { "vector": [0.348, -3.428, 2.793] },
+            "7.44": { "vector": [-5.869, -2.608, 4.68] },
+            "7.52": { "vector": [-10.358, -2.064, 4.933] },
+            "7.58": { "vector": [-12.361, -1.011, 3.863] },
+            "7.71": {
+              "vector": [-13.24, 3.022, -0.716],
+              "easing": "easeOutSine"
+            },
+            "7.99": {
+              "vector": [-13.027, 3.225, -0.58],
+              "easing": "easeInCubic"
+            },
+            "8.25": {
+              "vector": [-20.264, -0.472, -1.91],
+              "easing": "easeInCubic"
+            },
+            "8.34": { "vector": [-29.752, -4.312, -1.989] },
+            "8.42": { "vector": [-38.933, -6.613, -0.782] },
+            "8.47": { "vector": [-43.487, -6.732, -0.45] },
+            "8.8": {
+              "vector": [-50.226, -3.213, -0.149],
+              "easing": "easeOutCubic"
+            }
+          }
+        },
+        "whip2_r": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.75": { "vector": [-6.998, 0, 2.998], "easing": "easeOutSine" },
+            "2.25": { "vector": [6.998, 0, -2.998], "easing": "easeInOutSine" },
+            "3.08": { "vector": [-1.183, 0, 0.507], "easing": "easeInSine" },
+            "3.46": { "vector": [-6.249, -0.001, 2.678] },
+            "4.14": { "vector": [-3.224, 0, 1.382], "easing": "easeInSine" },
+            "4.91": { "vector": [2.569, 0, -1.101] },
+            "5.17": {
+              "vector": [10.999, 1.925, -3.011],
+              "easing": "easeInOutSine"
+            },
+            "5.28": {
+              "vector": [8.023, 1.792, -2.336],
+              "easing": "easeInQuad"
+            },
+            "5.44": { "vector": [-0.838, 0.188, 0.148] },
+            "5.99": {
+              "vector": [-11.767, -0.009, 5.94],
+              "easing": "easeOutSine"
+            },
+            "6.66": {
+              "vector": [1.156, -1.012, -2.837],
+              "easing": "easeInSine"
+            },
+            "6.77": { "vector": [5.749, -1.858, -5.25] },
+            "6.87": { "vector": [11.879, -2.596, -6.511] },
+            "7.06": {
+              "vector": [22.21, -3.036, -5.307],
+              "easing": "easeOutSine"
+            },
+            "7.22": {
+              "vector": [15.601, -2.072, -4.819],
+              "easing": "easeInSine"
+            },
+            "7.37": { "vector": [4.256, -1.21, -2.169] },
+            "7.56": { "vector": [-10.784, -0.457, 2.96] },
+            "7.68": {
+              "vector": [-16.768, -0.181, 5.803],
+              "easing": "easeOutSine"
+            },
+            "8.09": {
+              "vector": [-16.672, -0.08, 6.4],
+              "easing": "easeInCubic"
+            },
+            "8.33": {
+              "vector": [-10.429, 1.858, 5.788],
+              "easing": "easeInSine"
+            },
+            "8.41": { "vector": [-8.368, 0.931, 3.861] },
+            "8.49": { "vector": [-7.74, -2.864, 2.857] },
+            "8.63": { "vector": [-4.797, -12.491, 5.841] },
+            "8.69": { "vector": [-4.935, -14.759, 7.227] },
+            "8.8": {
+              "vector": [-7.54, -15.674, 8.348],
+              "easing": "easeOutSine"
+            }
+          }
+        },
+        "whip3_r": {
+          "rotation": {
+            "0.0": { "vector": [5.621, 0, -2.108] },
+            "1.22": { "vector": [-7.806, 0, 2.928], "easing": "easeOutSine" },
+            "2.56": { "vector": [7.874, 0, -2.953], "easing": "easeInOutSine" },
+            "3.36": {
+              "vector": [-0.707, -0.007, 0.265],
+              "easing": "easeInQuad"
+            },
+            "3.61": { "vector": [-7.595, 0, 2.849], "easing": "easeOutSine" },
+            "4.91": { "vector": [-3.459, 0, 1.298], "easing": "easeInCubic" },
+            "5.16": { "vector": [4.017, 0.761, 0.066], "easing": "easeInQuad" },
+            "5.37": {
+              "vector": [11.371, -0.048, -4.762],
+              "easing": "easeOutSine"
+            },
+            "5.57": {
+              "vector": [6.091, -0.211, -3.239],
+              "easing": "easeInSine"
+            },
+            "6.3": {
+              "vector": [-12.953, -0.011, 6.019],
+              "easing": "easeOutSine"
+            },
+            "7.4": {
+              "vector": [11.865, 0.725, -6.027],
+              "easing": "easeInOutSine"
+            },
+            "7.7": {
+              "vector": [5.275, 0.413, -2.587],
+              "easing": "easeInOutQuad"
+            },
+            "8.28": {
+              "vector": [1.284, 0.781, -0.804],
+              "easing": "easeInCubic"
+            },
+            "8.41": {
+              "vector": [2.298, 1.226, -0.269],
+              "easing": "easeInOutSine"
+            },
+            "8.63": {
+              "vector": [-0.991, 0.156, 0.365],
+              "easing": "easeInSine"
+            },
+            "8.8": { "vector": [-3.501, 0.803, 1.462] }
+          }
+        },
+        "whip4_r": {
+          "rotation": {
+            "0.0": { "vector": [9, 0, -3] },
+            "1.49": { "vector": [-8.998, 0, 2.999], "easing": "easeInOutSine" },
+            "3.03": { "vector": [8.982, 0, -2.994], "easing": "easeInOutSine" },
+            "3.87": {
+              "vector": [-6.342, 0, 2.114],
+              "easing": "easeInOutCubic"
+            },
+            "4.93": {
+              "vector": [-8.337, -0.003, 2.778],
+              "easing": "easeOutCubic"
+            },
+            "5.46": {
+              "vector": [14.089, 0.118, -5.89],
+              "easing": "easeInOutQuad"
+            },
+            "6.56": {
+              "vector": [-13.95, 0.029, 5.925],
+              "easing": "easeInOutSine"
+            },
+            "7.68": {
+              "vector": [9.061, 0.047, -2.856],
+              "easing": "easeInOutSine"
+            },
+            "8.32": { "vector": [6.74, 0.371, -3.29], "easing": "easeInCubic" },
+            "8.8": { "vector": [2.692, -0.017, -1.07], "easing": "easeInSine" }
+          }
+        },
+        "whip5_r": {
+          "rotation": {
+            "0.0": { "vector": [7.026, 0, -2.108] },
+            "0.36": { "vector": [9.857, 0, -2.957], "easing": "easeOutSine" },
+            "1.87": { "vector": [-9.751, 0, 2.926], "easing": "easeInOutQuad" },
+            "3.38": {
+              "vector": [9.35, -0.006, -2.805],
+              "easing": "easeInOutSine"
+            },
+            "3.76": { "vector": [1.19, 0, -0.357], "easing": "easeOutSine" },
+            "5.04": {
+              "vector": [-9.317, 0.002, 2.879],
+              "easing": "easeOutSine"
+            },
+            "5.22": {
+              "vector": [-2.306, -0.066, 0.67],
+              "easing": "easeInSine"
+            },
+            "5.71": { "vector": [14.9, 0, -5.957], "easing": "easeOutQuad" },
+            "6.87": {
+              "vector": [-14.894, 0.006, 5.975],
+              "easing": "easeInOutQuad"
+            },
+            "7.74": {
+              "vector": [7.069, -0.011, -2.131],
+              "easing": "easeInOutSine"
+            },
+            "8.8": { "vector": [9.328, 0, -2.798], "easing": "easeInOutCubic" }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": { "vector": [50, 0, 0] },
+            "1.6": { "vector": [51.978, 0, 0], "easing": "easeInSine" },
+            "3.2": { "vector": [54.003, 0, 0], "easing": "easeOutSine" },
+            "3.67": { "vector": [45.113, 0.81, 0], "easing": "easeInOutCubic" },
+            "3.8": { "vector": [44.796, 0.368, 0] },
+            "4.57": { "vector": [19.221, 0.351, 0], "easing": "easeInQuad" },
+            "4.94": {
+              "vector": [4.899, 0.806, -0.06],
+              "easing": "easeOutSine"
+            },
+            "5.12": {
+              "vector": [12.187, 1.367, -1.392],
+              "easing": "easeInQuad"
+            },
+            "5.48": {
+              "vector": [35.892, 1.031, 0.461],
+              "easing": "easeOutSine"
+            },
+            "5.91": {
+              "vector": [30.279, -0.297, -0.791],
+              "easing": "easeInSine"
+            },
+            "6.71": {
+              "vector": [22.748, -0.486, 0.824],
+              "easing": "easeOutSine"
+            },
+            "6.93": { "vector": [17.922, -0.133, -0.535] },
+            "7.46": { "vector": [0.806, 6.002, -8.195] },
+            "7.71": { "vector": [-1.346, 2.682, -10.654] },
+            "8.15": {
+              "vector": [-0.337, 1.686, -5.767],
+              "easing": "easeInQuad"
+            },
+            "8.28": { "vector": [-1.712, 1.092, -3.82] },
+            "8.45": {
+              "vector": [-3.964, -0.896, -7.131],
+              "easing": "easeInOutSine"
+            },
+            "8.69": {
+              "vector": [-1.412, 1.369, -0.295],
+              "easing": "easeInOutSine"
+            },
+            "8.8": { "vector": [-2.342, 0.595, -1.496], "easing": "easeInSine" }
+          }
+        },
+        "hairb": {
+          "rotation": {
+            "0.0": { "vector": [-1.113, 0, 4.171] },
+            "0.23": { "vector": [-0.94, 0, 7.931], "easing": "easeInSine" },
+            "0.49": { "vector": [-0.545, 0, 13.829] },
+            "0.86": { "vector": [0.988, 0, 16.446], "easing": "easeOutQuad" },
+            "0.91": { "vector": [9.648, 0, 16.3], "easing": "easeInSine" },
+            "0.95": { "vector": [17.058, 0, 16.098], "easing": "easeOutSine" },
+            "1.05": { "vector": [5.452, 0, 15.27], "easing": "easeInOutQuad" },
+            "1.39": { "vector": [0.038, 0, 9.449] },
+            "1.57": { "vector": [3.176, 0, 5.122], "easing": "easeInOutSine" },
+            "1.84": { "vector": [-2.722, 0, -1.268] },
+            "2.17": { "vector": [-5.264, 0, -6.112], "easing": "easeOutSine" },
+            "2.23": { "vector": [-6.691, 0, -6.466] },
+            "2.44": { "vector": [1.859, 0, -6.319], "easing": "easeInOutQuad" },
+            "2.72": { "vector": [-8.992, 0, -3.035] },
+            "2.93": { "vector": [-4.401, 0, 1.276], "easing": "easeInOutSine" },
+            "3.01": { "vector": [-5.095, -0.001, 3.171] },
+            "3.21": {
+              "vector": [-20.638, 0.012, 8.399],
+              "easing": "easeInOutSine"
+            },
+            "3.28": {
+              "vector": [-17.685, 0.001, 10.208],
+              "easing": "easeInSine"
+            },
+            "3.4": {
+              "vector": [-1.858, -0.4, 12.669],
+              "easing": "easeInOutSine"
+            },
+            "3.49": {
+              "vector": [-11.856, -0.998, 11.566],
+              "easing": "easeInSine"
+            },
+            "3.54": {
+              "vector": [-16.983, -1.117, 9.263],
+              "easing": "easeOutSine"
+            },
+            "3.58": {
+              "vector": [-9.73, -1.037, 7.168],
+              "easing": "easeInQuad"
+            },
+            "3.6": { "vector": [-0.415, -0.973, 6.187] },
+            "3.63": {
+              "vector": [8.869, -0.868, 4.907],
+              "easing": "easeOutSine"
+            },
+            "3.68": {
+              "vector": [-8.738, -0.694, 3.515],
+              "easing": "easeInSine"
+            },
+            "3.77": {
+              "vector": [-27.59, -0.469, 2.666],
+              "easing": "easeOutCubic"
+            },
+            "3.86": {
+              "vector": [-26.25, -0.294, 2.441],
+              "easing": "easeOutSine"
+            },
+            "4.18": {
+              "vector": [-11.259, -0.055, 2.12],
+              "easing": "easeInOutSine"
+            },
+            "4.39": {
+              "vector": [-15.404, -0.204, 1.062],
+              "easing": "easeInOutCubic"
+            },
+            "4.65": {
+              "vector": [-1.715, -0.463, 0.373],
+              "easing": "easeInOutQuad"
+            },
+            "4.94": {
+              "vector": [2.209, -0.843, -0.205],
+              "easing": "easeOutCubic"
+            },
+            "5.2": { "vector": [-4.137, -4.32, 3.656], "easing": "easeInSine" },
+            "5.34": {
+              "vector": [-10.813, -4.671, 0.513],
+              "easing": "easeInSine"
+            },
+            "5.53": {
+              "vector": [-21.128, -2.43, -3.462],
+              "easing": "easeOutSine"
+            },
+            "5.66": { "vector": [-23.153, -0.424, -1.559] },
+            "5.91": { "vector": [-16.656, 1.51, 1.804] },
+            "6.13": {
+              "vector": [-14.826, 1.96, 0.511],
+              "easing": "easeOutSine"
+            },
+            "6.81": { "vector": [-10.554, 2.737, -3.374] },
+            "7.24": {
+              "vector": [-7.138, -2.359, 2.313],
+              "easing": "easeInCubic"
+            },
+            "7.54": {
+              "vector": [-0.107, -5.769, 10.011],
+              "easing": "easeOutSine"
+            },
+            "7.84": {
+              "vector": [-2.942, -3.285, 10.862],
+              "easing": "easeOutCubic"
+            },
+            "8.26": {
+              "vector": [-5.785, -1.245, 4.201],
+              "easing": "easeInSine"
+            },
+            "8.38": { "vector": [-2.631, 0.038, 1.963] },
+            "8.46": { "vector": [1.012, 0.439, 4.191] },
+            "8.6": {
+              "vector": [4.336, -0.986, 10.496],
+              "easing": "easeOutSine"
+            },
+            "8.67": { "vector": [1.68, -1.735, 8.605], "easing": "easeInSine" },
+            "8.8": { "vector": [-4.739, 0.201, -0.002] }
+          }
+        },
+        "hairb2": {
+          "rotation": {
+            "0.0": { "vector": [78.879, 0.091, -7.469] },
+            "0.31": {
+              "vector": [79.415, 0.334, -14.631],
+              "easing": "easeInSine"
+            },
+            "0.53": { "vector": [80.298, 0.391, -19.101] },
+            "0.61": {
+              "vector": [71.681, 0.321, -20.497],
+              "easing": "easeInSine"
+            },
+            "0.82": {
+              "vector": [72.684, -0.209, -10.09],
+              "easing": "easeInOutSine"
+            },
+            "0.92": {
+              "vector": [66.321, -2.561, -9.656],
+              "easing": "easeInOutSine"
+            },
+            "0.97": {
+              "vector": [70.251, -3.119, -10.355],
+              "easing": "easeInOutSine"
+            },
+            "1.0": {
+              "vector": [69.246, -2.816, -11.334],
+              "easing": "easeInSine"
+            },
+            "1.17": {
+              "vector": [74.078, -0.435, -22.786],
+              "easing": "easeInOutSine"
+            },
+            "1.23": { "vector": [73.186, -0.168, -23.428] },
+            "1.74": { "vector": [69.138, -0.099, -4.968] },
+            "1.87": { "vector": [71.323, -0.213, -0.937] },
+            "1.97": { "vector": [70.115, -0.347, 1.47] },
+            "2.05": {
+              "vector": [76.925, -0.465, 3.015],
+              "easing": "easeInOutSine"
+            },
+            "2.13": {
+              "vector": [68.956, -0.586, 2.33],
+              "easing": "easeInOutSine"
+            },
+            "2.47": {
+              "vector": [66.183, -0.109, -5.689],
+              "easing": "easeOutCubic"
+            },
+            "2.54": {
+              "vector": [70.881, -0.262, -3.795],
+              "easing": "easeInOutSine"
+            },
+            "2.61": { "vector": [71.439, -0.425, 0.441] },
+            "2.7": {
+              "vector": [75.673, -0.453, 4.513],
+              "easing": "easeOutSine"
+            },
+            "2.9": {
+              "vector": [69.573, -0.035, 1.624],
+              "easing": "easeInSine"
+            },
+            "2.99": { "vector": [69.578, 0.197, -1.228] },
+            "3.14": {
+              "vector": [76.491, 1.297, -6.381],
+              "easing": "easeInOutSine"
+            },
+            "3.25": { "vector": [76.715, 1.916, -9.49] },
+            "3.37": {
+              "vector": [70.236, 1.343, -12.081],
+              "easing": "easeInOutQuad"
+            },
+            "3.39": { "vector": [71.113, 1.233, -12.03] },
+            "3.45": {
+              "vector": [52.472, 1.142, -9.852],
+              "easing": "easeInCubic"
+            },
+            "3.48": { "vector": [26.801, 1.153, -7.722] },
+            "3.49": { "vector": [20.505, 1.14, -6.876] },
+            "3.5": { "vector": [16.004, 1.113, -5.972] },
+            "3.55": { "vector": [4.268, 0.794, -1.1] },
+            "3.58": { "vector": [-7.774, 0.526, 1.61] },
+            "3.63": {
+              "vector": [-22.253, 0.219, 4.312],
+              "easing": "easeOutSine"
+            },
+            "3.69": {
+              "vector": [-15.269, 0.303, 3.263],
+              "easing": "easeInOutQuad"
+            },
+            "3.84": {
+              "vector": [-22.012, 0.685, -2.763],
+              "easing": "easeOutSine"
+            },
+            "3.87": { "vector": [-23, 0.708, -2.593] },
+            "4.03": {
+              "vector": [-21.608, 0.516, 0.075],
+              "easing": "easeInOutSine"
+            },
+            "4.36": {
+              "vector": [-2.52, 0.164, 1.507],
+              "easing": "easeInOutQuad"
+            },
+            "4.49": {
+              "vector": [-10.525, 0.027, 0.512],
+              "easing": "easeInOutQuad"
+            },
+            "4.7": {
+              "vector": [-4.413, -0.121, -0.655],
+              "easing": "easeOutQuad"
+            },
+            "4.9": { "vector": [-0.29, -0.201, -0.447] },
+            "5.18": {
+              "vector": [-6.332, 2.715, 1.06],
+              "easing": "easeInCubic"
+            },
+            "5.33": {
+              "vector": [-14.228, 3.611, 7.081],
+              "easing": "easeOutSine"
+            },
+            "5.38": { "vector": [-17.444, 2.748, 4.632] },
+            "5.56": {
+              "vector": [-15.272, 0.503, -5.937],
+              "easing": "easeOutSine"
+            },
+            "5.83": {
+              "vector": [-7.869, -0.067, 2.625],
+              "easing": "easeInOutSine"
+            },
+            "5.93": {
+              "vector": [-4.384, -0.111, 3.636],
+              "easing": "easeOutSine"
+            },
+            "6.09": {
+              "vector": [-20.388, -0.742, 1.525],
+              "easing": "easeInOutQuad"
+            },
+            "6.24": {
+              "vector": [-19.473, -1.528, -0.721],
+              "easing": "easeOutSine"
+            },
+            "6.61": {
+              "vector": [-16.141, -3.522, 0.174],
+              "easing": "easeInOutCubic"
+            },
+            "6.89": {
+              "vector": [-5.699, -3.636, -0.515],
+              "easing": "easeInOutSine"
+            },
+            "6.98": { "vector": [-6.461, -3.527, -0.24] },
+            "7.15": {
+              "vector": [1.04, -2.917, 0.204],
+              "easing": "easeInOutCubic"
+            },
+            "7.34": {
+              "vector": [4.494, -1.469, 1.352],
+              "easing": "easeInOutCubic"
+            },
+            "7.53": { "vector": [2.857, -0.913, 3.649] },
+            "7.81": {
+              "vector": [-3.696, -0.148, 3.092],
+              "easing": "easeInOutSine"
+            },
+            "7.98": {
+              "vector": [-0.248, -0.128, 3.176],
+              "easing": "easeInOutSine"
+            },
+            "8.12": {
+              "vector": [-2.779, -0.069, 1.906],
+              "easing": "easeInOutSine"
+            },
+            "8.21": {
+              "vector": [0.295, -0.061, 1.441],
+              "easing": "easeInOutSine"
+            },
+            "8.39": {
+              "vector": [-3.523, -0.013, 1.559],
+              "easing": "easeInSine"
+            },
+            "8.52": {
+              "vector": [-2.046, 0.085, -5.62],
+              "easing": "easeInOutSine"
+            },
+            "8.6": {
+              "vector": [-10.15, -0.239, -1.683],
+              "easing": "easeInSine"
+            },
+            "8.62": { "vector": [-10.711, -0.369, 0.842] },
+            "8.68": { "vector": [-3.912, -0.673, 8.042] },
+            "8.75": {
+              "vector": [3.756, -0.819, 10.638],
+              "easing": "easeOutSine"
+            },
+            "8.8": { "vector": [4.5, -0.855, 7.386], "easing": "easeInOutSine" }
+          }
+        },
+        "neck1_r": {
+          "rotation": {
+            "0.0": { "vector": [31.19, 0, 2.81] },
+            "0.44": { "vector": [30.05, 0, 3.95], "easing": "easeOutSine" },
+            "1.02": { "vector": [32.947, 0, 0.858], "easing": "easeInSine" },
+            "1.17": { "vector": [27.733, 0, -0.535], "easing": "easeInSine" },
+            "1.24": { "vector": [22.686, 0, -1.172] },
+            "1.4": { "vector": [8.643, 0, -2.477] },
+            "1.7": { "vector": [-8.029, 0, -3.85], "easing": "easeOutSine" },
+            "1.94": { "vector": [-3.066, 0, -3.746], "easing": "easeInSine" },
+            "2.16": { "vector": [4.801, 0, -3.088] },
+            "2.37": { "vector": [8.698, 0, -2.028], "easing": "easeOutSine" },
+            "2.62": { "vector": [5.862, 0, -0.322], "easing": "easeInSine" },
+            "3.32": { "vector": [-3.852, 0, 3.851], "easing": "easeOutSine" },
+            "3.64": { "vector": [-0.957, 0, 0.957], "easing": "easeInOutQuad" },
+            "4.44": { "vector": [2.41, 0, -2.41] },
+            "4.88": { "vector": [3.625, 0, -3.625] },
+            "5.06": {
+              "vector": [2.685, 0.175, -6.582],
+              "easing": "easeInCubic"
+            },
+            "5.12": { "vector": [2.796, 1.761, -10.436] },
+            "5.23": { "vector": [5.213, 6.258, -18.526] },
+            "5.29": { "vector": [6.799, 8.018, -21.233] },
+            "5.36": { "vector": [8.526, 9.369, -22.703] },
+            "5.54": {
+              "vector": [10.325, 9.936, -22.34],
+              "easing": "easeOutQuad"
+            },
+            "5.79": {
+              "vector": [11.293, 6.371, -18.683],
+              "easing": "easeInSine"
+            },
+            "5.89": { "vector": [10.975, 3.973, -15.141] },
+            "6.0": { "vector": [9.888, 1.386, -8.902] },
+            "6.08": {
+              "vector": [9.425, 1.265, -6.632],
+              "easing": "easeOutQuad"
+            },
+            "6.26": { "vector": [8.836, 5.69, -7.135] },
+            "6.51": { "vector": [9.054, 10.678, -6.962] },
+            "6.62": { "vector": [9.743, 12.092, -6.375] },
+            "6.9": { "vector": [10.399, 13.281, -1.155] },
+            "7.02": {
+              "vector": [7.609, 13.135, -2.265],
+              "easing": "easeInQuad"
+            },
+            "7.14": { "vector": [2.957, 12.777, -6.869] },
+            "7.21": { "vector": [0.35, 11.045, -8.181] },
+            "7.28": { "vector": [-1.54, 8.522, -7.806] },
+            "7.41": { "vector": [-3.058, 4.25, -5.12] },
+            "7.57": { "vector": [-3.676, 1.553, -3.081] },
+            "7.79": {
+              "vector": [-1.636, -0.19, -0.762],
+              "easing": "easeOutCubic"
+            },
+            "8.31": {
+              "vector": [-1.127, 2.904, -0.992],
+              "easing": "easeInQuad"
+            },
+            "8.8": {
+              "vector": [-0.233, 6.674, -1.171],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "neck2_r": {
+          "rotation": {
+            "0.0": { "vector": [22, 0, 0] },
+            "0.74": { "vector": [18.001, 0, 3.999], "easing": "easeOutSine" },
+            "1.04": { "vector": [18.62, 0, 3.255], "easing": "easeInSine" },
+            "1.22": { "vector": [13.926, 0, 2.187], "easing": "easeInSine" },
+            "1.53": { "vector": [-2.077, 0, -0.248] },
+            "1.72": { "vector": [-5.93, 0, -1.756], "easing": "easeOutQuad" },
+            "1.94": { "vector": [-1.709, 0, -3.156], "easing": "easeInSine" },
+            "2.42": { "vector": [8.166, 0, -3.771], "easing": "easeOutSine" },
+            "2.84": { "vector": [3.367, 0, -1.332], "easing": "easeInSine" },
+            "3.57": { "vector": [-3.432, 0, 3.432], "easing": "easeOutSine" },
+            "4.85": { "vector": [1.126, 0, -1.126], "easing": "easeInSine" },
+            "5.19": {
+              "vector": [1.345, 0.672, -3.97],
+              "easing": "easeInOutCubic"
+            },
+            "5.37": { "vector": [1.391, 0.005, -1.11] },
+            "6.06": {
+              "vector": [-3.982, 0.085, 3.984],
+              "easing": "easeOutSine"
+            },
+            "6.54": { "vector": [-0.697, 0.1, 0.381], "easing": "easeInSine" },
+            "6.72": { "vector": [0.468, -2.316, -2.123] },
+            "6.91": { "vector": [0.973, -7.809, -4.086] },
+            "7.01": { "vector": [-0.827, -10.11, -4.526] },
+            "7.07": { "vector": [-1.99, -9.237, -5.267] },
+            "7.22": { "vector": [-1.401, -3.297, -7.623] },
+            "7.32": { "vector": [-0.249, -0.713, -6.945] },
+            "7.51": { "vector": [1.175, 1.3, -4.021] },
+            "7.74": {
+              "vector": [1.75, 1.125, -0.767],
+              "easing": "easeOutSine"
+            },
+            "8.37": {
+              "vector": [-0.889, -0.819, 1.396],
+              "easing": "easeInCubic"
+            },
+            "8.8": { "vector": [-2.296, 0.239, 2.494], "easing": "easeOutSine" }
+          }
+        },
+        "neck3_r": {
+          "rotation": {
+            "0.0": { "vector": [-5.19, 0, -2.81] },
+            "1.04": { "vector": [-11.792, 0, 3.803], "easing": "easeOutSine" },
+            "1.53": { "vector": [-2.306, 0, 2.87], "easing": "easeInSine" },
+            "1.74": { "vector": [1.516, 0, 1.282] },
+            "2.68": { "vector": [2.656, 0, -3.898], "easing": "easeOutQuad" },
+            "3.13": { "vector": [1.589, 0, -1.665], "easing": "easeInQuad" },
+            "3.65": { "vector": [-3.798, 0, 3.798], "easing": "easeInOutQuad" },
+            "5.0": {
+              "vector": [-1.866, 0.042, 1.472],
+              "easing": "easeInCubic"
+            },
+            "5.26": { "vector": [3.455, -0.178, -3.081] },
+            "6.34": {
+              "vector": [-3.781, 0.471, 3.901],
+              "easing": "easeInOutSine"
+            },
+            "6.73": {
+              "vector": [-3.602, -2.537, 2.439],
+              "easing": "easeInCubic"
+            },
+            "7.0": { "vector": [-3.418, -11.537, 1.605] },
+            "7.13": {
+              "vector": [-1.091, -8.551, -0.558],
+              "easing": "easeInSine"
+            },
+            "7.47": {
+              "vector": [4.239, 0.141, -4.157],
+              "easing": "easeOutSine"
+            },
+            "7.68": {
+              "vector": [3.206, 1.092, -3.186],
+              "easing": "easeInOutSine"
+            },
+            "8.36": {
+              "vector": [2.393, -0.881, -0.254],
+              "easing": "easeInCubic"
+            },
+            "8.8": { "vector": [-1.963, 0.005, 1.751] }
+          }
+        },
+        "neck4_r": {
+          "rotation": {
+            "0.0": { "vector": [-14, 0, -4] },
+            "1.06": { "vector": [-20.371, 0, 2.418], "easing": "easeInSine" },
+            "1.43": { "vector": [-8.249, 0, 3.957], "easing": "easeInSine" },
+            "1.77": { "vector": [2.912, 0, 3.377], "easing": "easeOutSine" },
+            "2.42": {
+              "vector": [-2.137, 0, -1.394],
+              "easing": "easeInOutSine"
+            },
+            "3.17": { "vector": [3.646, 0, -3.749], "easing": "easeOutSine" },
+            "3.72": {
+              "vector": [-1.968, 0, 1.968],
+              "easing": "easeInOutCubic"
+            },
+            "4.89": { "vector": [-3.958, 0, 3.958], "easing": "easeOutQuad" },
+            "5.52": {
+              "vector": [4.107, -0.085, -3.703],
+              "easing": "easeInOutQuad"
+            },
+            "6.65": {
+              "vector": [-4.014, -0.004, 4.008],
+              "easing": "easeInOutSine"
+            },
+            "7.67": {
+              "vector": [3.914, -0.011, -3.944],
+              "easing": "easeInOutSine"
+            },
+            "8.34": {
+              "vector": [4.753, -0.953, -2.764],
+              "easing": "easeInCubic"
+            },
+            "8.8": { "vector": [0.985, 0.056, -0.753] }
+          }
+        },
+        "trap_r": {
+          "rotation": {
+            "0.0": { "vector": [-14, 0, 0] },
+            "0.99": { "vector": [-14.013, 0, 0], "easing": "easeInCubic" },
+            "1.71": { "vector": [4.898, 0, 0], "easing": "easeInOutSine" },
+            "2.4": { "vector": [-2.797, 0, 0], "easing": "easeInOutSine" },
+            "4.0": { "vector": [0, 0, 0], "easing": "easeOutCubic" },
+            "5.6": { "vector": [0, 0, 0] },
+            "7.2": { "vector": [0, 0, 0] },
+            "8.8": { "vector": [0, 0, 0] }
+          }
+        },
+        "maw1_r": {
+          "rotation": {
+            "0.0": { "vector": [24.998, 0, 0] },
+            "0.75": { "vector": [11.002, 0, 0], "easing": "easeInOutSine" },
+            "1.06": { "vector": [15.579, 0, 0], "easing": "easeInSine" },
+            "2.0": { "vector": [-5.903, 0, 0], "easing": "easeInOutQuad" },
+            "3.04": { "vector": [7.274, 0, 0], "easing": "easeInOutQuad" },
+            "3.56": { "vector": [-4.394, 0, 0], "easing": "easeInOutSine" },
+            "4.67": { "vector": [6.811, 0, 0], "easing": "easeOutSine" },
+            "5.14": { "vector": [0.917, 0, 0], "easing": "easeInSine" },
+            "5.46": { "vector": [6.88, 0, 0], "easing": "easeInOutQuad" },
+            "6.01": { "vector": [-6.882, 0, 0], "easing": "easeInOutSine" },
+            "6.57": { "vector": [6.881, 0, 0], "easing": "easeInOutSine" },
+            "7.12": { "vector": [-6.881, 0, 0], "easing": "easeInOutSine" },
+            "7.68": { "vector": [7, 0, 0], "easing": "easeInOutSine" },
+            "8.21": { "vector": [6.084, 0, 0], "easing": "easeInCubic" },
+            "8.8": { "vector": [-5.662, 0, 0] }
+          }
+        },
+        "maw2_r": {
+          "rotation": {
+            "0.0": { "vector": [-20.998, 0, 0] },
+            "0.74": { "vector": [-7.008, 0, 0], "easing": "easeInOutSine" },
+            "1.09": { "vector": [-12.11, 0, 0], "easing": "easeInSine" },
+            "2.11": { "vector": [5.899, 0, 0], "easing": "easeInOutQuad" },
+            "3.0": { "vector": [-7.435, 0, 0], "easing": "easeInOutSine" },
+            "3.46": { "vector": [4.132, 0, 0], "easing": "easeInSine" },
+            "4.48": { "vector": [-6.744, 0, 0], "easing": "easeInOutSine" },
+            "5.14": { "vector": [-0.917, 0, 0], "easing": "easeInCubic" },
+            "5.46": { "vector": [-6.88, 0, 0], "easing": "easeInOutQuad" },
+            "6.01": { "vector": [6.882, 0, 0], "easing": "easeInOutSine" },
+            "6.57": { "vector": [-6.881, 0, 0], "easing": "easeInOutSine" },
+            "7.12": { "vector": [6.881, 0, 0], "easing": "easeInOutSine" },
+            "7.68": { "vector": [-7, 0, 0], "easing": "easeInOutSine" },
+            "8.21": { "vector": [-6.084, 0, 0], "easing": "easeInCubic" },
+            "8.8": { "vector": [5.662, 0, 0] }
+          }
+        },
+        "arm_l": {
+          "rotation": {
+            "0.0": { "vector": [-60, -30, 0] },
+            "1.6": { "vector": [-60, -30, 0] },
+            "3.2": { "vector": [-60, -30, 0] },
+            "3.29": { "vector": [-60, -30, 0] },
+            "3.41": {
+              "vector": [-60.256, -31.209, -3.156],
+              "easing": "easeInCubic"
+            },
+            "3.43": { "vector": [-59.808, -31.468, -5.226] },
+            "3.45": { "vector": [-58.945, -31.56, -7.922] },
+            "3.47": { "vector": [-57.621, -31.41, -11.19] },
+            "3.5": { "vector": [-54.821, -30.621, -16.877] },
+            "3.55": { "vector": [-48.937, -27.928, -26.64] },
+            "3.65": { "vector": [-36.902, -21.085, -42.55] },
+            "3.7": { "vector": [-29.969, -17.119, -51.458] },
+            "3.73": { "vector": [-25.358, -14.484, -57.384] },
+            "3.83": { "vector": [-8.388, -4.791, -79.215] },
+            "3.93": {
+              "vector": [0.195, 0.111, -90.245],
+              "easing": "easeOutQuad"
+            },
+            "4.48": {
+              "vector": [0.114, 0.064, -88.151],
+              "easing": "easeInSine"
+            },
+            "4.87": { "vector": [-0.019, 0, -85.95] },
+            "5.0": {
+              "vector": [-1.152, -0.789, -84.448],
+              "easing": "easeInSine"
+            },
+            "5.05": { "vector": [-2.339, -1.277, -84.643] },
+            "5.1": { "vector": [-3.349, -1.476, -86.494] },
+            "5.22": { "vector": [-5.616, -1.085, -94.282] },
+            "5.42": {
+              "vector": [-7.141, 0.496, -102.054],
+              "easing": "easeOutSine"
+            },
+            "5.66": {
+              "vector": [-8.528, 0.165, -99.74],
+              "easing": "easeInQuad"
+            },
+            "5.76": { "vector": [-10.733, -0.068, -98.406] },
+            "5.84": { "vector": [-13.487, 0.054, -97.577] },
+            "6.01": { "vector": [-21.408, 0.635, -96.641] },
+            "6.11": { "vector": [-25.728, -0.277, -96.756] },
+            "6.22": {
+              "vector": [-28.458, -1.42, -97.549],
+              "easing": "easeOutSine"
+            },
+            "6.3": {
+              "vector": [-26.412, -0.62, -98.107],
+              "easing": "easeInSine"
+            },
+            "6.46": { "vector": [-20.004, 1.463, -100.443] },
+            "6.54": { "vector": [-18.213, 2.206, -100.3] },
+            "6.59": { "vector": [-17.753, 2.446, -98.975] },
+            "6.65": { "vector": [-17.983, 2.689, -95.911] },
+            "6.72": { "vector": [-19.529, 2.913, -90.278] },
+            "6.86": { "vector": [-24.734, 2.299, -76.166] },
+            "7.01": { "vector": [-29.146, -0.412, -61.265] },
+            "7.09": { "vector": [-30.388, -2.332, -53.559] },
+            "7.28": { "vector": [-29.138, -7.92, -37.277] },
+            "7.39": { "vector": [-30.605, -10.103, -28.329] },
+            "7.46": { "vector": [-32.077, -11.181, -24.004] },
+            "7.53": { "vector": [-33.553, -11.327, -20.871] },
+            "7.57": { "vector": [-34.695, -10.003, -19.142] },
+            "7.64": { "vector": [-38.414, -5.038, -16.536] },
+            "7.69": {
+              "vector": [-40.745, -2.036, -15.661],
+              "easing": "easeOutSine"
+            },
+            "8.03": {
+              "vector": [-38.698, -0.881, -15.029],
+              "easing": "easeInCubic"
+            },
+            "8.22": { "vector": [-36.708, 2.401, -13.013] },
+            "8.36": { "vector": [-38.031, 3.668, -10.797] },
+            "8.46": { "vector": [-38.469, 2.493, -9.967] },
+            "8.55": { "vector": [-37.089, 1.583, -8.744] },
+            "8.67": {
+              "vector": [-34.744, 1.508, -8.563],
+              "easing": "easeOutSine"
+            },
+            "8.8": {
+              "vector": [-35.326, 2.349, -7.353],
+              "easing": "easeInOutSine"
+            }
+          },
+          "position": {
+            "0.0": { "vector": [0, 0, 0] },
+            "1.6": { "vector": [0, 0, 0] },
+            "3.2": { "vector": [0, 0, 0] },
+            "4.8": { "vector": [0, 0, 0] },
+            "5.17": {
+              "vector": [0.562, -0.313, -0.101],
+              "easing": "easeInCubic"
+            },
+            "5.44": {
+              "vector": [1.07, -0.784, 0.384],
+              "easing": "easeOutSine"
+            },
+            "6.0": {
+              "vector": [1.491, -0.431, -0.809],
+              "easing": "easeInCubic"
+            },
+            "6.15": {
+              "vector": [1.947, -0.321, -1.11],
+              "easing": "easeOutSine"
+            },
+            "6.4": { "vector": [1.592, -0.262, -0.008] },
+            "6.57": {
+              "vector": [1.483, -0.026, 0.169],
+              "easing": "easeOutSine"
+            },
+            "7.12": {
+              "vector": [-0.218, -0.977, -0.522],
+              "easing": "easeInSine"
+            },
+            "7.3": { "vector": [-0.741, -0.915, 0.205] },
+            "7.39": { "vector": [-0.742, -0.41, 0.451] },
+            "7.52": { "vector": [-0.507, 0.802, 0.129] },
+            "7.81": {
+              "vector": [-0.416, 1.311, -0.57],
+              "easing": "easeOutCubic"
+            },
+            "8.28": {
+              "vector": [-0.008, 2.214, -1.181],
+              "easing": "easeInOutCubic"
+            },
+            "8.46": {
+              "vector": [-0.037, 0.997, -0.804],
+              "easing": "easeInOutSine"
+            },
+            "8.73": {
+              "vector": [-0.101, 2.219, -2.207],
+              "easing": "easeInOutSine"
+            },
+            "8.8": {
+              "vector": [-0.093, 2.115, -2.171],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "fore_l": {
+          "rotation": {
+            "0.0": { "vector": [-90, 0, 0] },
+            "1.6": { "vector": [-90, 0, 0] },
+            "3.2": { "vector": [-90, 0, 0] },
+            "3.32": {
+              "vector": [-89.805, 0.002, 0.003],
+              "easing": "easeInCubic"
+            },
+            "3.47": {
+              "vector": [-42.102, 0.179, 0.695],
+              "easing": "easeInSine"
+            },
+            "3.49": { "vector": [-32.861, 0.141, 0.792] },
+            "3.51": { "vector": [-24.76, 0.095, 0.855] },
+            "3.52": { "vector": [-21.294, 0.073, 0.873] },
+            "3.53": { "vector": [-18.28, 0.053, 0.883] },
+            "3.6": { "vector": [-9.395, 0, 0.783], "easing": "easeOutQuad" },
+            "3.67": { "vector": [-7.235, 0, 0.603] },
+            "3.96": { "vector": [0.056, 0, -0.005], "easing": "easeOutSine" },
+            "4.99": {
+              "vector": [-7.652, -0.257, 0.469],
+              "easing": "easeInSine"
+            },
+            "5.12": { "vector": [-7.616, -1.645, 0.279] },
+            "5.23": {
+              "vector": [-7.498, -1.922, 0.859],
+              "easing": "easeOutSine"
+            },
+            "5.51": {
+              "vector": [-8.579, 0.261, 0.34],
+              "easing": "easeInOutSine"
+            },
+            "5.73": { "vector": [-10.931, 0.102, 0.33] },
+            "5.9": { "vector": [-14.317, 0.169, 2.191] },
+            "6.14": { "vector": [-20.593, 0.404, 8.382] },
+            "6.23": { "vector": [-24.417, 0.541, 9.425] },
+            "6.29": { "vector": [-25.74, 0.68, 9.017] },
+            "6.48": { "vector": [-27.897, 1.888, 3.271] },
+            "6.58": { "vector": [-29.471, 2.588, 1.409] },
+            "6.66": { "vector": [-30.948, 2.619, 1.65] },
+            "6.83": { "vector": [-33.694, 1.615, 5.103] },
+            "6.96": { "vector": [-34.135, -0.434, 6.41] },
+            "7.07": { "vector": [-34.322, -2.368, 5.41] },
+            "7.14": { "vector": [-33.482, -3.391, 3.369] },
+            "7.28": { "vector": [-29.305, -4.486, -2.118] },
+            "7.37": { "vector": [-25.742, -4.042, -3.991] },
+            "7.5": { "vector": [-19.277, -3.278, -4.053] },
+            "7.57": { "vector": [-16.427, -2.605, -2.843] },
+            "7.71": {
+              "vector": [-15.611, -0.529, 0.839],
+              "easing": "easeOutSine"
+            },
+            "8.1": {
+              "vector": [-18.273, 0.415, 0.672],
+              "easing": "easeInQuad"
+            },
+            "8.2": { "vector": [-19.321, 0.529, -0.085] },
+            "8.36": { "vector": [-20.841, -1.705, -2.504] },
+            "8.5": {
+              "vector": [-21.671, -3.609, -2.183],
+              "easing": "easeOutSine"
+            },
+            "8.68": {
+              "vector": [-18.617, -2.845, -2.19],
+              "easing": "easeInOutSine"
+            },
+            "8.8": {
+              "vector": [-18.273, -3.224, -3.698],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "hand_l": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "1.6": { "vector": [0, 0, 0] },
+            "3.2": { "vector": [0, 0, 0] },
+            "4.8": { "vector": [0, 0, 0] },
+            "5.23": {
+              "vector": [0.831, -0.368, -0.102],
+              "easing": "easeInOutCubic"
+            },
+            "5.59": {
+              "vector": [-0.124, 0.032, -0.064],
+              "easing": "easeOutQuad"
+            },
+            "6.08": {
+              "vector": [-0.392, -0.166, 1.991],
+              "easing": "easeInCubic"
+            },
+            "6.26": { "vector": [-2.625, 0.76, 3.255] },
+            "6.5": { "vector": [-2.506, 2.38, 1.863] },
+            "6.64": { "vector": [-1.406, 2.247, 1.302] },
+            "6.94": { "vector": [0.097, -0.096, 2.182] },
+            "7.18": { "vector": [-0.29, -1.234, 1.499] },
+            "7.53": {
+              "vector": [8.271, -0.872, 5.126],
+              "easing": "easeInQuad"
+            },
+            "7.68": { "vector": [15.337, -1.196, 5.383] },
+            "8.05": {
+              "vector": [15.066, -0.542, 2.946],
+              "easing": "easeInCubic"
+            },
+            "8.27": {
+              "vector": [15.471, -0.282, -0.13],
+              "easing": "easeOutSine"
+            },
+            "8.46": {
+              "vector": [16.052, -1.271, 0.41],
+              "easing": "easeInOutSine"
+            },
+            "8.66": {
+              "vector": [14.026, -1.046, 0.104],
+              "easing": "easeInOutSine"
+            },
+            "8.8": { "vector": [14.575, -1.21, 0.523], "easing": "easeInSine" }
+          }
+        },
+        "whip1_l": {
+          "rotation": {
+            "0.0": { "vector": [4.216, 0, -2.108] },
+            "0.36": { "vector": [0.168, 0, -0.084] },
+            "1.13": { "vector": [-6, 0, 3], "easing": "easeOutSine" },
+            "2.62": { "vector": [6, 0, -3], "easing": "easeInOutSine" },
+            "3.21": { "vector": [1.855, 0, -0.927], "easing": "easeInSine" },
+            "3.62": { "vector": [-5.715, 0, 2.858], "easing": "easeInOutQuad" },
+            "4.91": { "vector": [-2.592, 0, 1.297], "easing": "easeInCubic" },
+            "5.23": {
+              "vector": [13.41, -2.38, -2.908],
+              "easing": "easeInOutSine"
+            },
+            "5.39": {
+              "vector": [8.733, -0.828, -3.843],
+              "easing": "easeInSine"
+            },
+            "5.53": { "vector": [3.797, 0.912, -3.213] },
+            "5.67": { "vector": [0.624, 0.588, -1.409] },
+            "5.78": { "vector": [-0.638, -1.991, 0.792] },
+            "5.89": { "vector": [-0.257, -6.98, 3.998] },
+            "6.0": { "vector": [1.707, -13.673, 9.289] },
+            "6.07": { "vector": [2.698, -17.1, 13.875] },
+            "6.11": { "vector": [2.398, -17.719, 16.444] },
+            "6.15": { "vector": [0.675, -16.774, 18.531] },
+            "6.23": { "vector": [-5.803, -11.906, 20.781] },
+            "6.26": { "vector": [-7.514, -9.902, 20.649] },
+            "6.32": { "vector": [-9.207, -5.615, 18.132] },
+            "6.47": { "vector": [-12.982, 7.829, 8.843] },
+            "6.51": { "vector": [-13.213, 10.691, 6.886] },
+            "6.57": { "vector": [-11.982, 12.881, 4.401] },
+            "6.62": { "vector": [-10.134, 13.057, 3.234] },
+            "6.69": { "vector": [-7.105, 11.513, 3.467] },
+            "6.82": { "vector": [-0.53, 5.541, 6.608] },
+            "6.93": { "vector": [5.761, -0.537, 7.744] },
+            "7.0": { "vector": [8.083, -3.964, 6.997] },
+            "7.07": { "vector": [8.629, -6.345, 5.312] },
+            "7.16": { "vector": [8.13, -7.373, 2.316] },
+            "7.22": { "vector": [7.156, -6.808, 0.943] },
+            "7.27": { "vector": [5.674, -5.519, 1.334] },
+            "7.44": { "vector": [-0.65, -0.126, 8.443] },
+            "7.5": { "vector": [-2.736, 0.715, 9.348] },
+            "7.54": { "vector": [-3.658, 0.935, 8.486] },
+            "7.58": { "vector": [-3.865, 1.056, 6.295] },
+            "7.65": { "vector": [-3.242, 1.11, 0.541] },
+            "7.69": {
+              "vector": [-2.645, 1.125, -1.985],
+              "easing": "easeOutSine"
+            },
+            "8.08": {
+              "vector": [-0.719, 2.148, -1.314],
+              "easing": "easeInQuad"
+            },
+            "8.41": {
+              "vector": [4.779, 0.11, -0.235],
+              "easing": "easeInOutQuad"
+            },
+            "8.51": {
+              "vector": [-3.525, -1.564, -0.208],
+              "easing": "easeInSine"
+            },
+            "8.61": { "vector": [-16.337, -3.035, -0.162] },
+            "8.67": { "vector": [-22.091, -3.022, -0.047] },
+            "8.8": { "vector": [-31.275, -0.917, 0.004] }
+          }
+        },
+        "whip2_l": {
+          "rotation": {
+            "0.0": { "vector": [7, 0, -3] },
+            "1.5": { "vector": [-7, 0, 3], "easing": "easeInOutSine" },
+            "3.0": { "vector": [7, 0, -3], "easing": "easeInOutSine" },
+            "3.27": { "vector": [5.91, 0, -2.533], "easing": "easeInQuad" },
+            "3.62": { "vector": [-3.403, 0, 1.458], "easing": "easeInOutQuad" },
+            "4.62": { "vector": [-6.984, 0, 2.993], "easing": "easeOutQuad" },
+            "5.03": {
+              "vector": [-6.509, -0.076, 2.785],
+              "easing": "easeInOutQuad"
+            },
+            "5.2": {
+              "vector": [-0.244, -0.81, -1.201],
+              "easing": "easeInQuad"
+            },
+            "5.44": {
+              "vector": [12.239, -0.978, -6.662],
+              "easing": "easeOutSine"
+            },
+            "5.79": {
+              "vector": [8.447, -0.598, -3.742],
+              "easing": "easeInSine"
+            },
+            "5.94": { "vector": [7.748, 0.262, 1.116] },
+            "6.05": { "vector": [8.02, 2.321, 7.37] },
+            "6.14": { "vector": [6.535, 6.599, 14.114] },
+            "6.22": { "vector": [1.568, 10.138, 19.528] },
+            "6.27": { "vector": [-0.973, 9.897, 20.295] },
+            "6.36": { "vector": [-3.643, 8.669, 16.985] },
+            "6.5": { "vector": [-8.449, 11.06, 11.588] },
+            "6.55": { "vector": [-8.629, 10.871, 9.781] },
+            "6.62": { "vector": [-7.747, 8.703, 7.401] },
+            "6.78": { "vector": [-4.132, 2.216, 4.737] },
+            "6.89": { "vector": [0.842, 0.645, 3.553] },
+            "7.11": {
+              "vector": [8.706, 1.631, 1.834],
+              "easing": "easeOutSine"
+            },
+            "7.32": { "vector": [0.474, -1.012, 7.65], "easing": "easeInQuad" },
+            "7.44": { "vector": [-5.998, -6.29, 16.117] },
+            "7.51": { "vector": [-7.359, -9.793, 21.113] },
+            "7.58": { "vector": [-5.192, -12.823, 24.464] },
+            "7.71": {
+              "vector": [0.808, -16.357, 27.226],
+              "easing": "easeOutSine"
+            },
+            "8.08": {
+              "vector": [-2.554, -11.35, 23.651],
+              "easing": "easeInQuad"
+            },
+            "8.15": { "vector": [-2.152, -9.018, 20.231] },
+            "8.27": { "vector": [-0.763, -4.651, 9.618] },
+            "8.34": { "vector": [-0.839, -1.623, 3.307] },
+            "8.42": { "vector": [-3.515, 2.132, -2.297] },
+            "8.56": {
+              "vector": [-9.577, 6.591, -7.888],
+              "easing": "easeOutSine"
+            },
+            "8.73": {
+              "vector": [-4.675, 2.487, -3.361],
+              "easing": "easeInSine"
+            },
+            "8.8": {
+              "vector": [-3.551, -0.228, -0.514],
+              "easing": "easeOutSine"
+            }
+          }
+        },
+        "whip3_l": {
+          "rotation": {
+            "0.0": { "vector": [5.621, 0, -2.108] },
+            "0.36": { "vector": [7.851, 0, -2.944], "easing": "easeOutQuad" },
+            "1.87": { "vector": [-7.698, 0, 2.887], "easing": "easeInOutQuad" },
+            "3.37": {
+              "vector": [7.533, -0.004, -2.825],
+              "easing": "easeInOutSine"
+            },
+            "3.78": { "vector": [0.688, 0, -0.258], "easing": "easeOutSine" },
+            "4.8": { "vector": [-6.923, 0, 2.596] },
+            "5.07": {
+              "vector": [-7.611, 0.443, 4.773],
+              "easing": "easeInQuad"
+            },
+            "5.18": {
+              "vector": [-4.724, 0.381, 3.854],
+              "easing": "easeInQuad"
+            },
+            "5.39": { "vector": [6.609, -0.503, -4.129] },
+            "5.7": {
+              "vector": [12.778, -1.058, -5.895],
+              "easing": "easeOutQuad"
+            },
+            "6.08": {
+              "vector": [10.649, 8.674, -3.994],
+              "easing": "easeInQuad"
+            },
+            "6.21": { "vector": [8.199, 15.856, -4.592] },
+            "6.35": { "vector": [4.531, 15.704, -10.746] },
+            "6.41": { "vector": [-0.012, 16.358, -11.937] },
+            "6.53": { "vector": [-10.546, 17.681, -9.395] },
+            "6.61": { "vector": [-13.779, 16.083, -6.282] },
+            "6.76": { "vector": [-13.839, 9.714, -0.584] },
+            "6.94": { "vector": [-10.218, 3.979, 3.878] },
+            "7.14": { "vector": [-2.33, 1.589, 6.014] },
+            "7.3": { "vector": [2.783, 2.46, 4.807] },
+            "7.8": {
+              "vector": [6.839, 4.666, -2.395],
+              "easing": "easeOutSine"
+            },
+            "8.33": {
+              "vector": [4.632, 1.154, -3.245],
+              "easing": "easeInOutQuad"
+            },
+            "8.58": {
+              "vector": [3.02, 8.448, -4.153],
+              "easing": "easeInOutSine"
+            },
+            "8.73": {
+              "vector": [4.942, 4.386, -4.108],
+              "easing": "easeInSine"
+            },
+            "8.8": { "vector": [5.727, 1.951, -3.274], "easing": "easeOutSine" }
+          }
+        },
+        "whip4_l": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.73": { "vector": [8.996, 0, -2.998], "easing": "easeOutSine" },
+            "2.28": { "vector": [-8.99, 0, 2.996], "easing": "easeInOutSine" },
+            "3.63": { "vector": [7.888, 0, -2.63], "easing": "easeInOutSine" },
+            "4.64": { "vector": [-0.55, 0, 0.183] },
+            "5.27": {
+              "vector": [-7.675, 0.19, 1.829],
+              "easing": "easeInOutSine"
+            },
+            "5.68": { "vector": [8.412, -0.782, -4.029] },
+            "5.8": { "vector": [11.841, 0.017, -0.422] },
+            "5.93": { "vector": [14.004, 1.915, 10.017] },
+            "6.15": {
+              "vector": [14.314, 5.22, 26.413],
+              "easing": "easeOutSine"
+            },
+            "6.33": { "vector": [7.58, 7.196, 6.153], "easing": "easeInSine" },
+            "6.43": { "vector": [-4.964, 7.873, -9.583] },
+            "6.59": {
+              "vector": [-18.11, 6.593, -19.787],
+              "easing": "easeOutQuad"
+            },
+            "6.87": { "vector": [-9.287, 1.009, -13.135] },
+            "7.04": { "vector": [-6.758, -0.556, -6.795] },
+            "7.4": {
+              "vector": [-1.919, 1.312, 5.462],
+              "easing": "easeOutSine"
+            },
+            "7.91": {
+              "vector": [-2.187, -0.096, 0.939],
+              "easing": "easeOutQuad"
+            },
+            "8.8": {
+              "vector": [8.524, -0.349, -1.735],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "whip5_l": {
+          "rotation": {
+            "0.0": { "vector": [-7.026, 0, 2.108] },
+            "1.21": { "vector": [9.842, 0, -2.953], "easing": "easeOutSine" },
+            "2.57": { "vector": [-9.934, 0, 2.98], "easing": "easeInOutSine" },
+            "3.37": {
+              "vector": [1.435, -0.012, -0.43],
+              "easing": "easeInQuad"
+            },
+            "3.61": { "vector": [9.494, 0, -2.849], "easing": "easeOutSine" },
+            "4.96": {
+              "vector": [3.616, -0.006, -1.082],
+              "easing": "easeInCubic"
+            },
+            "5.3": {
+              "vector": [-12.551, 0.176, 4.148],
+              "easing": "easeInOutSine"
+            },
+            "6.03": {
+              "vector": [14.14, -0.404, -5.653],
+              "easing": "easeInSine"
+            },
+            "6.23": {
+              "vector": [21.722, 1.096, -10.159],
+              "easing": "easeOutSine"
+            },
+            "6.71": {
+              "vector": [7.032, -2.762, -7.649],
+              "easing": "easeInSine"
+            },
+            "7.44": {
+              "vector": [-15.09, 0.353, 6.149],
+              "easing": "easeOutSine"
+            },
+            "7.77": {
+              "vector": [-6.918, -0.04, 2.063],
+              "easing": "easeOutQuad"
+            },
+            "8.8": { "vector": [4.62, -0.002, -1.381], "easing": "easeInSine" }
+          }
+        },
+        "neck1_l": {
+          "rotation": {
+            "0.0": { "vector": [36.81, 0, -2.81] },
+            "1.34": { "vector": [30.262, 0, 3.77], "easing": "easeOutQuad" },
+            "1.7": { "vector": [9.357, 0, 1.693], "easing": "easeInSine" },
+            "1.81": { "vector": [-0.133, 0, 0.72] },
+            "1.87": { "vector": [-4.521, 0, 0.163] },
+            "2.03": { "vector": [-10.421, 0, -1.308], "easing": "easeOutSine" },
+            "2.19": { "vector": [-7.36, 0, -2.595], "easing": "easeInSine" },
+            "2.51": { "vector": [5.646, 0, -3.933] },
+            "2.73": { "vector": [10.508, 0, -3.768], "easing": "easeOutSine" },
+            "3.06": { "vector": [3.86, 0, -2.296], "easing": "easeInSine" },
+            "3.23": { "vector": [0.843, 0, -0.866], "easing": "easeOutSine" },
+            "3.6": { "vector": [-3.785, 0, 3.785], "easing": "easeInOutSine" },
+            "4.98": { "vector": [-1.49, 0.2, 1.686], "easing": "easeInCubic" },
+            "5.13": {
+              "vector": [4.651, -1.004, 8.496],
+              "easing": "easeInQuad"
+            },
+            "5.2": { "vector": [11.262, -2.82, 13.945] },
+            "5.41": {
+              "vector": [21.822, -6.288, 20.61],
+              "easing": "easeOutQuad"
+            },
+            "5.68": {
+              "vector": [21.008, -5.943, 20.329],
+              "easing": "easeOutSine"
+            },
+            "6.08": {
+              "vector": [25.15, -5.703, 17.497],
+              "easing": "easeInOutSine"
+            },
+            "6.23": {
+              "vector": [23.853, -5.951, 17.886],
+              "easing": "easeInOutSine"
+            },
+            "6.5": {
+              "vector": [28.294, -5.596, 15.052],
+              "easing": "easeInSine"
+            },
+            "6.64": {
+              "vector": [29.711, -5.037, 13.312],
+              "easing": "easeOutSine"
+            },
+            "6.8": { "vector": [27.435, -4.224, 11.175] },
+            "7.0": { "vector": [25.515, -2.805, 6.096] },
+            "7.08": { "vector": [22.985, -2.321, 4.268] },
+            "7.22": { "vector": [15.75, -2.042, 1.614] },
+            "7.4": { "vector": [5.882, -2.949, 0.012] },
+            "7.51": { "vector": [1.835, -2.911, -0.582] },
+            "7.74": {
+              "vector": [-1.513, -1.496, -1.571],
+              "easing": "easeOutSine"
+            },
+            "8.15": {
+              "vector": [0.405, -1.144, -1.967],
+              "easing": "easeInSine"
+            },
+            "8.3": {
+              "vector": [0.233, -2.049, -1.752],
+              "easing": "easeInSine"
+            },
+            "8.51": { "vector": [-2.285, -4.021, -1.695] },
+            "8.58": { "vector": [-3.36, -3.641, -1.264] },
+            "8.8": { "vector": [-5.861, 1.229, 0.663] }
+          }
+        },
+        "neck2_l": {
+          "rotation": {
+            "0.0": { "vector": [26, 0, -4] },
+            "0.89": { "vector": [20.844, 0, 1.156], "easing": "easeInSine" },
+            "1.36": { "vector": [18.191, 0, 3.829], "easing": "easeOutSine" },
+            "1.62": { "vector": [9.467, 0, 3.874], "easing": "easeInSine" },
+            "1.84": { "vector": [-3.216, 0, 3.028] },
+            "2.05": { "vector": [-9.217, 0, 1.627], "easing": "easeOutSine" },
+            "2.27": { "vector": [-5.133, 0, -0.168], "easing": "easeInSine" },
+            "2.84": { "vector": [7.891, 0, -3.778], "easing": "easeOutSine" },
+            "3.22": { "vector": [3.588, 0, -3.583], "easing": "easeInOutSine" },
+            "3.66": { "vector": [-1.88, 0, 1.88], "easing": "easeInOutQuad" },
+            "4.84": { "vector": [-3.918, 0, 3.918], "easing": "easeOutCubic" },
+            "5.15": {
+              "vector": [-0.867, -1.39, 2.661],
+              "easing": "easeInCubic"
+            },
+            "5.31": { "vector": [4.056, -0.524, -2.192] },
+            "5.44": {
+              "vector": [5.934, 1.167, -4.51],
+              "easing": "easeOutSine"
+            },
+            "5.64": {
+              "vector": [6.222, 3.186, -5.247],
+              "easing": "easeOutSine"
+            },
+            "5.9": {
+              "vector": [-1.511, 0.288, -6.234],
+              "easing": "easeInQuad"
+            },
+            "6.09": { "vector": [-13.296, -5.401, -9.399] },
+            "6.16": { "vector": [-17.139, -6.998, -8.871] },
+            "6.23": { "vector": [-19.406, -7.795, -6.682] },
+            "6.3": { "vector": [-20.537, -7.364, -5.311] },
+            "6.53": { "vector": [-24.475, -3.927, -6.216] },
+            "6.59": { "vector": [-24.417, -3.171, -6.182] },
+            "6.87": { "vector": [-19.48, -0.772, -2.136] },
+            "7.04": { "vector": [-16.028, 0.104, -2.033] },
+            "7.13": { "vector": [-12.891, 0.385, -2.355] },
+            "7.41": { "vector": [0.346, -0.569, -2.166] },
+            "7.74": {
+              "vector": [7.554, -0.458, -3.199],
+              "easing": "easeOutSine"
+            },
+            "8.2": {
+              "vector": [5.487, -0.727, -3.442],
+              "easing": "easeInSine"
+            },
+            "8.39": { "vector": [4.51, -2.684, -2.701] },
+            "8.54": { "vector": [4.533, -4.526, 0.014] },
+            "8.61": { "vector": [4.294, -4.425, 1.237] },
+            "8.8": { "vector": [2.338, -2.249, 0.681] }
+          }
+        },
+        "neck3_l": {
+          "rotation": {
+            "0.0": { "vector": [-5.19, 0, -2.81] },
+            "0.34": { "vector": [-4.077, 0, -3.923], "easing": "easeOutSine" },
+            "1.43": { "vector": [-10.461, 0, 2.608], "easing": "easeInSine" },
+            "1.72": { "vector": [-6.831, 0, 3.885], "easing": "easeInSine" },
+            "2.13": { "vector": [-0.574, 0, 3.33], "easing": "easeOutSine" },
+            "2.72": { "vector": [-1.105, 0, -0.387] },
+            "3.37": {
+              "vector": [3.812, -0.002, -3.812],
+              "easing": "easeOutSine"
+            },
+            "3.79": { "vector": [0.623, 0, -0.623], "easing": "easeOutSine" },
+            "5.04": {
+              "vector": [-3.275, 0.288, 3.387],
+              "easing": "easeOutSine"
+            },
+            "5.38": { "vector": [1.785, 0.474, -1.358] },
+            "5.63": {
+              "vector": [2.712, 2.261, -3.934],
+              "easing": "easeOutSine"
+            },
+            "6.01": {
+              "vector": [-1.919, -0.949, -9.85],
+              "easing": "easeInSine"
+            },
+            "6.11": { "vector": [-3.921, -2.195, -10.376] },
+            "6.2": {
+              "vector": [-4.972, -3.142, -7.339],
+              "easing": "easeInSine"
+            },
+            "6.33": { "vector": [-5.48, -2.242, -1.443] },
+            "6.62": {
+              "vector": [-10.618, 0.38, 5.074],
+              "easing": "easeOutSine"
+            },
+            "6.84": { "vector": [-7.514, 1.047, 5.883] },
+            "7.25": { "vector": [-4.026, 0.701, 1.52] },
+            "7.68": { "vector": [3.479, -0.198, -2.603] },
+            "8.36": {
+              "vector": [4.82, -0.777, -4.046],
+              "easing": "easeInCubic"
+            },
+            "8.61": {
+              "vector": [3.711, -1.654, -2.423],
+              "easing": "easeInSine"
+            },
+            "8.8": {
+              "vector": [3.384, -0.812, -2.73],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "neck4_l": {
+          "rotation": {
+            "0.0": { "vector": [-18, 0, 0] },
+            "0.74": { "vector": [-14.001, 0, -3.999], "easing": "easeOutSine" },
+            "1.43": { "vector": [-17.245, 0, -0.577], "easing": "easeInSine" },
+            "1.66": { "vector": [-11.732, 0, 1.298], "easing": "easeInSine" },
+            "2.13": { "vector": [2.409, 0, 3.856], "easing": "easeOutSine" },
+            "2.67": { "vector": [-5.28, 0, 2.578], "easing": "easeInOutSine" },
+            "3.46": { "vector": [3.504, 0, -3.505], "easing": "easeInOutSine" },
+            "4.89": { "vector": [-0.883, 0, 0.883], "easing": "easeInSine" },
+            "5.18": {
+              "vector": [-2.136, 0.158, 5.816],
+              "easing": "easeInOutQuad"
+            },
+            "5.74": {
+              "vector": [-0.163, 1.736, -2.362],
+              "easing": "easeOutQuad"
+            },
+            "6.07": { "vector": [1.74, -3.589, -5.258] },
+            "6.22": {
+              "vector": [3.365, -4.538, -1.426],
+              "easing": "easeInSine"
+            },
+            "6.34": { "vector": [4.43, -2.026, 1.206] },
+            "6.57": { "vector": [-1.03, 1.121, 4.652] },
+            "6.85": { "vector": [-5.312, 1.801, 3.934] },
+            "7.17": {
+              "vector": [-9.815, -0.072, 2.527],
+              "easing": "easeOutSine"
+            },
+            "7.65": {
+              "vector": [1.041, -0.057, 0.378],
+              "easing": "easeInSine"
+            },
+            "8.8": {
+              "vector": [3.276, -0.448, -3.074],
+              "easing": "easeInOutCubic"
+            }
+          }
+        },
+        "trap_l": {
+          "rotation": {
+            "0.0": { "vector": [-14, 0, 0] },
+            "1.34": { "vector": [-14.013, 0, 0], "easing": "easeInCubic" },
+            "2.06": { "vector": [4.898, 0, 0], "easing": "easeInOutSine" },
+            "2.74": { "vector": [-2.789, 0, 0], "easing": "easeInOutSine" },
+            "4.0": { "vector": [0, 0, 0], "easing": "easeOutCubic" },
+            "5.6": { "vector": [0, 0, 0] },
+            "7.2": { "vector": [0, 0, 0] },
+            "8.8": { "vector": [0, 0, 0] }
+          }
+        },
+        "maw1_l": {
+          "rotation": {
+            "0.0": { "vector": [18, 0, 0] },
+            "0.39": { "vector": [24.99, 0, 0], "easing": "easeOutSine" },
+            "1.11": { "vector": [11.01, 0, 0], "easing": "easeInOutSine" },
+            "1.41": { "vector": [14.918, 0, 0], "easing": "easeInSine" },
+            "2.34": { "vector": [-5.219, 0, 0], "easing": "easeInOutQuad" },
+            "3.28": { "vector": [6.4, 0, 0], "easing": "easeInSine" },
+            "3.65": { "vector": [-6.111, 0, 0], "easing": "easeInOutCubic" },
+            "3.98": { "vector": [-6.907, 0, 0], "easing": "easeOutCubic" },
+            "5.03": { "vector": [5.08, 0, 0], "easing": "easeInOutSine" },
+            "5.29": { "vector": [-3.667, 0, 0], "easing": "easeInOutSine" },
+            "5.72": { "vector": [6.862, 0, 0], "easing": "easeInOutSine" },
+            "6.3": { "vector": [-6.868, 0, 0], "easing": "easeInOutSine" },
+            "6.84": { "vector": [6.88, 0, 0], "easing": "easeInOutSine" },
+            "7.42": { "vector": [-6.909, 0, 0], "easing": "easeInOutSine" },
+            "7.67": { "vector": [-0.015, 0, 0], "easing": "easeInOutSine" },
+            "8.43": { "vector": [6.491, 0, 0], "easing": "easeInCubic" },
+            "8.8": { "vector": [4.114, 0, 0], "easing": "easeInCubic" }
+          }
+        },
+        "maw2_l": {
+          "rotation": {
+            "0.0": { "vector": [-14, 0, 0] },
+            "0.38": { "vector": [-20.996, 0, 0], "easing": "easeOutSine" },
+            "1.13": { "vector": [-7.009, 0, 0], "easing": "easeInOutSine" },
+            "1.49": { "vector": [-11.746, 0, 0], "easing": "easeInOutSine" },
+            "2.41": { "vector": [5.28, 0, 0], "easing": "easeInOutSine" },
+            "3.28": { "vector": [-6.402, 0, 0], "easing": "easeInSine" },
+            "3.65": { "vector": [6.111, 0, 0], "easing": "easeInOutCubic" },
+            "3.98": { "vector": [6.907, 0, 0], "easing": "easeOutCubic" },
+            "5.03": { "vector": [-5.08, 0, 0], "easing": "easeInOutSine" },
+            "5.29": { "vector": [3.667, 0, 0], "easing": "easeInOutSine" },
+            "5.72": { "vector": [-6.862, 0, 0], "easing": "easeInOutSine" },
+            "6.3": { "vector": [6.868, 0, 0], "easing": "easeInOutSine" },
+            "6.84": { "vector": [-6.88, 0, 0], "easing": "easeInOutSine" },
+            "7.42": { "vector": [6.909, 0, 0], "easing": "easeInOutSine" },
+            "7.67": { "vector": [0.015, 0, 0], "easing": "easeInOutSine" },
+            "8.43": { "vector": [-6.491, 0, 0], "easing": "easeInCubic" },
+            "8.8": { "vector": [-4.114, 0, 0], "easing": "easeInCubic" }
+          }
+        }
+      }
+    },
+    "bud": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "rootleg1_1": {
+          "rotation": {
+            "0.0": { "vector": [-1.6, 0, 0] },
+            "1.5": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "rootleg1_2": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "0.43": { "vector": [-1.589, 0, 0], "easing": "easeOutSine" },
+            "1.8": { "vector": [1.58, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-1.124, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg1_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [-1.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg1_4": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "1.43": { "vector": [-1.285, 0, 0], "easing": "easeOutCubic" },
+            "3.0": { "vector": [1.124, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "rootleg2_1": {
+          "rotation": {
+            "0.0": { "vector": [1.6, 0, 0] },
+            "1.5": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "rootleg2_2": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "0.43": { "vector": [1.589, 0, 0], "easing": "easeOutSine" },
+            "1.8": { "vector": [-1.58, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [1.124, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg2_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [1.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg2_4": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "1.43": { "vector": [1.285, 0, 0], "easing": "easeOutCubic" },
+            "3.0": { "vector": [-1.124, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "rootleg3_1": {
+          "rotation": {
+            "0.0": { "vector": [-1.6, 0, 0] },
+            "1.5": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "rootleg3_2": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "0.43": { "vector": [-1.589, 0, 0], "easing": "easeOutSine" },
+            "1.8": { "vector": [1.58, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-1.124, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg3_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [-1.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg3_4": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "1.43": { "vector": [-1.285, 0, 0], "easing": "easeOutCubic" },
+            "3.0": { "vector": [1.124, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "rootleg4_1": {
+          "rotation": {
+            "0.0": { "vector": [1.6, 0, 0] },
+            "1.5": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "rootleg4_2": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "0.43": { "vector": [1.589, 0, 0], "easing": "easeOutSine" },
+            "1.8": { "vector": [-1.58, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [1.124, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg4_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [1.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg4_4": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "1.43": { "vector": [1.285, 0, 0], "easing": "easeOutCubic" },
+            "3.0": { "vector": [-1.124, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "rootleg5_1": {
+          "rotation": {
+            "0.0": { "vector": [-1.6, 0, 0] },
+            "1.5": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "rootleg5_2": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "0.43": { "vector": [-1.589, 0, 0], "easing": "easeOutSine" },
+            "1.8": { "vector": [1.58, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-1.124, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg5_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [-1.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg5_4": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "1.43": { "vector": [-1.285, 0, 0], "easing": "easeOutCubic" },
+            "3.0": { "vector": [1.124, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "rootleg6_1": {
+          "rotation": {
+            "0.0": { "vector": [1.6, 0, 0] },
+            "1.5": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [1.6, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "rootleg6_2": {
+          "rotation": {
+            "0.0": { "vector": [1.124, 0, 0] },
+            "0.43": { "vector": [1.589, 0, 0], "easing": "easeOutSine" },
+            "1.8": { "vector": [-1.58, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [1.124, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg6_3": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [1.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-1.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "rootleg6_4": {
+          "rotation": {
+            "0.0": { "vector": [-1.124, 0, 0] },
+            "1.43": { "vector": [1.285, 0, 0], "easing": "easeOutCubic" },
+            "3.0": { "vector": [-1.124, 0, 0], "easing": "easeOutCubic" }
+          }
+        },
+        "sepal1": {
+          "rotation": {
+            "0.0": { "vector": [-22.5, 0, 0] },
+            "1.5": { "vector": [-21.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-22.5, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "sepal2": { "rotation": { "0.0": { "vector": [-22.093, 0, 0] } } },
+        "sepal3": { "rotation": { "0.0": { "vector": [-22.093, 0, 0] } } },
+        "sepal4": {
+          "rotation": {
+            "0.0": { "vector": [-21.6, 0, 0] },
+            "1.5": { "vector": [-22.5, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-21.6, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "sepal5": { "rotation": { "0.0": { "vector": [-22.093, 0, 0] } } },
+        "sepal6": { "rotation": { "0.0": { "vector": [-22.093, 0, 0] } } },
+        "outer1": {
+          "rotation": {
+            "0.0": { "vector": [-75, 0, 0] },
+            "1.5": { "vector": [-72, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-75, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "outer2": {
+          "rotation": {
+            "0.0": { "vector": [-73.5, 0, 0] },
+            "0.74": { "vector": [-75, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-72, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-73.5, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "outer3": {
+          "rotation": {
+            "0.0": { "vector": [-73.5, 0, 0] },
+            "0.74": { "vector": [-75, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-72, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-73.5, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "outer4": {
+          "rotation": {
+            "0.0": { "vector": [-72, 0, 0] },
+            "1.5": { "vector": [-75, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-72, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "outer5": {
+          "rotation": {
+            "0.0": { "vector": [-72, 0, 0] },
+            "1.5": { "vector": [-75, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-72, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "outer6": {
+          "rotation": {
+            "0.0": { "vector": [-73.5, 0, 0] },
+            "0.74": { "vector": [-72, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-75, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-73.5, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "outer7": {
+          "rotation": {
+            "0.0": { "vector": [-73.5, 0, 0] },
+            "0.74": { "vector": [-72, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-75, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-73.5, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "mid1": {
+          "rotation": {
+            "0.0": { "vector": [-60, 0, 0] },
+            "1.5": { "vector": [-57.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-60, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "mid2": {
+          "rotation": {
+            "0.0": { "vector": [-58.8, 0, 0] },
+            "0.74": { "vector": [-60, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-57.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-58.8, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "mid3": {
+          "rotation": {
+            "0.0": { "vector": [-58.8, 0, 0] },
+            "0.74": { "vector": [-60, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-57.6, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-58.8, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "mid4": {
+          "rotation": {
+            "0.0": { "vector": [-57.6, 0, 0] },
+            "1.5": { "vector": [-60, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-57.6, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "mid5": {
+          "rotation": {
+            "0.0": { "vector": [-58.8, 0, 0] },
+            "0.74": { "vector": [-57.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-60, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-58.8, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "mid6": {
+          "rotation": {
+            "0.0": { "vector": [-58.8, 0, 0] },
+            "0.74": { "vector": [-57.6, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-60, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-58.8, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "inner1": {
+          "rotation": {
+            "0.0": { "vector": [-45, 0, 0] },
+            "1.5": { "vector": [-43.2, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-45, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "inner2": {
+          "rotation": {
+            "0.0": { "vector": [-44.1, 0, 0] },
+            "0.74": { "vector": [-45, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-43.2, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-44.1, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "inner3": {
+          "rotation": {
+            "0.0": { "vector": [-43.2, 0, 0] },
+            "1.5": { "vector": [-45, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-43.2, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "inner4": {
+          "rotation": {
+            "0.0": { "vector": [-43.2, 0, 0] },
+            "1.5": { "vector": [-45, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-43.2, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "inner5": {
+          "rotation": {
+            "0.0": { "vector": [-44.1, 0, 0] },
+            "0.74": { "vector": [-43.2, 0, 0], "easing": "easeOutSine" },
+            "2.26": { "vector": [-45, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-44.1, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "hips": {
+          "position": {
+            "0.0": { "vector": [0, -12.6, 0] },
+            "1.5": { "vector": [0, -13.4, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, -12.6, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "torso": { "rotation": { "0.0": { "vector": [30, 0, 0] } } },
+        "arm_r": { "rotation": { "0.0": { "vector": [-60, 30, 0] } } },
+        "fore_r": { "rotation": { "0.0": { "vector": [-90, 0, 0] } } },
+        "whip1_r": {
+          "rotation": {
+            "0.0": { "vector": [-4.216, 0, 2.108] },
+            "0.38": { "vector": [-6, 0, 3], "easing": "easeOutSine" },
+            "1.87": { "vector": [6, 0, -3], "easing": "easeInOutSine" },
+            "2.64": { "vector": [-0.168, 0, 0.084], "easing": "easeInSine" },
+            "3.0": { "vector": [-4.216, 0, 2.108] }
+          }
+        },
+        "whip2_r": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [-6.999, 0, 2.999], "easing": "easeOutSine" },
+            "2.26": { "vector": [6.999, 0, -2.999], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "whip3_r": {
+          "rotation": {
+            "0.0": { "vector": [5.621, 0, -2.108] },
+            "1.23": { "vector": [-7.807, 0, 2.928], "easing": "easeOutSine" },
+            "2.54": { "vector": [7.874, 0, -2.953], "easing": "easeInOutSine" },
+            "3.0": { "vector": [5.621, 0, -2.108], "easing": "easeInCubic" }
+          }
+        },
+        "whip4_r": {
+          "rotation": {
+            "0.0": { "vector": [9, 0, -3] },
+            "1.5": { "vector": [-9, 0, 3], "easing": "easeInOutSine" },
+            "3.0": { "vector": [9, 0, -3], "easing": "easeInOutSine" }
+          }
+        },
+        "whip5_r": {
+          "rotation": {
+            "0.0": { "vector": [7.026, 0, -2.108] },
+            "0.43": { "vector": [9.934, 0, -2.98], "easing": "easeOutSine" },
+            "1.79": { "vector": [-9.842, 0, 2.953], "easing": "easeInOutSine" },
+            "3.0": { "vector": [7.026, 0, -2.108], "easing": "easeInSine" }
+          }
+        },
+        "head": { "rotation": { "0.0": { "vector": [20, 0, 0] } } },
+        "hairb": {
+          "rotation": {
+            "0.0": { "vector": [-26.174, 0, 0.335] },
+            "0.76": { "vector": [-30.173, 0, 4.188], "easing": "easeOutSine" },
+            "2.25": {
+              "vector": [-22.174, 0, -2.53],
+              "easing": "easeInOutSine"
+            },
+            "3.0": { "vector": [-26.174, 0, 0.335], "easing": "easeInSine" }
+          }
+        },
+        "hairb2": {
+          "rotation": {
+            "0.0": { "vector": [66.771, 0.088, 0.161] },
+            "0.38": {
+              "vector": [68.779, 1.003, -0.239],
+              "easing": "easeOutSine"
+            },
+            "0.5": {
+              "vector": [65.901, 1.23, -0.343],
+              "easing": "easeInOutQuad"
+            },
+            "0.57": {
+              "vector": [67.847, 1.319, -0.656],
+              "easing": "easeInOutSine"
+            },
+            "0.61": {
+              "vector": [65.004, 1.384, -0.999],
+              "easing": "easeInOutQuad"
+            },
+            "0.68": {
+              "vector": [66.931, 1.438, -1.109],
+              "easing": "easeInOutSine"
+            },
+            "0.92": {
+              "vector": [64.999, 1.399, -1.039],
+              "easing": "easeInCubic"
+            },
+            "0.98": {
+              "vector": [68.606, 1.303, -1.104],
+              "easing": "easeInOutCubic"
+            },
+            "1.3": {
+              "vector": [66.499, 0.716, -0.865],
+              "easing": "easeOutCubic"
+            },
+            "1.49": {
+              "vector": [49.806, 0.225, -1.051],
+              "easing": "easeInOutCubic"
+            },
+            "1.51": { "vector": [50, 0.179, -1.052], "easing": "easeInSine" },
+            "1.95": {
+              "vector": [43.878, -0.513, -0.142],
+              "easing": "easeInCubic"
+            },
+            "2.06": {
+              "vector": [63.675, -0.588, 0.205],
+              "easing": "easeInOutQuad"
+            },
+            "2.11": {
+              "vector": [60.911, -0.617, 0.35],
+              "easing": "easeInOutSine"
+            },
+            "2.18": {
+              "vector": [62.9, -0.637, 0.303],
+              "easing": "easeInOutSine"
+            },
+            "2.46": {
+              "vector": [61.772, -0.607, 0.298],
+              "easing": "easeInCubic"
+            },
+            "2.56": {
+              "vector": [65.18, -0.539, 0.398],
+              "easing": "easeInOutCubic"
+            },
+            "3.0": { "vector": [66.771, 0.088, 0.161], "easing": "easeInQuad" }
+          }
+        },
+        "neck1_r": {
+          "rotation": {
+            "0.0": { "vector": [31.19, 0, 2.81] },
+            "0.45": { "vector": [30.049, 0, 3.951], "easing": "easeOutQuad" },
+            "1.77": {
+              "vector": [37.904, 0, -3.904],
+              "easing": "easeInOutSine"
+            },
+            "3.0": { "vector": [31.19, 0, 2.81], "easing": "easeInSine" }
+          }
+        },
+        "neck2_r": {
+          "rotation": {
+            "0.0": { "vector": [22, 0, 0] },
+            "0.74": { "vector": [18.001, 0, 3.999], "easing": "easeOutSine" },
+            "2.26": {
+              "vector": [25.999, 0, -3.999],
+              "easing": "easeInOutSine"
+            },
+            "3.0": { "vector": [22, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "neck3_r": {
+          "rotation": {
+            "0.0": { "vector": [-5.19, 0, -2.81] },
+            "1.2": { "vector": [-11.951, 0, 3.951], "easing": "easeOutSine" },
+            "2.57": {
+              "vector": [-4.026, 0, -3.974],
+              "easing": "easeInOutSine"
+            },
+            "3.0": { "vector": [-5.19, 0, -2.81], "easing": "easeInSine" }
+          }
+        },
+        "neck4_r": {
+          "rotation": {
+            "0.0": { "vector": [-14, 0, -4] },
+            "1.5": { "vector": [-22, 0, 4], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-14, 0, -4], "easing": "easeInOutSine" }
+          }
+        },
+        "trap_r": { "rotation": { "0.0": { "vector": [-14, 0, 0] } } },
+        "maw1_r": {
+          "rotation": {
+            "0.0": { "vector": [24.998, 0, 0] },
+            "0.75": { "vector": [11.002, 0, 0], "easing": "easeInOutSine" },
+            "1.5": { "vector": [24.998, 0, 0], "easing": "easeInOutSine" },
+            "2.25": { "vector": [11.002, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [24.998, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "maw2_r": {
+          "rotation": {
+            "0.0": { "vector": [-20.998, 0, 0] },
+            "0.75": { "vector": [-7.002, 0, 0], "easing": "easeInOutSine" },
+            "1.5": { "vector": [-20.998, 0, 0], "easing": "easeInOutSine" },
+            "2.25": { "vector": [-7.002, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-20.998, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "arm_l": { "rotation": { "0.0": { "vector": [-60, -30, 0] } } },
+        "fore_l": { "rotation": { "0.0": { "vector": [-90, 0, 0] } } },
+        "whip1_l": {
+          "rotation": {
+            "0.0": { "vector": [4.216, 0, -2.108] },
+            "0.36": { "vector": [0.168, 0, -0.084] },
+            "1.13": { "vector": [-6, 0, 3], "easing": "easeOutSine" },
+            "2.62": { "vector": [6, 0, -3], "easing": "easeInOutSine" },
+            "3.0": { "vector": [4.216, 0, -2.108], "easing": "easeInSine" }
+          }
+        },
+        "whip2_l": {
+          "rotation": {
+            "0.0": { "vector": [7, 0, -3] },
+            "1.5": { "vector": [-7, 0, 3], "easing": "easeInOutSine" },
+            "3.0": { "vector": [7, 0, -3], "easing": "easeInOutSine" }
+          }
+        },
+        "whip3_l": {
+          "rotation": {
+            "0.0": { "vector": [5.621, 0, -2.108] },
+            "0.46": { "vector": [7.874, 0, -2.953], "easing": "easeOutCubic" },
+            "1.77": { "vector": [-7.807, 0, 2.928], "easing": "easeInOutSine" },
+            "3.0": { "vector": [5.621, 0, -2.108], "easing": "easeInSine" }
+          }
+        },
+        "whip4_l": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.74": { "vector": [8.998, 0, -2.999], "easing": "easeOutSine" },
+            "2.26": { "vector": [-8.998, 0, 2.999], "easing": "easeInOutSine" },
+            "3.0": { "vector": [0, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "whip5_l": {
+          "rotation": {
+            "0.0": { "vector": [-7.026, 0, 2.108] },
+            "1.21": { "vector": [9.842, 0, -2.953], "easing": "easeOutSine" },
+            "2.57": { "vector": [-9.934, 0, 2.98], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-7.026, 0, 2.108], "easing": "easeInSine" }
+          }
+        },
+        "neck1_l": {
+          "rotation": {
+            "0.0": { "vector": [36.81, 0, -2.81] },
+            "1.23": { "vector": [30.096, 0, 3.904], "easing": "easeOutSine" },
+            "2.55": {
+              "vector": [37.951, 0, -3.951],
+              "easing": "easeInOutSine"
+            },
+            "3.0": { "vector": [36.81, 0, -2.81], "easing": "easeInQuad" }
+          }
+        },
+        "neck2_l": {
+          "rotation": {
+            "0.0": { "vector": [26, 0, -4] },
+            "1.5": { "vector": [18, 0, 4], "easing": "easeInOutSine" },
+            "3.0": { "vector": [26, 0, -4], "easing": "easeInOutSine" }
+          }
+        },
+        "neck3_l": {
+          "rotation": {
+            "0.0": { "vector": [-5.19, 0, -2.81] },
+            "0.43": { "vector": [-4.026, 0, -3.974], "easing": "easeOutSine" },
+            "1.8": { "vector": [-11.951, 0, 3.951], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-5.19, 0, -2.81], "easing": "easeInSine" }
+          }
+        },
+        "neck4_l": {
+          "rotation": {
+            "0.0": { "vector": [-18, 0, 0] },
+            "0.74": { "vector": [-14.001, 0, -3.999], "easing": "easeOutSine" },
+            "2.26": {
+              "vector": [-21.999, 0, 3.999],
+              "easing": "easeInOutSine"
+            },
+            "3.0": { "vector": [-18, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "trap_l": { "rotation": { "0.0": { "vector": [-14, 0, 0] } } },
+        "maw1_l": {
+          "rotation": {
+            "0.0": { "vector": [18, 0, 0] },
+            "0.38": { "vector": [24.996, 0, 0], "easing": "easeOutSine" },
+            "1.12": { "vector": [11.004, 0, 0], "easing": "easeInOutSine" },
+            "1.88": { "vector": [24.996, 0, 0], "easing": "easeInOutSine" },
+            "2.62": { "vector": [11.004, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [18, 0, 0], "easing": "easeInSine" }
+          }
+        },
+        "maw2_l": {
+          "rotation": {
+            "0.0": { "vector": [-14, 0, 0] },
+            "0.38": { "vector": [-20.996, 0, 0], "easing": "easeOutSine" },
+            "1.12": { "vector": [-7.004, 0, 0], "easing": "easeInOutSine" },
+            "1.88": { "vector": [-20.996, 0, 0], "easing": "easeInOutSine" },
+            "2.62": { "vector": [-7.004, 0, 0], "easing": "easeInOutSine" },
+            "3.0": { "vector": [-14, 0, 0], "easing": "easeInSine" }
+          }
+        }
+      }
     }
   }
 }

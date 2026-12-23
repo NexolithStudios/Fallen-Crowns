@@ -31,6 +31,7 @@ public class SpellRenderer extends GeoEntityRenderer<SpellEntity> {
     float partialTick,
     float scale
   ) {
+    pose.scale(spell.size, spell.size, spell.size);
     pose.mulPose(Axis.YP.rotationDegrees(180 - spell.getYRot()));
     if (spell.spell().kind != Spell.Kind.BOLT) return;
     float middle = spell.getBbHeight() / 2;

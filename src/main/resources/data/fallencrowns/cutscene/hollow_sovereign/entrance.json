@@ -1,0 +1,333 @@
+{
+  "length": 14.6,
+  "mark": 11.5,
+  "walk": { "from": 1.9, "to": 4.7, "start": 29.8, "end": 23.8 },
+  "shots": [
+    {
+      "from": 0,
+      "to": 2.2,
+      "views": [
+        { "eye": [-1.0, 0.7, 20.4], "look": [0.3, 2.5, 27], "fov": 62 },
+        { "eye": [-0.78, 0.9, 21.4], "look": [0.2, 2.2, 27], "fov": 60 }
+      ]
+    },
+    {
+      "from": 2.2,
+      "to": 4.8,
+      "views": [
+        { "eye": [1.5, 0.6, 25.9], "look": [0, 1.5, 29], "fov": 58 },
+        { "eye": [1.1, 0.7, 23.2], "look": [0, 1.5, 26.4], "fov": 56 },
+        { "eye": [0.7, 0.9, 20.6], "look": [0, 1.5, 24], "fov": 54 }
+      ]
+    },
+    {
+      "from": 4.8,
+      "to": 6.6,
+      "soft": true,
+      "views": [
+        { "eye": [-2.4, 1.5, 9.4], "look": [0, 6.0, -9], "fov": 52 },
+        { "eye": [-1.5, 2.6, 3.4], "look": [0, 6.4, -9], "fov": 48 }
+      ]
+    },
+    {
+      "from": 6.6,
+      "to": 8.3,
+      "soft": true,
+      "views": [
+        { "eye": [1.2, 4.6, 1.6], "look": [0, 7.4, -8.6], "fov": 62 },
+        { "eye": [0.7, 5.0, 2.6], "look": [0, 7.4, -8.6], "fov": 66 }
+      ]
+    },
+    {
+      "from": 8.3,
+      "to": 9.9,
+      "soft": true,
+      "views": [
+        { "eye": [3.2, 3.0, -1.8], "look": [0, 6.9, -8], "fov": 60 },
+        { "eye": [2.9, 2.0, 0.2], "look": [0, 6.6, -6.4], "fov": 62 }
+      ]
+    },
+    {
+      "from": 9.9,
+      "to": 11.5,
+      "soft": true,
+      "views": [
+        { "eye": [-1.9, 2.5, 14.9], "look": [0, 5.6, -4], "fov": 58 },
+        { "eye": [-1.6, 2.2, 14.3], "look": [0, 3.4, 0], "fov": 58 }
+      ]
+    },
+    {
+      "from": 11.5,
+      "to": 13.7,
+      "soft": true,
+      "views": [
+        { "eye": [-3.4, 0.8, 7.4], "look": [0, 3.6, 0], "fov": 62 },
+        { "eye": [-2.5, 1.1, 6.2], "look": [0, 3.9, 0], "fov": 60 }
+      ]
+    },
+    {
+      "from": 13.7,
+      "to": 14.6,
+      "home": true,
+      "views": [{ "eye": [-2.5, 1.1, 6.2], "look": [0, 3.9, 0], "fov": 60 }]
+    }
+  ],
+  "cues": [
+    { "at": 0, "do": "fade_in", "until": 0.4 },
+    {
+      "at": 0.5,
+      "do": "sound",
+      "id": "minecraft:block.chain.break",
+      "size": 1.2,
+      "pitch": 0.6,
+      "pos": [0, 2, 27]
+    },
+    {
+      "at": 1.0,
+      "do": "sound",
+      "id": "minecraft:block.grindstone.use",
+      "size": 0.8,
+      "pitch": 0.5,
+      "pos": [0, 2, 27]
+    },
+    {
+      "at": 1,
+      "do": "particles",
+      "id": "slam_dust",
+      "pos": [0, 0.2, 26.4],
+      "count": 1.5,
+      "spread": [1.6, 0.1, 0.3],
+      "speed": 0.02,
+      "until": 1.8
+    },
+    {
+      "at": 1,
+      "do": "particles",
+      "id": "void_mote",
+      "pos": [0, 1.4, 26.8],
+      "count": 0.7,
+      "spread": [1.4, 1.2, 0.2],
+      "speed": 0.01,
+      "until": 1.6
+    },
+    {
+      "at": 2.3,
+      "do": "sound",
+      "id": "minecraft:ambient.cave",
+      "size": 1.2,
+      "pitch": 0.6,
+      "pos": [0, 2, 23]
+    },
+    { "at": 4.8, "do": "boss", "id": "entrance" },
+    {
+      "at": 4.8,
+      "do": "sound",
+      "id": "minecraft:ambient.warped_forest.mood",
+      "size": 1.6,
+      "pitch": 0.5
+    },
+    {
+      "at": 0,
+      "do": "particles",
+      "id": "void_mote",
+      "pos": [0, 4, 2],
+      "count": 0.8,
+      "spread": [9, 4, 9],
+      "speed": 0.01,
+      "until": 14.4,
+      "to": [0, 0.02, 0]
+    },
+    {
+      "at": 5.72,
+      "do": "sound",
+      "id": "minecraft:block.portal.trigger",
+      "size": 0.8,
+      "pitch": 0.6
+    },
+    {
+      "at": 5.82,
+      "do": "spell",
+      "id": "rift_gate",
+      "until": 10.22,
+      "pos": [0, 4.05, -9.1],
+      "size": 2.3
+    },
+    {
+      "at": 5.82,
+      "do": "sound",
+      "id": "minecraft:block.respawn_anchor.deplete",
+      "size": 2.0,
+      "pitch": 0.5
+    },
+    {
+      "at": 5.87,
+      "do": "sound",
+      "id": "minecraft:entity.enderman.stare",
+      "size": 1.2,
+      "pitch": 0.5
+    },
+    { "at": 5.82, "do": "shake", "size": 0.5, "until": 6.62 },
+    {
+      "at": 5.82,
+      "do": "particles",
+      "id": "void_spark",
+      "pos": [0, 7, -8.8],
+      "count": 30,
+      "spread": [1.4, 2.2, 0.3],
+      "speed": 0.12
+    },
+    {
+      "at": 6.02,
+      "do": "particles",
+      "id": "void_wisp",
+      "pos": [0, 7, -8.6],
+      "count": 1.5,
+      "spread": [1.6, 2.4, 0.4],
+      "speed": 0.02,
+      "until": 10.02,
+      "to": [0, 0.02, 0.04]
+    },
+    {
+      "at": 6.02,
+      "do": "particles",
+      "id": "portal",
+      "pos": [0, 7, -8.4],
+      "count": 6,
+      "spread": [1.8, 2.6, 0.6],
+      "speed": 0.3,
+      "until": 10.02
+    },
+    {
+      "at": 6.22,
+      "do": "sound",
+      "id": "minecraft:entity.warden.dig",
+      "size": 1.4,
+      "pitch": 0.6
+    },
+    {
+      "at": 6.52,
+      "do": "sound",
+      "id": "minecraft:entity.warden.sonic_charge",
+      "size": 1.6,
+      "pitch": 0.6
+    },
+    {
+      "at": 7.42,
+      "do": "sound",
+      "id": "minecraft:block.portal.travel",
+      "size": 0.35,
+      "pitch": 0.5
+    },
+    {
+      "at": 7.52,
+      "do": "sound",
+      "id": "minecraft:entity.warden.roar",
+      "size": 1.2,
+      "pitch": 0.6
+    },
+    { "at": 7.42, "do": "shake", "size": 0.7, "until": 8.42 },
+    {
+      "at": 7.52,
+      "do": "particles",
+      "id": "void_spark",
+      "pos": [0, 7, -8.6],
+      "count": 4,
+      "spread": [2.0, 2.6, 0.4],
+      "speed": 0.1,
+      "until": 8.42
+    },
+    {
+      "at": 8.32,
+      "do": "sound",
+      "id": "minecraft:entity.enderman.teleport",
+      "size": 2.0,
+      "pitch": 0.4
+    },
+    {
+      "at": 8.37,
+      "do": "sound",
+      "id": "minecraft:entity.wither.spawn",
+      "size": 0.9,
+      "pitch": 0.6
+    },
+    { "at": 8.32, "do": "flash", "until": 8.67, "size": 0.4 },
+    {
+      "at": 8.32,
+      "do": "particles",
+      "id": "void_impact",
+      "pos": [0, 6.6, -8],
+      "count": 6,
+      "spread": [1.2, 2, 0.4],
+      "speed": 0.02
+    },
+    { "at": 8.32, "do": "shake", "size": 0.9, "until": 8.92 },
+    {
+      "at": 9.92,
+      "do": "sound",
+      "id": "minecraft:item.armor.equip_netherite",
+      "size": 1.4,
+      "pitch": 0.5
+    },
+    {
+      "at": 9.42,
+      "do": "particles",
+      "id": "void_wisp",
+      "pos": [0, 4.6, -4],
+      "count": 1.2,
+      "spread": [1.2, 1.8, 3],
+      "speed": 0.01,
+      "until": 11.02
+    },
+    {
+      "at": 11.22,
+      "do": "sound",
+      "id": "minecraft:entity.generic.explode",
+      "size": 1.2,
+      "pitch": 0.6
+    },
+    { "at": 11.22, "do": "shake", "size": 0.9, "until": 11.82 },
+    {
+      "at": 11.22,
+      "do": "spell",
+      "id": "shockwave",
+      "until": 12.22,
+      "pos": [0, 0.05, 0],
+      "size": 1.6
+    },
+    {
+      "at": 11.22,
+      "do": "particles",
+      "id": "void_spark",
+      "pos": [0, 0.5, 0],
+      "count": 40,
+      "spread": [1.8, 0.4, 1.8],
+      "speed": 0.16
+    },
+    {
+      "at": 11.62,
+      "do": "sound",
+      "id": "minecraft:block.end_portal.spawn",
+      "size": 0.9,
+      "pitch": 0.7
+    },
+    {
+      "at": 11.72,
+      "do": "sound",
+      "id": "minecraft:entity.evoker.prepare_summon",
+      "size": 1.4,
+      "pitch": 0.5
+    },
+    {
+      "at": 11.62,
+      "do": "particles",
+      "id": "void_mote",
+      "pos": [0, 3.4, 0],
+      "count": 4,
+      "spread": [2.8, 2.8, 1.2],
+      "speed": 0.03,
+      "until": 13.42
+    },
+    { "at": 11.72, "do": "player", "id": "brace", "until": 13.52 },
+    { "at": 11.72, "do": "title", "until": 13.92 }
+  ]
+}

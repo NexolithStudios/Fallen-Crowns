@@ -10,6 +10,9 @@ logoFile="fallencrowns_logo.png"
 authors="Nexolith Studios"
 description='''Take power from fallen kings and become a legend.'''
 
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"

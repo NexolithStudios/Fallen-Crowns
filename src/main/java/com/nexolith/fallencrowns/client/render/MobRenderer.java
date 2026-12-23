@@ -1,11 +1,13 @@
 package com.nexolith.fallencrowns.client.render;
 
 import com.nexolith.fallencrowns.FallenCrowns;
+import com.nexolith.fallencrowns.client.cutscene.CutsceneClient;
 import com.nexolith.fallencrowns.entity.MobKind;
 import com.nexolith.fallencrowns.entity.MobKind.Rank;
 import com.nexolith.fallencrowns.entity.RealmMob;
 import java.util.Set;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -29,10 +31,23 @@ public class MobRenderer extends GeoEntityRenderer<RealmMob> {
     "hollow_sovereign"
   );
 
+  private static final int FILM_LIGHT = 12;
+
   public MobRenderer(EntityRendererProvider.Context context, MobKind kind) {
     super(context, new Model(kind));
     shadowRadius = kind.width * 0.55F;
     addRenderLayer(new GlowLayer<>(this));
+  }
+
+  @Override
+  public boolean shouldRender(
+    RealmMob mob,
+    Frustum frustum,
+    double x,
+    double y,
+    double z
+  ) {
+    return !mob.isAway() && super.shouldRender(mob, frustum, x, y, z);
   }
 
   // They have their own death animation, so they don't tip over.
@@ -44,10 +59,11 @@ public class MobRenderer extends GeoEntityRenderer<RealmMob> {
   // Bosses are so tall that their eyes are far away from the lamps.
   @Override
   protected int getBlockLightLevel(RealmMob mob, BlockPos pos) {
-    return Math.max(
+    int light = Math.max(
       super.getBlockLightLevel(mob, pos),
       super.getBlockLightLevel(mob, mob.blockPosition())
     );
+    return CutsceneClient.isStar(mob) ? Math.max(light, FILM_LIGHT) : light;
   }
 
   @Override

@@ -1,0 +1,338 @@
+{
+  "length": 13.4,
+  "mark": 9.5,
+  "walk": { "from": 1.9, "to": 4.7, "start": 22.8, "end": 16.8 },
+  "shots": [
+    {
+      "from": 0,
+      "to": 2.2,
+      "views": [
+        { "eye": [-2.7, 0.7, 13.4], "look": [0.3, 2.5, 20], "fov": 62 },
+        {
+          "eye": [-2.1060000000000003, 0.9, 14.4],
+          "look": [0.2, 2.2, 20],
+          "fov": 60
+        }
+      ]
+    },
+    {
+      "from": 2.2,
+      "to": 4.8,
+      "views": [
+        { "eye": [1.5, 0.6, 18.9], "look": [0, 1.5, 22], "fov": 58 },
+        { "eye": [1.1, 0.7, 16.2], "look": [0, 1.5, 19.4], "fov": 56 },
+        { "eye": [0.7, 0.9, 13.6], "look": [0, 1.5, 17], "fov": 54 }
+      ]
+    },
+    {
+      "from": 4.8,
+      "to": 6.4,
+      "soft": true,
+      "views": [
+        { "eye": [2.6, 1.1, 10.2], "look": [0, 2.7, 0], "fov": 58 },
+        { "eye": [1.7, 1.5, 6.9], "look": [0, 2.9, 0.4], "fov": 54 }
+      ]
+    },
+    {
+      "from": 6.4,
+      "to": 7.5,
+      "views": [
+        { "eye": [-1.5, 2.7, 5.6], "look": [0, 2.9, 1.8], "fov": 42 },
+        { "eye": [-1.1, 2.8, 5.2], "look": [0, 2.95, 1.8], "fov": 38 }
+      ]
+    },
+    {
+      "from": 7.5,
+      "to": 9.2,
+      "soft": true,
+      "views": [
+        { "eye": [-1.0, 1.0, 7.9], "look": [0, 2.8, 0], "fov": 60 },
+        { "eye": [-0.8, 1.1, 9.0], "look": [0, 3.1, 0], "fov": 64 }
+      ]
+    },
+    {
+      "from": 9.2,
+      "to": 10.3,
+      "views": [
+        { "eye": [-1.8, 2.5, 12.7], "look": [0, 3.0, 0], "fov": 58 },
+        { "eye": [-1.5, 2.3, 12.1], "look": [0, 3.0, 0], "fov": 58 }
+      ]
+    },
+    {
+      "from": 10.3,
+      "to": 12.5,
+      "soft": true,
+      "views": [
+        { "eye": [2.8, 0.6, 5.4], "look": [0, 3.2, 0.5], "fov": 60 },
+        { "eye": [2.0, 0.9, 4.6], "look": [0, 3.9, 0.2], "fov": 60 }
+      ]
+    },
+    {
+      "from": 12.5,
+      "to": 13.4,
+      "home": true,
+      "views": [{ "eye": [2.0, 0.9, 4.6], "look": [0, 3.9, 0.2], "fov": 60 }]
+    }
+  ],
+  "cues": [
+    { "at": 0, "do": "fade_in", "until": 0.4 },
+    {
+      "at": 0.5,
+      "do": "sound",
+      "id": "minecraft:block.chain.break",
+      "size": 1.2,
+      "pitch": 0.6,
+      "pos": [0, 2, 20]
+    },
+    {
+      "at": 1.0,
+      "do": "sound",
+      "id": "minecraft:block.grindstone.use",
+      "size": 0.8,
+      "pitch": 0.5,
+      "pos": [0, 2, 20]
+    },
+    {
+      "at": 1,
+      "do": "particles",
+      "id": "slam_dust",
+      "pos": [0, 0.2, 19.4],
+      "count": 1.5,
+      "spread": [1.6, 0.1, 0.3],
+      "speed": 0.02,
+      "until": 1.8
+    },
+    {
+      "at": 1,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 1.4, 19.8],
+      "count": 0.7,
+      "spread": [1.4, 1.2, 0.2],
+      "speed": 0.01,
+      "until": 1.6
+    },
+    {
+      "at": 2.3,
+      "do": "sound",
+      "id": "minecraft:ambient.cave",
+      "size": 1.2,
+      "pitch": 0.6,
+      "pos": [0, 2, 16]
+    },
+    {
+      "at": 0,
+      "do": "spell",
+      "id": "ice_tomb",
+      "until": 8.14,
+      "pos": [0, 0, 0.3],
+      "size": 2.5
+    },
+    { "at": 4.8, "do": "boss", "id": "entrance" },
+    {
+      "at": 4.8,
+      "do": "sound",
+      "id": "minecraft:ambient.cave",
+      "size": 1.2,
+      "pitch": 1.4
+    },
+    {
+      "at": 0,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 4, 4],
+      "count": 0.8,
+      "spread": [9, 4, 8],
+      "speed": 0.01,
+      "until": 13.4,
+      "to": [0, -0.03, 0]
+    },
+    {
+      "at": 4.8,
+      "do": "particles",
+      "id": "frost_wisp",
+      "pos": [0, 0.15, 3],
+      "count": 0.3,
+      "spread": [5, 0.1, 4],
+      "speed": 0.01,
+      "until": 8.14
+    },
+    {
+      "at": 6.22,
+      "do": "sound",
+      "id": "minecraft:block.glass.break",
+      "size": 1.4,
+      "pitch": 0.5
+    },
+    {
+      "at": 6.24,
+      "do": "sound",
+      "id": "minecraft:entity.turtle.egg_crack",
+      "size": 2.0,
+      "pitch": 0.5
+    },
+    {
+      "at": 6.22,
+      "do": "particles",
+      "id": "block/minecraft:packed_ice",
+      "pos": [0, 3, 1],
+      "count": 20,
+      "spread": [2, 2.4, 2],
+      "speed": 0.05
+    },
+    {
+      "at": 6.22,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 3, 1],
+      "count": 5.0,
+      "spread": [2, 2.4, 2],
+      "speed": 0.015
+    },
+    { "at": 6.22, "do": "shake", "size": 0.35, "until": 6.52 },
+    {
+      "at": 7.12,
+      "do": "sound",
+      "id": "minecraft:block.glass.break",
+      "size": 1.8,
+      "pitch": 0.4
+    },
+    {
+      "at": 7.14,
+      "do": "sound",
+      "id": "minecraft:entity.turtle.egg_crack",
+      "size": 2.0,
+      "pitch": 0.4
+    },
+    {
+      "at": 7.12,
+      "do": "particles",
+      "id": "block/minecraft:packed_ice",
+      "pos": [0, 3, 1],
+      "count": 45,
+      "spread": [2, 2.4, 2],
+      "speed": 0.1
+    },
+    {
+      "at": 7.12,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 3, 1],
+      "count": 11.25,
+      "spread": [2, 2.4, 2],
+      "speed": 0.03
+    },
+    { "at": 7.12, "do": "shake", "size": 0.7, "until": 7.52 },
+    {
+      "at": 7.62,
+      "do": "sound",
+      "id": "minecraft:entity.ravager.ambient",
+      "size": 1.6,
+      "pitch": 0.5
+    },
+    {
+      "at": 8.14,
+      "do": "sound",
+      "id": "minecraft:block.glass.break",
+      "size": 2.0,
+      "pitch": 0.3
+    },
+    {
+      "at": 8.14,
+      "do": "sound",
+      "id": "minecraft:entity.generic.explode",
+      "size": 1.6,
+      "pitch": 0.9
+    },
+    {
+      "at": 8.16,
+      "do": "sound",
+      "id": "minecraft:entity.player.hurt_freeze",
+      "size": 1.6,
+      "pitch": 0.5
+    },
+    {
+      "at": 8.14,
+      "do": "particles",
+      "id": "block/minecraft:packed_ice",
+      "pos": [0, 3, 1],
+      "count": 220,
+      "spread": [2, 2.4, 2],
+      "speed": 0.42
+    },
+    {
+      "at": 8.14,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 3, 1],
+      "count": 55.0,
+      "spread": [2, 2.4, 2],
+      "speed": 0.126
+    },
+    { "at": 8.14, "do": "flash", "until": 8.52, "size": 0.6 },
+    { "at": 8.14, "do": "shake", "size": 1.8, "until": 9.04 },
+    {
+      "at": 8.14,
+      "do": "spell",
+      "id": "frost_nova",
+      "until": 9.42,
+      "pos": [0, 0.05, 0.5],
+      "size": 1.7
+    },
+    {
+      "at": 8.14,
+      "do": "particles",
+      "id": "frost_wisp",
+      "pos": [0, 1, 0.5],
+      "count": 24,
+      "spread": [2, 1, 2],
+      "speed": 0.12
+    },
+    { "at": 8.22, "do": "player", "id": "brace", "until": 10.02 },
+    {
+      "at": 10.47,
+      "do": "sound",
+      "id": "minecraft:entity.wolf.howl",
+      "size": 2.0,
+      "pitch": 0.45
+    },
+    {
+      "at": 10.52,
+      "do": "sound",
+      "id": "minecraft:entity.ravager.roar",
+      "size": 1.6,
+      "pitch": 0.5
+    },
+    {
+      "at": 10.62,
+      "do": "sound",
+      "id": "minecraft:entity.wolf.howl",
+      "size": 1.8,
+      "pitch": 0.35
+    },
+    { "at": 10.52, "do": "shake", "size": 0.8, "until": 12.12 },
+    {
+      "at": 10.52,
+      "do": "particles",
+      "id": "frost_wisp",
+      "pos": [0, 4.7, 0.6],
+      "count": 1.6,
+      "spread": [0.2, 0.15, 0.2],
+      "speed": 0.03,
+      "until": 12.02,
+      "to": [0, 0.16, 0.1]
+    },
+    {
+      "at": 10.52,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 4.8, 0.7],
+      "count": 2,
+      "spread": [0.3, 0.2, 0.3],
+      "speed": 0.06,
+      "until": 12.02,
+      "to": [0, 0.16, 0.12]
+    },
+    { "at": 10.42, "do": "title", "until": 12.52 }
+  ]
+}

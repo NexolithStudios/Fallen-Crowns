@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns;
 
 import com.nexolith.fallencrowns.block.entity.ModBlockEntities;
 import com.nexolith.fallencrowns.client.ChargeHud;
+import com.nexolith.fallencrowns.client.ClientSettings;
 import com.nexolith.fallencrowns.client.Keys;
 import com.nexolith.fallencrowns.client.MagicHud;
 import com.nexolith.fallencrowns.client.PlayerAnimations;
@@ -31,17 +32,26 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 @Mod(value = FallenCrowns.MOD_ID, dist = Dist.CLIENT)
 public class FallenCrownsClient {
-  public FallenCrownsClient(IEventBus modBus) {
+  public FallenCrownsClient(IEventBus modBus, ModContainer mod) {
+    mod.registerConfig(ModConfig.Type.CLIENT, ClientSettings.SPEC);
+    mod.registerExtensionPoint(
+      IConfigScreenFactory.class,
+      ConfigurationScreen::new
+    );
     modBus.addListener(FallenCrownsClient::setup);
     modBus.addListener(FallenCrownsClient::registerLayers);
     modBus.addListener(FallenCrownsClient::registerRenderers);

@@ -1,0 +1,305 @@
+{
+  "length": 12.3,
+  "mark": 7.5,
+  "shots": [
+    {
+      "from": 0,
+      "to": 1.7,
+      "soft": true,
+      "views": [
+        { "eye": [7.4, 1.2, 5.4], "look": [0, 2.6, 2.8], "fov": 58 },
+        { "eye": [6.4, 1.1, 5.2], "look": [0, 2.3, 2.3], "fov": 54 }
+      ]
+    },
+    {
+      "from": 1.7,
+      "to": 3.4,
+      "soft": true,
+      "views": [
+        { "eye": [-2.0, 0.35, 4.9], "look": [0, 2.6, 1.9], "fov": 54 },
+        { "eye": [-1.6, 0.3, 4.6], "look": [-0.15, 0.5, 2.3], "fov": 44 }
+      ]
+    },
+    {
+      "from": 3.4,
+      "to": 6.4,
+      "soft": true,
+      "views": [
+        { "eye": [2.6, 1.0, 6.4], "look": [0, 1.9, 1.1], "fov": 52 },
+        { "eye": [2.0, 1.3, 5.9], "look": [0, 1.9, 1.1], "fov": 46 }
+      ]
+    },
+    {
+      "from": 6.4,
+      "to": 8.4,
+      "soft": true,
+      "views": [
+        {
+          "eye": [1.32, 0.5, -0.5499999999999998],
+          "look": [-0.108, 1.0, 4.15],
+          "fov": 50
+        },
+        {
+          "eye": [0.9200000000000002, 0.75, 0.050000000000000266],
+          "look": [0, 1.5, 5.7],
+          "fov": 48
+        }
+      ]
+    },
+    {
+      "from": 8.4,
+      "to": 11.100000000000001,
+      "soft": true,
+      "views": [
+        {
+          "eye": [1.9, 0.45, 3.6000000000000005],
+          "look": [-0.1, 1.75, 7.2],
+          "fov": 56
+        },
+        {
+          "eye": [1.3, 0.55, 3.0000000000000004],
+          "look": [0, 2.0, 7.2],
+          "fov": 52
+        }
+      ]
+    },
+    {
+      "from": 11.100000000000001,
+      "to": 12.3,
+      "home": true,
+      "views": [
+        { "eye": [-1.5, 2.35, 10.5], "look": [0, 1.5, 1.5], "fov": 58 },
+        { "eye": [-1.1, 2.1, 9.8], "look": [0, 1.5, 1.5], "fov": 58 }
+      ]
+    }
+  ],
+  "cues": [
+    { "at": 0, "do": "flash", "until": 0.35, "size": 0.5 },
+    {
+      "at": 0,
+      "do": "sound",
+      "id": "minecraft:entity.ravager.hurt",
+      "size": 1.8,
+      "pitch": 0.5
+    },
+    {
+      "at": 0.15,
+      "do": "sound",
+      "id": "minecraft:entity.wolf.howl",
+      "size": 1.6,
+      "pitch": 0.4
+    },
+    { "at": 0, "do": "shake", "size": 1.0, "until": 0.6 },
+    {
+      "at": 1.0,
+      "do": "sound",
+      "id": "minecraft:entity.iron_golem.step",
+      "size": 1.8,
+      "pitch": 0.5
+    },
+    { "at": 1.0, "do": "shake", "size": 0.6, "until": 1.4 },
+    {
+      "at": 1.0,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 0.5, 2.2],
+      "count": 14,
+      "spread": [1.8, 0.3, 0.8],
+      "speed": 0.05
+    },
+    {
+      "at": 2.95,
+      "do": "sound",
+      "id": "minecraft:block.glass.hit",
+      "size": 1.8,
+      "pitch": 0.5
+    },
+    {
+      "at": 2.97,
+      "do": "sound",
+      "id": "minecraft:block.bell.use",
+      "size": 1.0,
+      "pitch": 0.9
+    },
+    {
+      "at": 2.95,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [-0.18, 0.3, 2.35],
+      "count": 14,
+      "spread": [0.4, 0.1, 0.4],
+      "speed": 0.06
+    },
+    {
+      "at": 3.2,
+      "do": "particles",
+      "id": "frost_wisp",
+      "pos": [0, 1.9, 2.8],
+      "count": 0.5,
+      "spread": [0.2, 0.1, 0.1],
+      "speed": 0.01,
+      "until": 3.9,
+      "to": [0, 0.02, 0.05]
+    },
+    {
+      "at": 3.9,
+      "do": "spell",
+      "id": "ice_tomb",
+      "until": 5.4,
+      "pos": [0, 0, 0.6],
+      "size": 2.1
+    },
+    {
+      "at": 3.9,
+      "do": "sound",
+      "id": "minecraft:entity.player.hurt_freeze",
+      "size": 1.8,
+      "pitch": 0.5
+    },
+    {
+      "at": 4.0,
+      "do": "sound",
+      "id": "minecraft:block.powder_snow.place",
+      "size": 2.0,
+      "pitch": 0.6
+    },
+    {
+      "at": 4.3,
+      "do": "sound",
+      "id": "minecraft:block.glass.place",
+      "size": 1.8,
+      "pitch": 0.5
+    },
+    {
+      "at": 3.9,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 1.6, 1],
+      "count": 4,
+      "spread": [2.2, 1.6, 2],
+      "speed": 0.02,
+      "until": 4.6
+    },
+    { "at": 5.4, "do": "vanish" },
+    {
+      "at": 5.4,
+      "do": "sound",
+      "id": "minecraft:block.glass.break",
+      "size": 2.0,
+      "pitch": 0.35
+    },
+    {
+      "at": 5.4,
+      "do": "sound",
+      "id": "minecraft:block.glass.break",
+      "size": 2.0,
+      "pitch": 0.6
+    },
+    {
+      "at": 5.4,
+      "do": "sound",
+      "id": "minecraft:entity.generic.explode",
+      "size": 0.9,
+      "pitch": 1.2
+    },
+    { "at": 5.4, "do": "flash", "until": 5.8, "size": 0.5 },
+    { "at": 5.4, "do": "shake", "size": 1.1, "until": 6.0 },
+    {
+      "at": 5.4,
+      "do": "particles",
+      "id": "block/minecraft:packed_ice",
+      "pos": [0, 1.9, 1],
+      "count": 240,
+      "spread": [2, 1.8, 2],
+      "speed": 0.34
+    },
+    {
+      "at": 5.4,
+      "do": "particles",
+      "id": "snow_crystal",
+      "pos": [0, 2, 1],
+      "count": 60,
+      "spread": [2, 1.7, 2],
+      "speed": 0.12
+    },
+    {
+      "at": 5.4,
+      "do": "particles",
+      "id": "frost_wisp",
+      "pos": [0, 1.6, 1],
+      "count": 24,
+      "spread": [1.8, 1.4, 1.8],
+      "speed": 0.06
+    },
+    {
+      "at": 5.4,
+      "do": "item",
+      "id": "fallencrowns:crown_winter",
+      "until": 7.8,
+      "pos": [-0.18, 0.5, 2.35],
+      "to": [0, 1.5, 4.9],
+      "size": 0.8,
+      "speed": 0.28
+    },
+    {
+      "at": 6.5,
+      "do": "spell",
+      "id": "magic_circle",
+      "until": 11.2,
+      "pos": [0, 0.04, 4.9],
+      "size": 0.8
+    },
+    {
+      "at": 5.6,
+      "do": "sound",
+      "id": "minecraft:block.beacon.activate",
+      "size": 1.2,
+      "pitch": 1.2
+    },
+    {
+      "at": 6.6,
+      "do": "sound",
+      "id": "minecraft:block.beacon.power_select",
+      "size": 1.2,
+      "pitch": 1.0
+    },
+    {
+      "at": 7.8,
+      "do": "sound",
+      "id": "minecraft:ui.toast.challenge_complete",
+      "size": 0.8,
+      "pitch": 1.0
+    },
+    {
+      "at": 8.15,
+      "do": "sound",
+      "id": "minecraft:item.armor.equip_netherite",
+      "size": 1.2,
+      "pitch": 1.0
+    },
+    {
+      "at": 5.6,
+      "do": "particles",
+      "id": "frost_spark",
+      "pos": [-0.18, 0.8, 2.35],
+      "count": 0.5,
+      "spread": [0.45, 0.35, 0.45],
+      "speed": 0.01,
+      "until": 6.6,
+      "to": [0, 0.03, 0]
+    },
+    {
+      "at": 6.8,
+      "do": "particles",
+      "id": "frost_wisp",
+      "pos": [-0.1, 0.3, 5.4],
+      "count": 0.12,
+      "spread": [0.5, 0.1, 0.4],
+      "speed": 0.004,
+      "until": 9.8,
+      "to": [0, 0.04, 0]
+    },
+    { "at": 7.55, "do": "player", "id": "victory_raise", "until": 10.95 },
+    { "at": 8.0, "do": "title", "until": 10.6 }
+  ]
+}

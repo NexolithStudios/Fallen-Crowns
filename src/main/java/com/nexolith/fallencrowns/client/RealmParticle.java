@@ -72,6 +72,7 @@ public class RealmParticle extends TextureSheetParticle {
     RUNE(0.2F, 26, 0.02, -0.05F, true),
     DUST(0.3F, 18, 0.05, 0.02F, false),
     LEAF(0.13F, 50, 0.04, 0.06F, false),
+    FLAKE(0.1F, 55, 0.03, 0.05F, true),
     DROP(0.1F, 18, 0.05, 0.8F, false);
 
     private final float size;
@@ -91,11 +92,8 @@ public class RealmParticle extends TextureSheetParticle {
     static Look of(String name) {
       return switch (name) {
         case "blood_drop" -> DROP;
-        case
-          "briar_leaf",
-          "rose_petal",
-          "storm_feather",
-          "snow_crystal" -> LEAF;
+        case "briar_leaf", "rose_petal", "storm_feather" -> LEAF;
+        case "snow_crystal" -> FLAKE;
         case "dodge_puff", "slam_dust", "sand_grain" -> DUST;
         case "ember_ash", "healing_mote", "void_mote", "tide_bubble" -> WISP;
         case "stagger_star" -> SPARK;

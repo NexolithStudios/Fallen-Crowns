@@ -3,6 +3,7 @@ package com.nexolith.fallencrowns.net;
 import com.nexolith.fallencrowns.client.ClientHandlers;
 import com.nexolith.fallencrowns.combat.Dodge;
 import com.nexolith.fallencrowns.combat.Swing;
+import com.nexolith.fallencrowns.cutscene.Cutscenes;
 import com.nexolith.fallencrowns.power.Powers;
 import com.nexolith.fallencrowns.quest.Dialogue;
 import net.minecraft.server.level.ServerPlayer;
@@ -59,6 +60,22 @@ public final class ModNetwork {
       ToastPayload.TYPE,
       ToastPayload.CODEC,
       (payload, context) -> ClientHandlers.toast(payload)
+    );
+    registrar.playToClient(
+      CutscenePayload.TYPE,
+      CutscenePayload.CODEC,
+      (payload, context) -> ClientHandlers.cutscene(payload)
+    );
+    registrar.playBidirectional(
+      CutsceneEndPayload.TYPE,
+      CutsceneEndPayload.CODEC,
+      (payload, context) -> {
+        if (context.player() instanceof ServerPlayer player) {
+          Cutscenes.skip(player);
+        } else {
+          ClientHandlers.endCutscene();
+        }
+      }
     );
   }
 
