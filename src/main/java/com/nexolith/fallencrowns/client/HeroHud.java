@@ -7,6 +7,8 @@ import com.nexolith.fallencrowns.client.screen.SkillScreen;
 import com.nexolith.fallencrowns.net.PlacePayload;
 import com.nexolith.fallencrowns.skill.Hero;
 import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.sound.ModSounds;
+import com.nexolith.fallencrowns.story.Tale;
 import java.util.ArrayDeque;
 import java.util.Queue;
 import net.minecraft.client.DeltaTracker;
@@ -15,8 +17,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -47,12 +49,7 @@ public final class HeroHud {
   private static int left;
   private static int bannerAge;
 
-  private record Banner(
-    Component title,
-    Component text,
-    SoundEvent sound,
-    float pitch
-  ) {}
+  private record Banner(Component title, Component text, SoundEvent sound) {}
 
   @SubscribeEvent
   static void onTick(ClientTickEvent.Post event) {
@@ -96,8 +93,7 @@ public final class HeroHud {
             hero.points(),
             Keys.SKILLS.getTranslatedKeyMessage()
           ),
-          SoundEvents.PLAYER_LEVELUP,
-          0.75F
+          ModSounds.LEVEL.get()
         )
       );
     }
@@ -123,8 +119,29 @@ public final class HeroHud {
               payload.xp(),
               payload.level()
             ),
-        SoundEvents.BELL_RESONATE,
-        1.2F
+        ModSounds.TOAST.get()
+      )
+    );
+  }
+
+  /** The First King fell, and the castles wake again. */
+  public static void newAge(int age) {
+    BANNERS.add(
+      new Banner(
+        Component.translatable("age.fallencrowns." + age),
+        Component.translatable("age.fallencrowns.begins"),
+        ModSounds.PORTAL.get()
+      )
+    );
+  }
+
+  /** A new chapter of the story. */
+  public static void chapter(ResourceLocation id, Tale tale) {
+    BANNERS.add(
+      new Banner(
+        Tale.title(id),
+        Component.translatable("gui.fallencrowns.chapter", tale.chapter()),
+        ModSounds.CHAPTER.get()
       )
     );
   }
@@ -132,7 +149,7 @@ public final class HeroHud {
   private static void tickBanner(LocalPlayer player) {
     Banner banner = BANNERS.peek();
     if (banner == null) return;
-    if (bannerAge++ == 0) player.playSound(banner.sound(), 1, banner.pitch());
+    if (bannerAge++ == 0) player.playSound(banner.sound(), 1, 1);
     if (bannerAge <= BANNER_TICKS) return;
     BANNERS.poll();
     bannerAge = 0;

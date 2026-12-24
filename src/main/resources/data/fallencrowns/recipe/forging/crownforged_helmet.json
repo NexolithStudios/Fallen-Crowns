@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:voidsteel_helmet",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:crownlight",
+      "count": 3
+    },
+    {
+      "item": "fallencrowns:awakening_dust",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:crownforged_helmet",
+    "count": 1
+  },
+  "time": 400
+}

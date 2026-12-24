@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:crown_gate"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "fallencrowns:blocks/crown_gate"
+}

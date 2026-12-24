@@ -5,13 +5,13 @@ import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.block.ModBlocks;
 import com.nexolith.fallencrowns.item.ModItems;
 import com.nexolith.fallencrowns.particle.ModParticles;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -81,7 +81,7 @@ public final class FindWork {
       ModItems.get("awakening_dust"),
       Math.max(find.quality().dust, player.getRandom().nextInt(2))
     );
-    effects(player, at, realm, SoundEvents.ANVIL_USE);
+    effects(player, at, realm, ModSounds.FORGE.get());
   }
 
   private static void give(ServerPlayer player, Item item, int count) {
@@ -97,10 +97,9 @@ public final class FindWork {
     BlockPos at
   ) {
     Quality quality = find.quality();
-    Item shard = ModItems.get("crown_shard");
-    boolean better =
-      player.getOffhandItem().is(shard) && quality != Quality.LEGENDARY;
-    Item paid = better ? shard : ModItems.get("awakening_dust");
+    Item upgrade = ModItems.get(quality.upgradeItem());
+    boolean better = player.getOffhandItem().is(upgrade) && !quality.isBest();
+    Item paid = better ? upgrade : ModItems.get("awakening_dust");
     int price = better ? quality.upgradePrice() : quality.rerollPrice();
     if (!player.isCreative() && player.getInventory().countItem(paid) < price) {
       tell(
@@ -132,7 +131,7 @@ public final class FindWork {
       player,
       at,
       Find.realm(stack.getItem()),
-      SoundEvents.ENCHANTMENT_TABLE_USE
+      ModSounds.ALTAR_DONE.get()
     );
   }
 

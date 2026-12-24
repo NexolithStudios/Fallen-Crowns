@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fallencrowns:item/royal_dragon_scale"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "after": "fallencrowns:road",
+  "level": 6,
+  "giver": "captain",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "know",
+      "count": 15
+    },
+    {
+      "goal": "know",
+      "count": 30
+    },
+    {
+      "goal": "talk",
+      "who": "captain",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:thornsteel_bow",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "might": 7,
+            "precision": 5,
+            "cruelty": 16
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.second_look\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.second_look.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 30
+    }
+  ],
+  "xp": 800
+}

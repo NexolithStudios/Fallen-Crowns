@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
+import com.nexolith.fallencrowns.item.EightfoldCrownItem;
 import com.nexolith.fallencrowns.loot.Bonus;
 import com.nexolith.fallencrowns.loot.Gear;
 import com.nexolith.fallencrowns.net.ModNetwork;
@@ -12,10 +13,10 @@ import com.nexolith.fallencrowns.net.PowersPayload;
 import com.nexolith.fallencrowns.net.ToastPayload;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -141,7 +142,7 @@ public final class Powers {
       .playSound(
         null,
         player.blockPosition(),
-        SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,
+        ModSounds.CROWN.get(),
         SoundSource.PLAYERS,
         1,
         1
@@ -160,7 +161,8 @@ public final class Powers {
       if (!PowerUses.use(player, power)) return;
       float faster =
         Heroes.percent(player, Skill.CROWN_BOND) +
-        Gear.percent(player, Bonus.FOCUS);
+        Gear.percent(player, Bonus.FOCUS) +
+        (EightfoldCrownItem.isWorn(player) ? EightfoldCrownItem.FOCUS : 0);
       data.readyAt[power.ordinal()] =
         player.level().getGameTime() +
         Math.round(power.cooldown * Math.max(0.3F, 1 - faster));

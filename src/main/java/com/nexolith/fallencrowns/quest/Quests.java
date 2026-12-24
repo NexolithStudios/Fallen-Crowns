@@ -4,17 +4,22 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
+import com.nexolith.fallencrowns.entity.FirstKing;
 import com.nexolith.fallencrowns.entity.MobKind;
 import com.nexolith.fallencrowns.entity.RealmMob;
 import com.nexolith.fallencrowns.net.QuestsPayload;
 import com.nexolith.fallencrowns.net.ToastPayload;
+import com.nexolith.fallencrowns.power.Power;
+import com.nexolith.fallencrowns.power.Powers;
 import com.nexolith.fallencrowns.quest.Quest.Kind;
 import com.nexolith.fallencrowns.skill.HeroXp;
 import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -103,15 +108,28 @@ public final class Quests {
   @Nullable
   static Quest next(ServerPlayer player, String giver) {
     Log log = log(player);
+    int reach = reach(player);
     for (Realm realm : Realm.values()) {
       for (Kind kind : Kind.values()) {
         Quest quest = new Quest(kind, realm);
-        if (kind.giver.equals(giver) && !log.done.contains(quest.index())) {
-          return quest;
+        if (!kind.giver.equals(giver) || log.done.contains(quest.index())) {
+          continue;
         }
+        boolean open =
+          kind != Kind.CHAMPION && kind != Kind.CROWN && realm.tier() <= reach;
+        if (open || log.active.contains(quest.index())) return quest;
       }
     }
     return null;
+  }
+
+  /** One realm further than the hardest crown so far. */
+  private static int reach(ServerPlayer player) {
+    int reach = 1;
+    for (Realm realm : Realm.values()) {
+      if (Powers.of(player).has(Power.of(realm))) reach = realm.tier() + 1;
+    }
+    return Math.min(reach, Realm.values().length);
   }
 
   static boolean accept(ServerPlayer player, Quest quest) {
@@ -147,6 +165,7 @@ public final class Quests {
     }
     player.giveExperiencePoints(40 + quest.realm().tier() * 20);
     Heroes.addXp(player, HeroXp.quest(quest.realm()));
+    player.playNotifySound(ModSounds.QUEST.get(), SoundSource.PLAYERS, 1, 1);
     update(player, quest);
     return true;
   }
@@ -176,18 +195,7 @@ public final class Quests {
         return true;
       }
     }
-    // Any realm up to one past the hardest boss beaten so far.
-    int reach = 1;
-    for (int done : log(player).done) {
-      Quest quest = Quest.byIndex(done);
-      if (quest.kind() == Kind.CROWN) reach = Math.max(
-        reach,
-        quest.realm().tier() + 1
-      );
-    }
-    Realm realm = Realm.byIndex(
-      player.getRandom().nextInt(Math.min(reach, Realm.values().length))
-    );
+    Realm realm = Realm.byIndex(player.getRandom().nextInt(reach(player)));
     Quest hunt = new Quest(Kind.HUNT, realm);
     if (!accept(player, hunt)) return false;
     player.displayClientMessage(hunt.description(), false);
@@ -198,7 +206,9 @@ public final class Quests {
   @SubscribeEvent
   static void onDeath(LivingDeathEvent event) {
     if (
-      !(event.getEntity() instanceof RealmMob mob) || mob.level().isClientSide
+      !(event.getEntity() instanceof RealmMob mob) ||
+      mob instanceof FirstKing ||
+      mob.level().isClientSide
     ) return;
     MobKind kind = mob.kind();
     Kind counts = switch (kind.rank) {

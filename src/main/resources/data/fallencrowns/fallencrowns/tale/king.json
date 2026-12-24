@@ -1,0 +1,32 @@
+{
+  "chapter": 11,
+  "after": "fallencrowns:gate",
+  "closing": "ending",
+  "steps": [
+    {
+      "goal": "deed",
+      "what": "first_king"
+    },
+    {
+      "goal": "talk",
+      "who": "hermit",
+      "at": "fallencrowns:hermit_hut",
+      "say": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 60
+    },
+    {
+      "id": "fallencrowns:crownlight",
+      "count": 3
+    },
+    {
+      "id": "fallencrowns:sealed_relic",
+      "count": 2
+    }
+  ],
+  "xp": 1500
+}

@@ -1,0 +1,51 @@
+{
+  "giver": "hermit",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "bring",
+      "what": "minecraft:clock",
+      "who": "hermit",
+      "at": "fallencrowns:hermit_hut",
+      "say": 1
+    },
+    {
+      "goal": "bring",
+      "what": "minecraft:honeycomb",
+      "who": "hermit",
+      "at": "fallencrowns:hermit_hut",
+      "say": 1
+    },
+    {
+      "goal": "bring",
+      "what": "minecraft:compass",
+      "who": "hermit",
+      "at": "fallencrowns:hermit_hut",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:wayfarer_amulet",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "rare",
+          "bonuses": {
+            "wisdom": 5,
+            "healing": 5
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.hermits_charm\", \"color\": \"#5AA6FF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.hermits_charm.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:spiced_tea",
+      "count": 4
+    }
+  ],
+  "xp": 250
+}

@@ -2,6 +2,8 @@ package com.nexolith.fallencrowns.entity;
 
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.magic.Spell;
+import com.nexolith.fallencrowns.sound.ModSounds;
+import com.nexolith.fallencrowns.sound.Voice;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -29,8 +31,8 @@ public final class MobKind {
   public final Movement movement;
   public final float width;
   public final float height;
-  final double health;
-  final double damage;
+  public final double health;
+  public final double damage;
   final double speed;
   final double armor;
   final List<Attack> attacks = new ArrayList<>();
@@ -48,6 +50,7 @@ public final class MobKind {
   boolean enrages;
   boolean hides;
   boolean bandit;
+  private Voice voice;
 
   MobKind(
     String id,
@@ -71,6 +74,12 @@ public final class MobKind {
     this.damage = damage;
     this.speed = speed;
     this.armor = armor;
+    voice = Voice.of(realm);
+  }
+
+  /** The First King belongs to no realm, so he is gold. */
+  public int color() {
+    return id.equals("first_king") ? 0xFFC860 : realm.color;
   }
 
   public boolean isBoss() {
@@ -95,6 +104,10 @@ public final class MobKind {
 
   public int staggerTicks() {
     return staggerTicks;
+  }
+
+  public Voice voice() {
+    return voice;
   }
 
   // ---- used by MobKinds to describe each creature ----
@@ -136,6 +149,12 @@ public final class MobKind {
   /** One of the living. They get tougher with every crown you own. */
   MobKind bandit() {
     bandit = true;
+    return this;
+  }
+
+  /** Doesn't sound like the others of its realm. */
+  MobKind sounds(Voice voice) {
+    this.voice = voice;
     return this;
   }
 
@@ -239,6 +258,7 @@ public final class MobKind {
   }
 
   MobKind breath(int from, int to, double range, float arc, float power) {
+    at(from, mob -> mob.playSound(ModSounds.BREATH.get(), 1, 1));
     return during(from, to, 4, mob ->
       MobActions.breath(mob, range, arc, power)
     );
@@ -279,5 +299,11 @@ public final class MobKind {
 
   MobKind rally(int tick) {
     return at(tick, MobActions::rally);
+  }
+
+  // ---- only the First King can do these ----
+
+  MobKind king(int tick, Consumer<FirstKing> action) {
+    return at(tick, mob -> action.accept((FirstKing) mob));
   }
 }

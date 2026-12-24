@@ -14,5 +14,6 @@
   "max_slope": 8,
   "foundation": {
     "Name": "minecraft:mud"
-  }
+  },
+  "beside": "fallencrowns:crownrest"
 }

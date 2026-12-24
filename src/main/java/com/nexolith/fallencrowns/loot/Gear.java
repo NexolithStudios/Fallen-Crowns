@@ -57,7 +57,9 @@ public final class Gear {
     if (!(event.getEntity() instanceof ServerPlayer player)) return;
     refresh(player);
     Find find = Find.of(event.getTo());
-    if (find != null && find.quality() == Quality.LEGENDARY) {
+    if (
+      find != null && find.quality().ordinal() >= Quality.LEGENDARY.ordinal()
+    ) {
       Heroes.award(player, "legendary");
     }
   }

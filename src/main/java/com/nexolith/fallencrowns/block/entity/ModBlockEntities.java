@@ -51,6 +51,14 @@ public final class ModBlockEntities {
   > GATE = register("boss_gate", BossGateBlockEntity::new, ModBlocks.BOSS_GATE);
   public static final DeferredHolder<
     BlockEntityType<?>,
+    BlockEntityType<CrownGateBlockEntity>
+  > CROWN_GATE = register(
+    "crown_gate",
+    CrownGateBlockEntity::new,
+    ModBlocks.CROWN_GATE
+  );
+  public static final DeferredHolder<
+    BlockEntityType<?>,
     BlockEntityType<SpikeTrapBlockEntity>
   > SPIKES = register(
     "spike_trap",
@@ -68,6 +76,19 @@ public final class ModBlockEntities {
     "crown_pedestal",
     PedestalBlockEntity::new,
     ModBlocks.CROWN_PEDESTAL
+  );
+
+  public static final DeferredHolder<
+    BlockEntityType<?>,
+    BlockEntityType<DragonEggBlockEntity>
+  > DRAGON_EGG = BLOCK_ENTITIES.register("dragon_egg", () ->
+    BlockEntityType.Builder.of(
+      DragonEggBlockEntity::new,
+      ModBlocks.DRAGON_EGGS.values()
+        .stream()
+        .map(DeferredBlock::get)
+        .toArray(Block[]::new)
+    ).build(null)
   );
 
   private static <T extends BlockEntity> DeferredHolder<

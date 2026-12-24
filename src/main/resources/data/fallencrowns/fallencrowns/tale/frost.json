@@ -1,0 +1,49 @@
+{
+  "chapter": 5,
+  "after": "fallencrowns:tide",
+  "steps": [
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 3
+    },
+    {
+      "goal": "visit",
+      "at": "fallencrowns:frost_crypt",
+      "near": "fallencrowns:winterkeep",
+      "page": "frost_1"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:rime_colossus",
+      "at": "fallencrowns:winterkeep"
+    },
+    {
+      "goal": "crown",
+      "what": "frost",
+      "at": "fallencrowns:winterkeep"
+    },
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 26
+    },
+    {
+      "id": "fallencrowns:spiced_tea",
+      "count": 4
+    },
+    {
+      "id": "fallencrowns:crown_shard",
+      "count": 1
+    }
+  ],
+  "xp": 450
+}

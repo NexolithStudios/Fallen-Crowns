@@ -6,9 +6,13 @@ import com.nexolith.fallencrowns.combat.Stamina;
 import com.nexolith.fallencrowns.combat.Swing;
 import com.nexolith.fallencrowns.cutscene.Cutscenes;
 import com.nexolith.fallencrowns.menu.HeroMenu;
+import com.nexolith.fallencrowns.mount.Mount;
+import com.nexolith.fallencrowns.mount.Stables;
 import com.nexolith.fallencrowns.power.Powers;
 import com.nexolith.fallencrowns.quest.Dialogue;
 import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.story.Tales;
+import com.nexolith.fallencrowns.survival.Wells;
 import com.nexolith.fallencrowns.travel.Waystones;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -41,6 +45,13 @@ public final class ModNetwork {
       }
     );
     registrar.playToServer(
+      SipPayload.TYPE,
+      SipPayload.CODEC,
+      (payload, context) -> {
+        if (context.player() instanceof ServerPlayer player) Wells.sip(player);
+      }
+    );
+    registrar.playToServer(
       OpenHeroPayload.TYPE,
       OpenHeroPayload.CODEC,
       (payload, context) -> {
@@ -66,6 +77,54 @@ public final class ModNetwork {
           Waystones.onRequest(player, payload);
         }
       }
+    );
+    registrar.playToServer(
+      RidingPayload.TYPE,
+      RidingPayload.CODEC,
+      (payload, context) -> {
+        if (
+          context.player().getVehicle() instanceof Mount mount &&
+          mount.getControllingPassenger() == context.player()
+        ) mount.onSignal(payload.signal());
+      }
+    );
+    registrar.playToServer(
+      StableActionPayload.TYPE,
+      StableActionPayload.CODEC,
+      (payload, context) -> {
+        if (context.player() instanceof ServerPlayer player) {
+          Stables.onRequest(player, payload);
+        }
+      }
+    );
+    registrar.playToServer(
+      TrackPayload.TYPE,
+      TrackPayload.CODEC,
+      (payload, context) -> {
+        if (context.player() instanceof ServerPlayer player) {
+          Tales.track(player, payload.tale());
+        }
+      }
+    );
+    registrar.playToClient(
+      TalePayload.TYPE,
+      TalePayload.CODEC,
+      (payload, context) -> ClientHandlers.tale(payload)
+    );
+    registrar.playToClient(
+      GoalPayload.TYPE,
+      GoalPayload.CODEC,
+      (payload, context) -> ClientHandlers.goal(payload)
+    );
+    registrar.playToClient(
+      StorybookPayload.TYPE,
+      StorybookPayload.CODEC,
+      (payload, context) -> ClientHandlers.storybook(payload)
+    );
+    registrar.playToClient(
+      StablePayload.TYPE,
+      StablePayload.CODEC,
+      (payload, context) -> ClientHandlers.stable(payload)
     );
     registrar.playToClient(
       WaystonesPayload.TYPE,
@@ -93,6 +152,11 @@ public final class ModNetwork {
       (payload, context) -> ClientHandlers.place(payload)
     );
     registrar.playToClient(
+      SurroundingsPayload.TYPE,
+      SurroundingsPayload.CODEC,
+      (payload, context) -> ClientHandlers.surroundings(payload)
+    );
+    registrar.playToClient(
       QuestsPayload.TYPE,
       QuestsPayload.CODEC,
       (payload, context) -> ClientHandlers.quests(payload)
@@ -101,6 +165,16 @@ public final class ModNetwork {
       DialoguePayload.TYPE,
       DialoguePayload.CODEC,
       (payload, context) -> ClientHandlers.dialogue(payload)
+    );
+    registrar.playToClient(
+      EruptionPayload.TYPE,
+      EruptionPayload.CODEC,
+      (payload, context) -> ClientHandlers.eruption(payload)
+    );
+    registrar.playToClient(
+      AgePayload.TYPE,
+      AgePayload.CODEC,
+      (payload, context) -> ClientHandlers.age(payload)
     );
     registrar.playToClient(
       ToastPayload.TYPE,

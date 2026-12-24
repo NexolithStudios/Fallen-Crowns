@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#fallencrowns:dragon_scales"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fallencrowns:dragonscale_cloak"
+      }
+    }
+  },
+  "requirements": [["has_the_recipe", "has_scale"]],
+  "rewards": {
+    "recipes": ["fallencrowns:dragonscale_cloak"]
+  }
+}

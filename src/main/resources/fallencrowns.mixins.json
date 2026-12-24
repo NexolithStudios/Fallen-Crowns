@@ -4,9 +4,12 @@
   "package": "com.nexolith.fallencrowns.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ChunkMapMixin",
+    "JumpAccessor",
     "MultiNoiseBiomeSourceMixin",
     "NoiseGeneratorSettingsMixin",
     "OverworldBiomesMixin",
+    "TemplateAccessor",
     "VanillaBiomesMixin"
   ],
   "client": ["CameraMixin", "GameRendererMixin", "ToastComponentMixin"],

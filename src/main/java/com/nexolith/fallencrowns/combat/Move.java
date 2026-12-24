@@ -109,6 +109,11 @@ public enum Move {
     return stamina > 0 && this != SHIELD_BASH;
   }
 
+  /** The ones that hit hard also sound like it. */
+  boolean isHeavy() {
+    return poise >= 6;
+  }
+
   /** How fast you can still walk. */
   public float walkSpeed() {
     return this == WHIRLWIND ? 0.9F : 0.4F;

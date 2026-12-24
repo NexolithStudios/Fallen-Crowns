@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["KCT", "RSB", "GLV"],
+  "key": {
+    "K": {
+      "item": "fallencrowns:kingsteel_ingot"
+    },
+    "C": {
+      "item": "fallencrowns:cindersteel_ingot"
+    },
+    "T": {
+      "item": "fallencrowns:tidesilver_ingot"
+    },
+    "R": {
+      "item": "fallencrowns:rimesteel_ingot"
+    },
+    "B": {
+      "item": "fallencrowns:thornsteel_ingot"
+    },
+    "G": {
+      "item": "fallencrowns:sunsteel_ingot"
+    },
+    "L": {
+      "item": "fallencrowns:stormsteel_ingot"
+    },
+    "V": {
+      "item": "fallencrowns:voidsteel_ingot"
+    },
+    "S": {
+      "item": "fallencrowns:crown_shard"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:crown_gate",
+    "count": 1
+  }
+}

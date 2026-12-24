@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:all_crowns",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:crown_gate",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.crownfall.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.crownfall.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "after": "fallencrowns:road",
+  "level": 4,
+  "giver": "blacksmith",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:old_mine"
+    },
+    {
+      "goal": "slay",
+      "what": "#fallencrowns:realm/hold",
+      "count": 5,
+      "at": "fallencrowns:old_mine"
+    },
+    {
+      "goal": "bring",
+      "what": "fallencrowns:raw_kingsteel",
+      "count": 12,
+      "who": "blacksmith",
+      "at": "fallencrowns:crownrest",
+      "say": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:kingsteel_warhammer",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "might": 5,
+            "crushing": 11,
+            "cruelty": 11
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.foreman\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.foreman.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 16
+    }
+  ],
+  "xp": 300
+}

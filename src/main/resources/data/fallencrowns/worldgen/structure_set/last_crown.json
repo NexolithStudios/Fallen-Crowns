@@ -1,0 +1,11 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:last_crown",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "fallencrowns:once"
+  }
+}

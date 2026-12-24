@@ -1,6 +1,7 @@
 package com.nexolith.fallencrowns.client;
 
 import com.nexolith.fallencrowns.FallenCrowns;
+import com.nexolith.fallencrowns.entity.FirstKing;
 import com.nexolith.fallencrowns.entity.MobKind.Rank;
 import com.nexolith.fallencrowns.entity.RealmMob;
 import net.minecraft.client.Minecraft;
@@ -31,24 +32,29 @@ public final class BossBarHud {
     GuiGraphics graphics = event.getGuiGraphics();
     int x = (graphics.guiWidth() - WIDTH) / 2;
     int y = event.getY() - 12;
-    String realm = boss.kind().realm.id;
+    String frame = boss.kind().realm.id;
+    String fill = frame;
+    if (boss instanceof FirstKing king) {
+      frame = "crown";
+      fill = king.called() == null ? "crown" : king.called().id;
+    }
     bar(graphics, "back", x, y + 22, 6, 1);
     bar(
       graphics,
-      realm + "_fill",
+      fill + "_fill",
       x,
       y + 22,
       6,
       event.getBossEvent().getProgress()
     );
     bar(graphics, "stagger_fill", x, y + 26, 2, boss.poiseLost());
-    graphics.blitSprite(sprite(realm + "_frame"), x, y, WIDTH, 40);
+    graphics.blitSprite(sprite(frame + "_frame"), x, y, WIDTH, 40);
     graphics.drawCenteredString(
       Minecraft.getInstance().font,
       event.getBossEvent().getName(),
       graphics.guiWidth() / 2,
       y + 35,
-      boss.kind().realm.color
+      boss.kind().color()
     );
   }
 

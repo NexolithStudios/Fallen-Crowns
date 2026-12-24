@@ -29,5 +29,15 @@ public final class ModStructures {
     StructurePlacementType<SpacedPlacement>
   > SPACED = PLACEMENTS.register("spaced", () -> () -> SpacedPlacement.CODEC);
 
+  public static final DeferredHolder<
+    StructurePlacementType<?>,
+    StructurePlacementType<OncePlacement>
+  > ONCE = PLACEMENTS.register("once", () -> () -> OncePlacement.CODEC);
+
+  public static final DeferredHolder<
+    StructurePlacementType<?>,
+    StructurePlacementType<BesidePlacement>
+  > BESIDE = PLACEMENTS.register("beside", () -> () -> BesidePlacement.CODEC);
+
   private ModStructures() {}
 }

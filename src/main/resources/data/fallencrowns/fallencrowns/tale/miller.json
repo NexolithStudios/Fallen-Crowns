@@ -1,0 +1,53 @@
+{
+  "after": "fallencrowns:eggs",
+  "level": 5,
+  "giver": "innkeeper",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:windmill"
+    },
+    {
+      "goal": "visit",
+      "at": "fallencrowns:graveyard"
+    },
+    {
+      "goal": "slay",
+      "what": "#fallencrowns:realm/hold",
+      "count": 5,
+      "at": "fallencrowns:graveyard"
+    },
+    {
+      "goal": "talk",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:wayfarer_cloak",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "health": 2,
+            "stamina": 6,
+            "speed": 3
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.flour_cloak\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.flour_cloak.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 14
+    }
+  ],
+  "xp": 350
+}

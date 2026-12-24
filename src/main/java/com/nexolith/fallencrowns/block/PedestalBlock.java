@@ -8,10 +8,10 @@ import com.nexolith.fallencrowns.item.CrownItem;
 import com.nexolith.fallencrowns.item.ModItems;
 import com.nexolith.fallencrowns.magic.Spell;
 import com.nexolith.fallencrowns.magic.SpellEntity;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
@@ -78,7 +78,7 @@ public class PedestalBlock extends RealmBlock {
       level.playSound(
         null,
         pos,
-        SoundEvents.ARMOR_EQUIP_GOLD.value(),
+        ModSounds.CROWN_SET.get(),
         SoundSource.BLOCKS,
         1,
         1
@@ -113,7 +113,7 @@ public class PedestalBlock extends RealmBlock {
     level.playSound(
       null,
       pos,
-      SoundEvents.WITHER_SPAWN,
+      ModSounds.ROAR.get(),
       SoundSource.HOSTILE,
       1,
       0.8F

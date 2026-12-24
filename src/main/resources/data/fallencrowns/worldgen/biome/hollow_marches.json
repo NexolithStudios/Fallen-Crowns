@@ -9,6 +9,7 @@
   "downfall": 0.6,
   "effects": {
     "fog_color": 6047352,
+    "ambient_sound": "fallencrowns:air.hollow_marches",
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,

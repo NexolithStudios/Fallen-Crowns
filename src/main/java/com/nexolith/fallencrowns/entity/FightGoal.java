@@ -30,8 +30,15 @@ final class FightGoal extends Goal {
     return target != null && target.isAlive();
   }
 
+  // The music starts and ends with it.
+  @Override
+  public void start() {
+    mob.setAggressive(true);
+  }
+
   @Override
   public void stop() {
+    mob.setAggressive(false);
     mob.getNavigation().stop();
   }
 

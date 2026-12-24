@@ -1,0 +1,49 @@
+{
+  "chapter": 9,
+  "after": "fallencrowns:storm",
+  "steps": [
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 4
+    },
+    {
+      "goal": "visit",
+      "at": "fallencrowns:void_outpost",
+      "near": "fallencrowns:hollow_throne",
+      "page": "void_1"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:crown_devourer",
+      "at": "fallencrowns:hollow_throne"
+    },
+    {
+      "goal": "crown",
+      "what": "void",
+      "at": "fallencrowns:hollow_throne"
+    },
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 44
+    },
+    {
+      "id": "fallencrowns:awakening_dust",
+      "count": 8
+    },
+    {
+      "id": "fallencrowns:crown_shard",
+      "count": 2
+    }
+  ],
+  "xp": 900
+}

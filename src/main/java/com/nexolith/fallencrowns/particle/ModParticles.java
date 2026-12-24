@@ -13,7 +13,7 @@ import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Five particles for every realm, plus a few loose ones. */
+/** Six particles for every realm, plus a few loose ones. */
 public final class ModParticles {
 
   public static final DeferredRegister<ParticleType<?>> PARTICLES =
@@ -26,7 +26,14 @@ public final class ModParticles {
 
   static {
     for (Realm realm : Realm.values()) {
-      for (String style : List.of("spark", "wisp", "slash", "impact", "rune")) {
+      for (String style : List.of(
+        "spark",
+        "wisp",
+        "slash",
+        "impact",
+        "rune",
+        "breath"
+      )) {
         register(realm.id + "_" + style);
       }
     }

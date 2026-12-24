@@ -1,0 +1,49 @@
+{
+  "after": "fallencrowns:road",
+  "level": 8,
+  "giver": "scholar",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:wizard_tower"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:hold_hexer",
+      "count": 4,
+      "at": "fallencrowns:wizard_tower"
+    },
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:tidesilver_tome",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "magic": 8,
+            "focus": 5,
+            "precision": 4
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.letters\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.letters.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 18
+    }
+  ],
+  "xp": 450
+}

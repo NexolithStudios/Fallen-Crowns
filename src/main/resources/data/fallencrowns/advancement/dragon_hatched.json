@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:root",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:royal_dragon_egg",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.dragon_hatched.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.dragon_hatched.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Six kinds of quest in each of the eight realms. */
 public record Quest(Kind kind, Realm realm) {
+  /** Champions and crowns belong to the story now, only old worlds ask. */
   public enum Kind {
     HUNT("captain", 10),
     CHAMPION("captain", 1),

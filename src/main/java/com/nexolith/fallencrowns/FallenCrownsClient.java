@@ -3,17 +3,23 @@ package com.nexolith.fallencrowns;
 import com.nexolith.fallencrowns.block.entity.ModBlockEntities;
 import com.nexolith.fallencrowns.client.ChargeHud;
 import com.nexolith.fallencrowns.client.ClientSettings;
+import com.nexolith.fallencrowns.client.CrownfallSky;
 import com.nexolith.fallencrowns.client.FindClient;
 import com.nexolith.fallencrowns.client.HeroHud;
 import com.nexolith.fallencrowns.client.Keys;
 import com.nexolith.fallencrowns.client.MagicHud;
+import com.nexolith.fallencrowns.client.MountHud;
 import com.nexolith.fallencrowns.client.PlayerAnimations;
 import com.nexolith.fallencrowns.client.RealmParticle;
 import com.nexolith.fallencrowns.client.StaminaHud;
+import com.nexolith.fallencrowns.client.SurvivalHud;
 import com.nexolith.fallencrowns.client.TargetHud;
+import com.nexolith.fallencrowns.client.TrackerHud;
 import com.nexolith.fallencrowns.client.render.CloakLayer;
+import com.nexolith.fallencrowns.client.render.CrownGateRenderer;
 import com.nexolith.fallencrowns.client.render.GeoBlocks;
 import com.nexolith.fallencrowns.client.render.MobRenderer;
+import com.nexolith.fallencrowns.client.render.MountRenderer;
 import com.nexolith.fallencrowns.client.render.PedestalRenderer;
 import com.nexolith.fallencrowns.client.render.RealmArrowRenderer;
 import com.nexolith.fallencrowns.client.render.SpellRenderer;
@@ -29,9 +35,13 @@ import com.nexolith.fallencrowns.entity.ModEntities;
 import com.nexolith.fallencrowns.item.ModItems;
 import com.nexolith.fallencrowns.item.RealmBowItem;
 import com.nexolith.fallencrowns.item.RealmShieldItem;
+import com.nexolith.fallencrowns.item.WaterskinItem;
 import com.nexolith.fallencrowns.item.WeaponItem;
 import com.nexolith.fallencrowns.menu.ModMenus;
+import com.nexolith.fallencrowns.mount.ModMounts;
+import com.nexolith.fallencrowns.mount.MountKind;
 import com.nexolith.fallencrowns.particle.ModParticles;
+import com.nexolith.fallencrowns.world.crownfall.Crownfall;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -45,6 +55,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
@@ -70,6 +81,7 @@ public class FallenCrownsClient {
     modBus.addListener(FindClient::registerDecorations);
     modBus.addListener(FallenCrownsClient::registerModels);
     modBus.addListener(FallenCrownsClient::addLayers);
+    modBus.addListener(FallenCrownsClient::registerSkies);
   }
 
   private static void setup(FMLClientSetupEvent event) {
@@ -92,6 +104,13 @@ public class FallenCrownsClient {
         item,
         FallenCrowns.id("awakened"),
         (stack, level, holder, seed) -> WeaponItem.isAwakened(stack) ? 1 : 0
+      );
+    }
+    if (item instanceof WaterskinItem) {
+      ItemProperties.register(
+        item,
+        FallenCrowns.id("filled"),
+        (stack, level, holder, seed) -> WaterskinItem.sips(stack) > 0 ? 1 : 0
       );
     }
     if (item instanceof RealmBowItem) {
@@ -128,9 +147,24 @@ public class FallenCrownsClient {
 
   private static void registerLayers(RegisterGuiLayersEvent event) {
     event.registerAbove(
-      VanillaGuiLayers.FOOD_LEVEL,
+      VanillaGuiLayers.VEHICLE_HEALTH,
       FallenCrowns.id("stamina"),
       StaminaHud::render
+    );
+    event.registerAbove(
+      VanillaGuiLayers.VEHICLE_HEALTH,
+      FallenCrowns.id("water"),
+      SurvivalHud::renderWater
+    );
+    event.registerAbove(
+      VanillaGuiLayers.HOTBAR,
+      FallenCrowns.id("warmth"),
+      SurvivalHud::renderWarmth
+    );
+    event.registerAbove(
+      VanillaGuiLayers.CAMERA_OVERLAYS,
+      FallenCrowns.id("heat"),
+      SurvivalHud::renderHeat
     );
     event.registerAbove(
       VanillaGuiLayers.CROSSHAIR,
@@ -146,6 +180,16 @@ public class FallenCrownsClient {
       VanillaGuiLayers.HOTBAR,
       FallenCrowns.id("magic"),
       MagicHud::render
+    );
+    event.registerAbove(
+      VanillaGuiLayers.HOTBAR,
+      FallenCrowns.id("mount"),
+      MountHud::render
+    );
+    event.registerAbove(
+      VanillaGuiLayers.EFFECTS,
+      FallenCrowns.id("tracker"),
+      TrackerHud::render
     );
     event.registerAbove(
       VanillaGuiLayers.TITLE,
@@ -171,6 +215,14 @@ public class FallenCrownsClient {
       ModEntities.GUARD.get(),
       TownGuardRenderer::new
     );
+    event.registerEntityRenderer(ModMounts.DRAGON.get(), context ->
+      new MountRenderer<>(context, MountKind.DRAGON)
+    );
+    ModMounts.BEASTS.values().forEach(type ->
+      event.registerEntityRenderer(type.get(), context ->
+        new MountRenderer<>(context, MountKind.of(type.get()))
+      )
+    );
     event.registerEntityRenderer(ModEntities.SPELL.get(), SpellRenderer::new);
     event.registerEntityRenderer(
       ModEntities.SPIRIT_WOLF.get(),
@@ -194,6 +246,10 @@ public class FallenCrownsClient {
     event.registerBlockEntityRenderer(ModBlockEntities.GATE.get(), context ->
       GeoBlocks.gate()
     );
+    event.registerBlockEntityRenderer(
+      ModBlockEntities.CROWN_GATE.get(),
+      context -> new CrownGateRenderer()
+    );
     event.registerBlockEntityRenderer(ModBlockEntities.SPIKES.get(), context ->
       GeoBlocks.spikes()
     );
@@ -201,6 +257,12 @@ public class FallenCrownsClient {
       ModBlockEntities.PEDESTAL.get(),
       PedestalRenderer::new
     );
+  }
+
+  private static void registerSkies(
+    RegisterDimensionSpecialEffectsEvent event
+  ) {
+    event.register(Crownfall.LEVEL.location(), new CrownfallSky());
   }
 
   private static void registerModels(

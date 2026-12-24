@@ -1,0 +1,43 @@
+{
+  "chapter": 2,
+  "after": "fallencrowns:road",
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:hold_barrow",
+      "near": "fallencrowns:fallen_hold",
+      "page": "hold_1"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:horn_knight",
+      "at": "fallencrowns:fallen_hold"
+    },
+    {
+      "goal": "crown",
+      "what": "hold",
+      "at": "fallencrowns:fallen_hold"
+    },
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 14
+    },
+    {
+      "id": "fallencrowns:realm_map",
+      "count": 1
+    },
+    {
+      "id": "fallencrowns:awakening_dust",
+      "count": 2
+    }
+  ],
+  "xp": 150
+}

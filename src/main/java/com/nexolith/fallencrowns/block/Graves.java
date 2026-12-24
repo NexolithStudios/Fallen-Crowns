@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns.block;
 
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.block.entity.GraveBlockEntity;
+import com.nexolith.fallencrowns.world.crownfall.Crownfall;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -131,6 +132,7 @@ public final class Graves {
   /** Where they died. In the void, the closest land. */
   private static BlockPos ground(ServerPlayer player) {
     ServerLevel level = player.serverLevel();
+    if (Crownfall.isHere(level)) return Crownfall.GRAVES;
     BlockPos death = player.blockPosition();
     if (death.getY() <= level.getMinBuildHeight()) {
       for (BlockPos at : BlockPos.spiralAround(

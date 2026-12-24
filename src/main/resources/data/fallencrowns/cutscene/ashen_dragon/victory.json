@@ -7,8 +7,16 @@
       "to": 1.55,
       "soft": true,
       "views": [
-        { "eye": [9.2, 1.3, 7.2], "look": [0, 3.8, 1.6], "fov": 62 },
-        { "eye": [8.4, 1.1, 7.0], "look": [0, 3.0, 1.8], "fov": 58 }
+        {
+          "eye": [9.2, 1.3, 7.2],
+          "look": [0, 3.8, 1.6],
+          "fov": 62
+        },
+        {
+          "eye": [8.4, 1.1, 7.0],
+          "look": [0, 3.0, 1.8],
+          "fov": 58
+        }
       ]
     },
     {
@@ -16,8 +24,16 @@
       "to": 3.1,
       "soft": true,
       "views": [
-        { "eye": [-3.4, 0.5, 9.6], "look": [0.3, 3.2, 2.5], "fov": 60 },
-        { "eye": [-2.8, 0.45, 8.8], "look": [0.7, 1.5, 4], "fov": 56 }
+        {
+          "eye": [-3.4, 0.5, 9.6],
+          "look": [0.3, 3.2, 2.5],
+          "fov": 60
+        },
+        {
+          "eye": [-2.8, 0.45, 8.8],
+          "look": [0.7, 1.5, 4],
+          "fov": 56
+        }
       ]
     },
     {
@@ -25,8 +41,16 @@
       "to": 6.2,
       "soft": true,
       "views": [
-        { "eye": [3.6, 0.8, 7.6], "look": [0.8, 1.5, 4.6], "fov": 44 },
-        { "eye": [2.9, 1.1, 7.5], "look": [0.75, 1.8, 4.7], "fov": 38 }
+        {
+          "eye": [3.6, 0.8, 7.6],
+          "look": [0.8, 1.5, 4.6],
+          "fov": 44
+        },
+        {
+          "eye": [2.9, 1.1, 7.5],
+          "look": [0.75, 1.8, 4.7],
+          "fov": 38
+        }
       ]
     },
     {
@@ -34,7 +58,11 @@
       "to": 8.2,
       "soft": true,
       "views": [
-        { "eye": [2.2, 0.5, 1.9], "look": [0.42, 1.0, 6.6], "fov": 50 },
+        {
+          "eye": [2.2, 0.5, 1.9],
+          "look": [0.42, 1.0, 6.6],
+          "fov": 50
+        },
         {
           "eye": [1.8, 0.75, 2.5],
           "look": [0, 1.5, 9.200000000000001],
@@ -52,7 +80,11 @@
           "look": [-0.1, 1.75, 10.7],
           "fov": 56
         },
-        { "eye": [1.3, 0.55, 6.5], "look": [0, 2.0, 10.7], "fov": 52 }
+        {
+          "eye": [1.3, 0.55, 6.5],
+          "look": [0, 2.0, 10.7],
+          "fov": 52
+        }
       ]
     },
     {
@@ -60,51 +92,70 @@
       "to": 12.100000000000001,
       "home": true,
       "views": [
-        { "eye": [-1.5, 2.35, 14.0], "look": [0, 1.5, 5], "fov": 58 },
-        { "eye": [-1.1, 2.1, 13.3], "look": [0, 1.5, 5], "fov": 58 }
+        {
+          "eye": [-1.5, 2.35, 14.0],
+          "look": [0, 1.5, 5],
+          "fov": 58
+        },
+        {
+          "eye": [-1.1, 2.1, 13.3],
+          "look": [0, 1.5, 5],
+          "fov": 58
+        }
       ]
     }
   ],
   "cues": [
-    { "at": 0, "do": "flash", "until": 0.35, "size": 0.5 },
+    {
+      "at": 0,
+      "do": "flash",
+      "until": 0.35,
+      "size": 0.5
+    },
     {
       "at": 0,
       "do": "sound",
-      "id": "minecraft:entity.ender_dragon.hurt",
-      "size": 1.8,
-      "pitch": 0.6
+      "id": "fallencrowns:mob.dragon.death",
+      "size": 2,
+      "pitch": 0.8
     },
     {
-      "at": 0.2,
-      "do": "sound",
-      "id": "minecraft:entity.ender_dragon.growl",
-      "size": 2.0,
-      "pitch": 0.5
+      "at": 0,
+      "do": "shake",
+      "size": 1.0,
+      "until": 0.6
     },
-    { "at": 0, "do": "shake", "size": 1.0, "until": 0.6 },
     {
       "at": 0.4,
       "do": "sound",
-      "id": "minecraft:entity.ender_dragon.flap",
-      "size": 1.6,
-      "pitch": 0.5
+      "id": "fallencrowns:mount.flap",
+      "size": 2,
+      "pitch": 0.75
     },
     {
       "at": 1.3,
       "do": "sound",
-      "id": "minecraft:entity.iron_golem.step",
-      "size": 1.8,
-      "pitch": 0.5
+      "id": "fallencrowns:mob.step_heavy",
+      "size": 1.6,
+      "pitch": 0.8
     },
-    { "at": 1.3, "do": "shake", "size": 0.6, "until": 1.7 },
+    {
+      "at": 1.3,
+      "do": "shake",
+      "size": 0.6,
+      "until": 1.7
+    },
     {
       "at": 2.55,
       "do": "sound",
-      "id": "minecraft:entity.generic.explode",
-      "size": 1.6,
-      "pitch": 0.5
+      "id": "fallencrowns:boss.fall"
     },
-    { "at": 2.5, "do": "shake", "size": 1.7, "until": 3.3 },
+    {
+      "at": 2.5,
+      "do": "shake",
+      "size": 1.7,
+      "until": 3.3
+    },
     {
       "at": 2.5,
       "do": "particles",
@@ -157,16 +208,16 @@
     {
       "at": 3.3,
       "do": "sound",
-      "id": "minecraft:entity.ravager.ambient",
-      "size": 1.6,
-      "pitch": 0.4
+      "id": "fallencrowns:mob.dragon.ambient",
+      "size": 1.4,
+      "pitch": 0.65
     },
     {
       "at": 4.3,
       "do": "sound",
-      "id": "minecraft:block.fire.extinguish",
-      "size": 1.6,
-      "pitch": 0.5
+      "id": "fallencrowns:mob.fire.death",
+      "size": 1.2,
+      "pitch": 0.8
     },
     {
       "at": 4.3,
@@ -179,7 +230,10 @@
       "until": 5.2,
       "to": [0, 0.03, 0]
     },
-    { "at": 5.2, "do": "vanish" },
+    {
+      "at": 5.2,
+      "do": "vanish"
+    },
     {
       "at": 5.2,
       "do": "particles",
@@ -221,16 +275,9 @@
     {
       "at": 5.2,
       "do": "sound",
-      "id": "minecraft:block.beacon.deactivate",
-      "size": 1.4,
-      "pitch": 0.6
-    },
-    {
-      "at": 5.2,
-      "do": "sound",
-      "id": "minecraft:entity.generic.extinguish_fire",
-      "size": 1.4,
-      "pitch": 0.6
+      "id": "fallencrowns:world.grave",
+      "size": 1.3,
+      "pitch": 0.8
     },
     {
       "at": 5.2,
@@ -245,38 +292,22 @@
     {
       "at": 6.3,
       "do": "spell",
-      "id": "magic_circle",
+      "id": "magic_circle.ember",
       "until": 11.0,
       "pos": [0, 0.04, 8.4],
       "size": 0.8
     },
     {
-      "at": 5.4,
-      "do": "sound",
-      "id": "minecraft:block.beacon.activate",
-      "size": 1.2,
-      "pitch": 1.2
-    },
-    {
       "at": 6.4,
       "do": "sound",
-      "id": "minecraft:block.beacon.power_select",
-      "size": 1.2,
-      "pitch": 1.0
-    },
-    {
-      "at": 7.6,
-      "do": "sound",
-      "id": "minecraft:ui.toast.challenge_complete",
-      "size": 0.8,
-      "pitch": 1.0
+      "id": "fallencrowns:world.light",
+      "size": 1.2
     },
     {
       "at": 7.95,
       "do": "sound",
-      "id": "minecraft:item.armor.equip_netherite",
-      "size": 1.2,
-      "pitch": 1.0
+      "id": "fallencrowns:item.crown",
+      "size": 1.2
     },
     {
       "at": 5.4,
@@ -300,7 +331,16 @@
       "until": 9.6,
       "to": [0, 0.04, 0]
     },
-    { "at": 7.35, "do": "player", "id": "victory_raise", "until": 10.75 },
-    { "at": 7.8, "do": "title", "until": 10.4 }
+    {
+      "at": 7.35,
+      "do": "player",
+      "id": "victory_raise",
+      "until": 10.75
+    },
+    {
+      "at": 7.8,
+      "do": "title",
+      "until": 10.4
+    }
   ]
 }

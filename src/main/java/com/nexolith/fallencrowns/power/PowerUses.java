@@ -8,13 +8,13 @@ import com.nexolith.fallencrowns.magic.Spell;
 import com.nexolith.fallencrowns.magic.SpellEntity;
 import com.nexolith.fallencrowns.net.ModNetwork;
 import com.nexolith.fallencrowns.particle.ModParticles;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -94,7 +94,7 @@ final class PowerUses {
     player.hurtMarked = true;
     LANDINGS.put(player, new Landing(power, player.tickCount + 80));
     ModNetwork.animate(player, animation, 16, false);
-    play(player, SoundEvents.RAVAGER_STEP, 0.6F);
+    play(player, ModSounds.SWING_HEAVY.get(), 0.8F);
     return true;
   }
 
@@ -103,9 +103,9 @@ final class PowerUses {
     Realm realm = power.realm();
     ModNetwork.animate(player, "power_ground_slam_land", 22, false);
     SpellEntity.show(Spell.SHOCKWAVE, realm, player, player.position());
-    play(player, SoundEvents.GENERIC_EXPLODE.value(), 0.8F);
+    play(player, ModSounds.SLAM.get(), 1.1F);
     if (power == Power.STORM_DIVE) {
-      play(player, SoundEvents.LIGHTNING_BOLT_THUNDER, 1.2F);
+      play(player, ModSounds.hit(Realm.STORM), 1);
     }
     for (LivingEntity target : around(player, 5.5)) {
       hurt(player, target, 14, 1.2F);
@@ -143,7 +143,7 @@ final class PowerUses {
         0.02
       );
     }
-    play(player, SoundEvents.BLAZE_SHOOT, 0.7F);
+    play(player, ModSounds.cast(Realm.EMBER), 0.8F);
     for (LivingEntity target : around(player, 8)) {
       Vec3 way = target
         .getEyePosition()
@@ -172,7 +172,7 @@ final class PowerUses {
   }
 
   private static void howl(ServerPlayer player) {
-    play(player, SoundEvents.WOLF_HOWL, 0.6F);
+    play(player, ModSounds.HOWL.get(), 0.8F);
     SpellEntity.place(
       player.level(),
       Spell.FROST_NOVA,
@@ -257,7 +257,7 @@ final class PowerUses {
     );
     player.teleportTo(best.x, best.y, best.z);
     player.resetFallDistance();
-    play(player, SoundEvents.ENDERMAN_TELEPORT, 0.8F);
+    play(player, ModSounds.cast(Realm.VOID), 1.1F);
     return true;
   }
 

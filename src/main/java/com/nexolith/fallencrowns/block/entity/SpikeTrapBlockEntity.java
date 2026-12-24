@@ -1,5 +1,6 @@
 package com.nexolith.fallencrowns.block.entity;
 
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -53,13 +54,13 @@ public class SpikeTrapBlockEntity
     }
     trap.time++;
     if (trap.time == STAB_TICK) {
-      trap.play(level, pos, SoundEvents.IRON_TRAPDOOR_OPEN);
+      trap.play(level, pos, ModSounds.SPIKES_OUT.get());
       for (LivingEntity victim : trap.victims(level, pos)) {
         victim.hurt(level.damageSources().generic(), DAMAGE);
       }
     } else if (trap.time == RETRACT_TICK) {
       trap.triggerAnim("main", "retract");
-      trap.play(level, pos, SoundEvents.IRON_TRAPDOOR_CLOSE);
+      trap.play(level, pos, ModSounds.SPIKES_IN.get());
     } else if (trap.time >= REST_TICK) {
       trap.time = 0;
     }

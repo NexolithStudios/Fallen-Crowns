@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["SCS", "SSS", "SSS"],
+  "key": {
+    "S": {
+      "tag": "fallencrowns:dragon_scales"
+    },
+    "C": {
+      "item": "fallencrowns:wayfarer_cloak"
+    }
+  },
+  "result": {
+    "id": "fallencrowns:dragonscale_cloak",
+    "count": 1
+  }
+}

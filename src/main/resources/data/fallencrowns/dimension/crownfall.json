@@ -1,0 +1,13 @@
+{
+  "type": "fallencrowns:crownfall",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "fallencrowns:crownfall",
+      "lakes": false,
+      "features": false,
+      "layers": [],
+      "structure_overrides": ["fallencrowns:last_crown"]
+    }
+  }
+}

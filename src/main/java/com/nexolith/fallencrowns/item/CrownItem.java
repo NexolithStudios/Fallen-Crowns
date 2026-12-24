@@ -4,13 +4,13 @@ import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.power.Power;
 import com.nexolith.fallencrowns.power.Powers;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -85,7 +85,7 @@ public class CrownItem extends Item implements Equipable {
 
   @Override
   public Holder<SoundEvent> getEquipSound() {
-    return SoundEvents.ARMOR_EQUIP_GOLD;
+    return ModSounds.CROWN;
   }
 
   @Override

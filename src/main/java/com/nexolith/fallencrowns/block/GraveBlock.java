@@ -1,11 +1,11 @@
 package com.nexolith.fallencrowns.block;
 
 import com.nexolith.fallencrowns.block.entity.GraveBlockEntity;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -53,14 +53,7 @@ public class GraveBlock extends RealmBlock {
     }
     grave.empty(server);
     level.removeBlock(pos, false);
-    level.playSound(
-      null,
-      pos,
-      SoundEvents.SOUL_ESCAPE.value(),
-      SoundSource.BLOCKS,
-      1,
-      1
-    );
+    level.playSound(null, pos, ModSounds.GRAVE.get(), SoundSource.BLOCKS, 1, 1);
     return InteractionResult.CONSUME;
   }
 

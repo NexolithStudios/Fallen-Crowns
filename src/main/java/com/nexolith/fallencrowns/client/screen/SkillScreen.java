@@ -8,6 +8,7 @@ import com.nexolith.fallencrowns.skill.Hero;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.Path;
 import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -463,7 +464,7 @@ public class SkillScreen extends Screen {
     if (skill != null) {
       if (hero().canLearn(skill)) {
         PacketDistributor.sendToServer(new SkillPayload(skill.ordinal()));
-        play(SoundEvents.AMETHYST_BLOCK_CHIME, 1.3F);
+        play(ModSounds.SKILL.get(), 1);
       }
       return true;
     }

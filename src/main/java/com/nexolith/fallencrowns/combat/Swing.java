@@ -10,14 +10,15 @@ import com.nexolith.fallencrowns.magic.Spell;
 import com.nexolith.fallencrowns.magic.SpellEntity;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
@@ -141,10 +142,10 @@ public final class Swing {
       .playSound(
         null,
         player.blockPosition(),
-        SoundEvents.PLAYER_ATTACK_SWEEP,
+        move.isHeavy() ? ModSounds.SWING_HEAVY.get() : ModSounds.SWING.get(),
         SoundSource.PLAYERS,
-        1.0F,
-        0.7F
+        1,
+        Mth.randomBetween(player.getRandom(), 0.95F, 1.05F)
       );
     if (move.arc >= 100) player.sweepAttack();
     if (first) heavyEffects(player, move);
@@ -213,6 +214,15 @@ public final class Swing {
         : strike(player, target, move);
     if (!landed) return;
 
+    target.playSound(
+      move == Move.SHIELD_BASH
+        ? ModSounds.BLOCK.get()
+        : move.isHeavy()
+          ? ModSounds.HIT_HEAVY.get()
+          : ModSounds.HIT.get(),
+      0.9F,
+      Mth.randomBetween(target.getRandom(), 0.93F, 1.07F)
+    );
     Stagger.hit(target, move.poise * poise(player, move));
     if (move == Move.HAMMER_SLAM) {
       target.push(0, 0.45, 0);

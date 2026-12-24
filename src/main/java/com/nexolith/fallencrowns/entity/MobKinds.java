@@ -5,6 +5,7 @@ import com.nexolith.fallencrowns.effect.ModEffects;
 import com.nexolith.fallencrowns.entity.MobKind.Movement;
 import com.nexolith.fallencrowns.entity.MobKind.Rank;
 import com.nexolith.fallencrowns.magic.Spell;
+import com.nexolith.fallencrowns.sound.Voice;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -13,13 +14,25 @@ import java.util.Map;
 import net.minecraft.world.effect.MobEffects;
 
 /**
- * All 44 creatures. First line: size, health, damage, speed, armor.
+ * All 45 creatures. First line: size, health, damage, speed, armor.
  * Attacks: animation, length, distance from and to, how often, cooldown,
  * then what happens on which tick.
  */
 public final class MobKinds {
 
   private static final Map<String, MobKind> ALL = new LinkedHashMap<>();
+
+  /** The First King calls a realm whenever it is time, not by chance. */
+  static final Attack CALL_REALM = new Attack(
+    "call_realm",
+    52,
+    0,
+    0,
+    0,
+    0,
+    false,
+    List.of(new Attack.Step(34, 34, 1, mob -> ((FirstKing) mob).call()))
+  );
 
   /** What each boss plays when it gets angry at half health. */
   static final Map<String, Attack> ENRAGE = new HashMap<>();
@@ -107,6 +120,7 @@ public final class MobKinds {
       .attack("attack_claw", 16, 0, 2.92, 10, 0).hit(7, 2.62, 130, 1)
       .attack("cast_fireball", 24, 3, 16, 10, 30).shoot(14, Spell.EMBER_BOLT, 1, 0, 1);
     add("cinder_hound", Realm.EMBER, Rank.MOB, Movement.WALK, 0.9F, 1.7F, 27, 5.2, 0.34, 3)
+      .sounds(Voice.BEAST)
       .moves("walk", 1.06, "run", 3.02)
       .lasts(40, 30)
       .attack("attack_bite", 18, 0, 3.02, 10, 0).hit(8, 2.73, 70, 1.15F)
@@ -130,6 +144,7 @@ public final class MobKinds {
       .attack("attack_ember_toss", 30, 4, 20, 8, 70).shoot(16, Spell.EMBER_BOLT, 5, 12, 0.7F)
       .enrages();
     add("ashen_dragon", Realm.EMBER, Rank.BOSS, Movement.WALK, 3.2F, 4.2F, 506, 11.9, 0.27, 10)
+      .sounds(Voice.DRAGON)
       .moves("walk", 1.02, "", 1)
       .lasts(84, 40)
       .sleeps("sleep", "entrance", 188)
@@ -153,6 +168,7 @@ public final class MobKinds {
       .attack("attack_bite", 20, 0, 3.09, 10, 0).hit(12, 2.79, 70, 1.15F)
       .attack("lure_flash", 36, 0, 8, 5, 200).curse(18, MobEffects.BLINDNESS, 7, 3);
     add("reef_crab", Realm.TIDE, Rank.MOB, Movement.WALK, 1.9F, 1.3F, 68, 7.4, 0.2, 4)
+      .sounds(Voice.INSECT)
       .moves("walk", 1.6, "", 1)
       .lasts(36, 30)
       .attack("attack_snap", 20, 0, 3.25, 10, 0).hit(10, 2.95, 70, 1.15F)
@@ -167,6 +183,7 @@ public final class MobKinds {
       .attack("attack_tidal_stomp", 36, 0, 14, 6, 140).slam(19, 4, 1.2F).cast(20, Spell.TIDAL_WAVE, 1, 0.9F)
       .enrages();
     add("drowned_queen", Realm.TIDE, Rank.BOSS, Movement.WALK, 2, 3.9F, 530, 12.7, 0.27, 11)
+      .sounds(Voice.WRAITH)
       .moves("move", 1.6, "", 1)
       .lasts(84, 48)
       .sleeps("idle", "entrance", 176)
@@ -178,6 +195,7 @@ public final class MobKinds {
       .attack("cast_maelstrom", 68, 0, 14, 5, 260).pull(18, 56, 13, 0.13).slam(58, 5, 1.8F)
       .enrages();
     add("frost_raider", Realm.FROST, Rank.MOB, Movement.WALK, 0.7F, 2.35F, 46, 7.6, 0.25, 5)
+      .sounds(Voice.UNDEAD)
       .moves("walk", 1.01, "run", 2.62)
       .lasts(44, 30)
       .also("spawn")
@@ -185,6 +203,7 @@ public final class MobKinds {
       .attack("attack_overhead", 25, 0, 3.24, 10, 0).hit(12, 2.94, 80, 1.4F)
       .attack("attack_frenzy", 32, 0, 3.24, 10, 0).hit(8, 2.94, 170, 0.7F).hit(20, 2.94, 170, 0.7F);
     add("rimefang", Realm.FROST, Rank.MOB, Movement.WALK, 0.9F, 1.7F, 37, 7.2, 0.34, 5)
+      .sounds(Voice.BEAST)
       .moves("walk", 1.01, "run", 3.01)
       .lasts(40, 30)
       .attack("attack_bite", 18, 0, 3.02, 10, 0).hit(8, 2.73, 70, 1.15F)
@@ -199,6 +218,7 @@ public final class MobKinds {
       .attack("cast_frost", 28, 3, 16, 9, 50).shoot(16, Spell.ICE_LANCE, 1, 0, 1)
       .attack("attack_dash", 24, 3, 9, 7, 80).dash(6, 13, 0.7).hit(12, 2.6, 120, 1.1F);
     add("rime_colossus", Realm.FROST, Rank.MINI_BOSS, Movement.WALK, 1.75F, 3.6F, 384, 13, 0.21, 8)
+      .sounds(Voice.BEAST)
       .moves("walk", 0.56, "", 1)
       .lasts(76, 52)
       .also("spawn")
@@ -208,6 +228,7 @@ public final class MobKinds {
       .attack("attack_shard_volley", 44, 4, 20, 8, 90).shoot(20, Spell.ICE_LANCE, 5, 11, 0.7F)
       .enrages();
     add("winter_king", Realm.FROST, Rank.BOSS, Movement.WALK, 2.2F, 5, 620, 14.1, 0.27, 12)
+      .sounds(Voice.UNDEAD)
       .moves("walk", 1.19, "", 1)
       .lasts(88, 56)
       .sleeps("frozen", "entrance", 172)
@@ -227,6 +248,7 @@ public final class MobKinds {
       .attack("attack_stab", 16, 0, 2.88, 10, 0).hit(7, 2.58, 70, 1.15F)
       .attack("attack_leap", 20, 4, 12, 7, 80).leap(6, 14).hit(14, 2.58, 130, 1.4F);
     add("thornback", Realm.BRIAR, Rank.MOB, Movement.WALK, 1, 1.55F, 78, 9.4, 0.26, 6)
+      .sounds(Voice.BEAST)
       .moves("walk", 0.73, "", 1)
       .lasts(40, 30)
       .attack("attack_gore", 20, 0, 3, 10, 0).hit(9, 2.7, 70, 1.15F)
@@ -266,10 +288,12 @@ public final class MobKinds {
       .attack("attack_backslash", 22, 0, 3.15, 10, 0).hit(9, 2.85, 130, 1)
       .attack("attack_overhead", 25, 0, 3.15, 10, 0).hit(12, 2.85, 80, 1.4F);
     add("dune_scarab", Realm.SUN, Rank.MOB, Movement.WALK, 1.8F, 0.95F, 70, 9.4, 0.25, 6)
+      .sounds(Voice.INSECT)
       .moves("walk", 1.6, "", 1)
       .lasts(34, 30)
       .attack("attack_horn", 20, 0, 3.05, 10, 0).hit(10, 2.75, 70, 1.15F);
     add("sand_wraith", Realm.SUN, Rank.MOB, Movement.WALK, 0.95F, 2.4F, 49, 9.4, 0.29, 6)
+      .sounds(Voice.WRAITH)
       .moves("move", 1.6, "", 1)
       .lasts(36, 30)
       .attack("attack_slash", 19, 0, 3.36, 10, 0).hit(8, 3.06, 130, 1)
@@ -305,6 +329,7 @@ public final class MobKinds {
       .attack("attack_dive", 26, 3, 12, 9, 60).dash(8, 16, 0.75).hit(16, 2.6, 160, 1.4F)
       .attack("screech", 32, 0, 8, 4, 200).curse(14, MobEffects.WEAKNESS, 8, 5);
     add("storm_gargoyle", Realm.STORM, Rank.MOB, Movement.WALK, 1.1F, 1.95F, 90, 11.3, 0.24, 7)
+      .sounds(Voice.BEAST)
       .moves("walk", 0.77, "", 1)
       .lasts(40, 30)
       .sleeps("perched", "awaken", 38)
@@ -317,6 +342,7 @@ public final class MobKinds {
       .attack("attack_zap", 26, 0, 16, 10, 40).shoot(14, Spell.LIGHTNING_SPEAR, 1, 0, 1)
       .attack("attack_burst", 36, 0, 4, 8, 90).slam(20, 3.4, 1.3F);
     add("storm_valkyrie", Realm.STORM, Rank.MINI_BOSS, Movement.WALK, 0.95F, 2.9F, 410, 15.4, 0.31, 11)
+      .sounds(Voice.UNDEAD)
       .moves("walk", 1.22, "", 1)
       .lasts(72, 44)
       .attack("attack_lance", 23, 0, 3.58, 10, 0).hit(10, 3.29, 70, 1.15F)
@@ -326,6 +352,7 @@ public final class MobKinds {
       .attack("call_lightning", 44, 3, 20, 6, 160).cast(32, Spell.THUNDER_STRIKE, 4, 1)
       .enrages();
     add("storm_gryphon", Realm.STORM, Rank.BOSS, Movement.WALK, 2.4F, 3.5F, 890, 18.3, 0.27, 15)
+      .sounds(Voice.GRYPHON)
       .moves("walk", 1.63, "run", 5.32)
       .lasts(56, 38)
       .sleeps("idle", "entrance", 192)
@@ -380,6 +407,22 @@ public final class MobKinds {
       .attack("attack_hand_slam", 44, 0, 18, 6, 180).slam(21, 4.6, 1.4F).cast(22, Spell.VOID_HAND, 2, 0.6F).whenEnraged()
       .enrages();
 
+    add("first_king", Realm.VOID, Rank.BOSS, Movement.WALK, 1.9F, 4.9F, 1600, 23, 0.29, 18)
+      .sounds(Voice.UNDEAD)
+      .moves("walk", 1.71, "", 1)
+      .lasts(120, 60)
+      .sleeps("throne", "entrance", 188)
+      .also("call_realm")
+      .attack("attack_cleave", 32, 0, 5, 10, 0).hit(16, 4.9, 140, 1)
+      .attack("attack_backcleave", 30, 0, 5, 10, 0).hit(13, 4.9, 140, 1)
+      .attack("attack_impale", 32, 0, 5.4, 9, 0).hit(15, 5.4, 60, 1.2F)
+      .attack("attack_judgement", 42, 0, 16, 8, 70).slam(22, 4.4, 1.5F).shoot(23, Spell.BLADE_WAVE, 3, 26, 0.8F)
+      .attack("attack_whirl", 44, 0, 5, 8, 90).hit(18, 5.2, 360, 0.9F).hit(24, 5.2, 360, 0.9F)
+      .attack("attack_kings_fall", 54, 6, 26, 9, 100).leap(11, 28).slam(28, 5.4, 1.8F)
+      .attack("cast_crownfire", 48, 5, 40, 8, 110).king(26, FirstKing::crownfire)
+      .attack("summon_echoes", 56, 0, 40, 5, 600).king(32, king -> king.echoes(3)).whenEnraged()
+      .enrages();
+
     enrage("horn_knight", "horn_blow", 60, 23);
     enrage("fallen_king", "phase_two", 60, 14);
     enrage("forgemaster", "roar", 44, 14);
@@ -396,6 +439,7 @@ public final class MobKinds {
     enrage("storm_gryphon", "roar", 56, 20);
     enrage("crown_devourer", "roar", 48, 16);
     enrage("hollow_sovereign", "phase_two", 68, 14);
+    enrage("first_king", "phase_two", 64, 14);
   }
 
   public static MobKind get(String id) {

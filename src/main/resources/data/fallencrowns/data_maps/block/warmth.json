@@ -1,0 +1,29 @@
+{
+  "values": {
+    "minecraft:fire": 6,
+    "minecraft:soul_fire": 5,
+    "minecraft:campfire": 8,
+    "minecraft:soul_campfire": 6,
+    "minecraft:lava": 8,
+    "minecraft:lava_cauldron": 6,
+    "minecraft:magma_block": 3,
+    "minecraft:furnace": 4,
+    "minecraft:smoker": 4,
+    "minecraft:blast_furnace": 4,
+    "minecraft:torch": 0.6,
+    "minecraft:wall_torch": 0.6,
+    "minecraft:lantern": 0.5,
+    "minecraft:jack_o_lantern": 0.5,
+    "fallencrowns:expedition_campfire": 8,
+    "fallencrowns:beacon_brazier": 6,
+    "fallencrowns:royal_forge": 5,
+    "fallencrowns:wall_sconce": 1,
+    "fallencrowns:chandelier": 1,
+    "fallencrowns:candle_cluster": 0.5,
+    "minecraft:ice": -0.5,
+    "minecraft:packed_ice": -1,
+    "minecraft:blue_ice": -2,
+    "minecraft:powder_snow": -3,
+    "fallencrowns:frost_crystal": -1
+  }
+}

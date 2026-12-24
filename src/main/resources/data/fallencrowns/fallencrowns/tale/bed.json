@@ -1,0 +1,23 @@
+{
+  "after": "fallencrowns:road",
+  "giver": "innkeeper",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "deed",
+      "what": "rest",
+      "at": "fallencrowns:crownrest"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:hunters_stew",
+      "count": 2
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 4
+    }
+  ],
+  "xp": 40
+}

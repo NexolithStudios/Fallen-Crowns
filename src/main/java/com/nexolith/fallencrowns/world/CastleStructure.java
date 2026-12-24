@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -35,6 +36,8 @@ public class CastleStructure extends Structure {
 
   private static final int SPOTS = 9;
   private static final int SKY = 256;
+  private static final int STEP_ASIDE = 24;
+  private static final int STEPS_ASIDE = 16;
 
   public static final MapCodec<CastleStructure> CODEC =
     RecordCodecBuilder.mapCodec(instance ->
@@ -64,6 +67,12 @@ public class CastleStructure extends Structure {
           ),
           Codec.INT.optionalFieldOf("foundation_depth", 64).forGetter(
             castle -> castle.foundationDepth
+          ),
+          Codec.BOOL.optionalFieldOf("turns", true).forGetter(
+            castle -> castle.turns
+          ),
+          ResourceLocation.CODEC.optionalFieldOf("beside").forGetter(
+            castle -> castle.beside
           )
         )
         .apply(instance, CastleStructure::new)
@@ -77,6 +86,8 @@ public class CastleStructure extends Structure {
   private final int cellar; // how many layers lie under the ground
   private final BlockState foundation;
   private final int foundationDepth;
+  private final boolean turns; // or it always faces the same way
+  private final Optional<ResourceLocation> beside; // only next to this one
 
   public CastleStructure(
     StructureSettings settings,
@@ -87,7 +98,9 @@ public class CastleStructure extends Structure {
     int level,
     int cellar,
     BlockState foundation,
-    int foundationDepth
+    int foundationDepth,
+    boolean turns,
+    Optional<ResourceLocation> beside
   ) {
     super(settings);
     this.pool = pool;
@@ -98,20 +111,49 @@ public class CastleStructure extends Structure {
     this.cellar = cellar;
     this.foundation = foundation;
     this.foundationDepth = foundationDepth;
+    this.turns = turns;
+    this.beside = beside;
   }
 
   @Override
   protected Optional<GenerationStub> findGenerationPoint(
     GenerationContext context
   ) {
-    BlockPos middle = context.chunkPos().getMiddleBlockPosition(0);
-    if (!isRightBiome(context, middle)) return Optional.empty();
-
-    StructureTemplateManager templates = context.structureTemplateManager();
     StructurePoolElement castle = pool
       .value()
       .getRandomTemplate(context.random());
-    Rotation rotation = Rotation.getRandom(context.random());
+    Rotation rotation = turns
+      ? Rotation.getRandom(context.random())
+      : Rotation.NONE;
+    BlockPos middle = context.chunkPos().getMiddleBlockPosition(0);
+    if (beside.isEmpty()) return build(context, castle, rotation, middle);
+
+    // There is only one spot for it, so it is worth looking around a bit.
+    if (!Sites.isBeside(context, beside.get())) return Optional.empty();
+    for (int i = 0; i <= STEPS_ASIDE; i++) {
+      // The middle first, then a circle around it, then a wider one.
+      int far = STEP_ASIDE * ((i + 7) / 8);
+      double turn = (i * Math.PI) / 4;
+      BlockPos at = middle.offset(
+        (int) (Math.cos(turn) * far),
+        0,
+        (int) (Math.sin(turn) * far)
+      );
+      Optional<GenerationStub> found = build(context, castle, rotation, at);
+      if (found.isPresent()) return found;
+    }
+    return Optional.empty();
+  }
+
+  private Optional<GenerationStub> build(
+    GenerationContext context,
+    StructurePoolElement castle,
+    Rotation rotation,
+    BlockPos middle
+  ) {
+    if (!isRightBiome(context, middle)) return Optional.empty();
+
+    StructureTemplateManager templates = context.structureTemplateManager();
 
     int y = height;
     if (ground.isPresent()) {

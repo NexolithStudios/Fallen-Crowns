@@ -1,0 +1,53 @@
+{
+  "after": "fallencrowns:road",
+  "level": 3,
+  "giver": "captain",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:bandit_camp"
+    },
+    {
+      "goal": "slay",
+      "what": "#fallencrowns:bandits",
+      "count": 8
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:bandit_chief",
+      "at": "fallencrowns:bandit_fort"
+    },
+    {
+      "goal": "talk",
+      "who": "captain",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:kingsteel_sword",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "might": 5,
+            "precision": 3,
+            "slaying": 6
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.roadwarden\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.roadwarden.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 20
+    }
+  ],
+  "xp": 250
+}

@@ -1,0 +1,37 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:sun_oasis",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "fallencrowns:beside",
+    "sites": "fallencrowns:realms",
+    "min": 7,
+    "max": 11,
+    "salt": 71040251,
+    "away_from": [
+      {
+        "set": "fallencrowns:realms",
+        "chunks": 5
+      },
+      {
+        "set": "fallencrowns:places",
+        "chunks": 4
+      },
+      {
+        "set": "fallencrowns:dragon_nests",
+        "chunks": 5
+      },
+      {
+        "set": "minecraft:villages",
+        "chunks": 6
+      },
+      {
+        "set": "fallencrowns:companions",
+        "chunks": 5
+      }
+    ]
+  }
+}

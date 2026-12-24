@@ -1,0 +1,8 @@
+{
+  "parent": "fallencrowns:block/dragon_egg",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "fallencrowns:block/royal_dragon_egg_2",
+    "particle": "fallencrowns:block/royal_dragon_egg_2"
+  }
+}

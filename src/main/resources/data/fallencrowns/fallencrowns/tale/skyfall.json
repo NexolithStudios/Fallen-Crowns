@@ -1,0 +1,44 @@
+{
+  "after": "fallencrowns:frost",
+  "level": 25,
+  "giver": "captain",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "deed",
+      "what": "dragon_slain"
+    },
+    {
+      "goal": "talk",
+      "who": "captain",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:stormsteel_greatsword",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "legendary",
+          "bonuses": {
+            "might": 9,
+            "cruelty": 22,
+            "precision": 6,
+            "slaying": 13
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.skyfall\", \"color\": \"#FFB43C\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.skyfall.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 60
+    }
+  ],
+  "xp": 1800
+}

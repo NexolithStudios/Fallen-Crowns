@@ -2,8 +2,8 @@ package com.nexolith.fallencrowns.client;
 
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.client.screen.PowerScreen;
-import com.nexolith.fallencrowns.client.screen.QuestScreen;
 import com.nexolith.fallencrowns.client.screen.SkillScreen;
+import com.nexolith.fallencrowns.client.screen.journal.JournalScreen;
 import com.nexolith.fallencrowns.net.OpenHeroPayload;
 import com.nexolith.fallencrowns.net.PowerPayload;
 import java.util.List;
@@ -46,6 +46,7 @@ public final class Keys {
     event.register(HERO);
     event.register(POWER_SCREEN);
     event.register(QUEST_LOG);
+    MountClient.registerKeys(event);
   }
 
   @SubscribeEvent
@@ -64,7 +65,7 @@ public final class Keys {
     }
     while (SKILLS.consumeClick()) mc.setScreen(new SkillScreen());
     while (POWER_SCREEN.consumeClick()) mc.setScreen(new PowerScreen());
-    while (QUEST_LOG.consumeClick()) mc.setScreen(new QuestScreen());
+    while (QUEST_LOG.consumeClick()) mc.setScreen(new JournalScreen());
   }
 
   private Keys() {}

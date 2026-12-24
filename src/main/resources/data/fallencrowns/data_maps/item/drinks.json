@@ -1,0 +1,116 @@
+{
+  "values": {
+    "minecraft:potion": {
+      "water": 5,
+      "warmth": -0.5,
+      "raw": true
+    },
+    "minecraft:milk_bucket": {
+      "water": 6,
+      "warmth": -1
+    },
+    "minecraft:honey_bottle": {
+      "water": 3
+    },
+    "minecraft:melon_slice": {
+      "water": 2,
+      "warmth": -0.5,
+      "refreshed": 20
+    },
+    "minecraft:sweet_berries": {
+      "water": 1
+    },
+    "minecraft:glow_berries": {
+      "water": 1
+    },
+    "minecraft:apple": {
+      "water": 1
+    },
+    "minecraft:golden_apple": {
+      "water": 2
+    },
+    "minecraft:enchanted_golden_apple": {
+      "water": 4
+    },
+    "minecraft:mushroom_stew": {
+      "water": 3,
+      "warmth": 1,
+      "warmed": 90
+    },
+    "minecraft:beetroot_soup": {
+      "water": 4,
+      "warmth": 1,
+      "warmed": 90
+    },
+    "minecraft:rabbit_stew": {
+      "water": 3,
+      "warmth": 1.5,
+      "warmed": 150
+    },
+    "minecraft:suspicious_stew": {
+      "water": 3,
+      "warmth": 1,
+      "warmed": 60
+    },
+    "minecraft:baked_potato": {
+      "warmth": 1,
+      "warmed": 30
+    },
+    "fallencrowns:hunters_stew": {
+      "water": 4,
+      "warmth": 2,
+      "warmed": 240
+    },
+    "fallencrowns:kings_roast": {
+      "water": 1,
+      "warmth": 1.5,
+      "warmed": 180
+    },
+    "fallencrowns:ember_chili": {
+      "water": 2,
+      "warmth": 3,
+      "warmed": 360
+    },
+    "fallencrowns:tide_chowder": {
+      "water": 5,
+      "warmth": 2,
+      "warmed": 180
+    },
+    "fallencrowns:frostberry_pie": {
+      "water": 2,
+      "warmth": -2,
+      "refreshed": 360
+    },
+    "fallencrowns:forest_skewer": {
+      "warmth": 1,
+      "warmed": 60
+    },
+    "fallencrowns:spiced_tea": {
+      "water": 8,
+      "warmth": 2.5,
+      "warmed": 300
+    },
+    "fallencrowns:golden_tart": {
+      "water": 1
+    },
+    "fallencrowns:healing_flask": {
+      "water": 4
+    },
+    "fallencrowns:stamina_tonic": {
+      "water": 5,
+      "warmth": -1,
+      "refreshed": 120
+    },
+    "fallencrowns:warding_potion": {
+      "water": 4
+    },
+    "fallencrowns:purifying_draught": {
+      "water": 8,
+      "warmth": -1
+    },
+    "fallencrowns:berserkers_brew": {
+      "water": 3,
+      "warmth": 2
+    }
+  }
+}

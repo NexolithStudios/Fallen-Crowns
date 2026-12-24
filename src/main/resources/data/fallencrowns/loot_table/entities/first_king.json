@@ -1,0 +1,163 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:eightfold_crown"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:kingmaker"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:crownlight",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 6,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:crown_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 70,
+                "max": 100
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:awakening_dust",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 10,
+                "max": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:crown_shard",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 5,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:sealed_relic",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_sword"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_dagger"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_spear"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_battleaxe"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_warhammer"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_greatsword"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_bow"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_shield"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_staff"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:voidsteel_tome"
+        }
+      ]
+    }
+  ]
+}

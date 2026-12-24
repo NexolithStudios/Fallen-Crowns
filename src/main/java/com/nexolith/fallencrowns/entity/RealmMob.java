@@ -8,8 +8,10 @@ import com.nexolith.fallencrowns.cutscene.Stage;
 import com.nexolith.fallencrowns.effect.ModEffects;
 import com.nexolith.fallencrowns.entity.MobKind.Movement;
 import com.nexolith.fallencrowns.entity.MobKind.Rank;
+import com.nexolith.fallencrowns.particle.ModParticles;
 import com.nexolith.fallencrowns.power.Powers;
 import com.nexolith.fallencrowns.quest.TownGuard;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -84,6 +86,9 @@ public class RealmMob extends Monster implements GeoEntity {
   /** How long one animation takes to blend into the next. */
   private static final int BLEND_TICKS = 4;
 
+  /** Long enough to see where a ghost stands before it strikes. */
+  private static final int ECHO_TICKS = 16;
+
   private static final ResourceLocation TOUGHER = FallenCrowns.id("tougher");
 
   private static final EntityDataAccessor<Boolean> ENRAGED =
@@ -91,6 +96,8 @@ public class RealmMob extends Monster implements GeoEntity {
   private static final EntityDataAccessor<Boolean> DORMANT =
     SynchedEntityData.defineId(RealmMob.class, EntityDataSerializers.BOOLEAN);
   private static final EntityDataAccessor<Boolean> ATTACKING =
+    SynchedEntityData.defineId(RealmMob.class, EntityDataSerializers.BOOLEAN);
+  private static final EntityDataAccessor<Boolean> ECHO =
     SynchedEntityData.defineId(RealmMob.class, EntityDataSerializers.BOOLEAN);
   private static final EntityDataAccessor<Float> POISE_LOST =
     SynchedEntityData.defineId(RealmMob.class, EntityDataSerializers.FLOAT);
@@ -110,6 +117,9 @@ public class RealmMob extends Monster implements GeoEntity {
 
   @Nullable
   private Attack attack;
+
+  @Nullable
+  private Attack memory;
 
   @Nullable
   private Stage stage;
@@ -139,6 +149,8 @@ public class RealmMob extends Monster implements GeoEntity {
             BossEvent.BossBarColor.WHITE,
             BossEvent.BossBarOverlay.PROGRESS
           );
+    // Far away castles are there, but nothing in them moves or checks this.
+    if (bossBar != null) bossBar.setVisible(false);
     xpReward = switch (kind.rank) {
       case MOB -> 5 + kind.realm.tier();
       case MINI_BOSS -> 60 + kind.realm.tier() * 10;
@@ -195,6 +207,11 @@ public class RealmMob extends Monster implements GeoEntity {
     return kind;
   }
 
+  /** Whose magic it uses. */
+  public Realm realm() {
+    return kind.realm;
+  }
+
   @Override
   protected void registerGoals() {
     MobKind kind = kindOf(getType());
@@ -241,6 +258,7 @@ public class RealmMob extends Monster implements GeoEntity {
     builder.define(ENRAGED, false);
     builder.define(DORMANT, false);
     builder.define(ATTACKING, false);
+    builder.define(ECHO, false);
     builder.define(POISE_LOST, 0F);
   }
 
@@ -322,6 +340,10 @@ public class RealmMob extends Monster implements GeoEntity {
     return stage;
   }
 
+  public boolean isActing() {
+    return acting;
+  }
+
   /** Takes its place and stands still until the film is over. */
   public void act(Stage stage) {
     this.stage = stage;
@@ -374,6 +396,72 @@ public class RealmMob extends Monster implements GeoEntity {
     }
   }
 
+  // ---- ghosts ----
+
+  /** A ghost comes back for one single attack. Nobody can hurt it. */
+  public boolean isEcho() {
+    return entityData.get(ECHO);
+  }
+
+  void haunt(String animation, LivingEntity target, double damage) {
+    entityData.set(ECHO, true);
+    memory = kind.attacks
+      .stream()
+      .filter(option -> option.animation().equals(animation))
+      .findFirst()
+      .orElseThrow();
+    getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(damage);
+    setNoAi(true);
+    setInvulnerable(true);
+    setTarget(target);
+    faceTarget(360);
+  }
+
+  private void tickEcho() {
+    if (attack != null) {
+      tickAttack();
+    } else if (memory == null || getTarget() == null) {
+      vanish();
+    } else if (tickCount >= ECHO_TICKS) {
+      Attack once = memory;
+      memory = null;
+      begin(once);
+    }
+  }
+
+  /** Gone in a cloud of light. */
+  void vanish() {
+    if (level() instanceof ServerLevel level) {
+      level.sendParticles(
+        ModParticles.of(kind.realm, "wisp"),
+        getX(),
+        getY(0.5),
+        getZ(),
+        60,
+        getBbWidth() * 0.5,
+        getBbHeight() * 0.3,
+        getBbWidth() * 0.5,
+        0.05
+      );
+    }
+    discard();
+  }
+
+  @Override
+  public boolean shouldBeSaved() {
+    return !isEcho() && super.shouldBeSaved();
+  }
+
+  @Override
+  public boolean isPickable() {
+    return !isEcho() && super.isPickable();
+  }
+
+  @Override
+  public boolean isPushable() {
+    return !isEcho() && super.isPushable();
+  }
+
   // ---- state ----
 
   public boolean isEnraged() {
@@ -405,6 +493,25 @@ public class RealmMob extends Monster implements GeoEntity {
     triggerAnim("main", "stagger");
   }
 
+  // Minecraft allows 1024 health and not more. Whoever should have more takes
+  // less damage instead.
+  private float endurance() {
+    AttributeInstance health = getAttribute(Attributes.MAX_HEALTH);
+    double wanted = health.getBaseValue();
+    for (AttributeModifier modifier : health.getModifiers()) {
+      if (modifier.operation() == Operation.ADD_MULTIPLIED_BASE) {
+        wanted += health.getBaseValue() * modifier.amount();
+      }
+    }
+    return (float) Math.max(1, wanted / getMaxHealth());
+  }
+
+  @Override
+  public boolean hurt(DamageSource source, float amount) {
+    boolean always = source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+    return super.hurt(source, always ? amount : amount / endurance());
+  }
+
   float damage(float power) {
     float base = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * power;
     return isEnraged() ? base * 1.2F : base;
@@ -431,7 +538,7 @@ public class RealmMob extends Monster implements GeoEntity {
       return false;
     }
     if (kind.rank != Rank.MOB || random.nextInt(3) == 0) {
-      kind.realm.strike(target, kind.isBoss() ? 2 : 1);
+      realm().strike(target, kind.isBoss() ? 2 : 1);
     }
     target.knockback(knockback, getX() - target.getX(), getZ() - target.getZ());
     return true;
@@ -484,7 +591,7 @@ public class RealmMob extends Monster implements GeoEntity {
     return true;
   }
 
-  private void begin(Attack next) {
+  void begin(Attack next) {
     attack = next;
     attackTick = -BLEND_TICKS;
     entityData.set(ATTACKING, true);
@@ -534,9 +641,15 @@ public class RealmMob extends Monster implements GeoEntity {
 
     if (bossBar != null) {
       bossBar.setProgress(getHealth() / getMaxHealth());
-      bossBar.setVisible(!isDormant() && !acting && getTarget() != null);
+      bossBar.setVisible(
+        !isDormant() && !acting && !isEcho() && getTarget() != null
+      );
     }
     if (isDeadOrDying() || acting) return;
+    if (isEcho()) {
+      tickEcho();
+      return;
+    }
     if (justSpawned && tickCount > 1) {
       justSpawned = false;
       if (kind.extras.contains("spawn")) triggerAnim("main", "spawn");
@@ -575,7 +688,7 @@ public class RealmMob extends Monster implements GeoEntity {
     setTarget(player);
     faceTarget(360);
     triggerAnim("main", kind.awaken);
-    playSound(SoundEvents.RAVAGER_ROAR, 2, 0.6F);
+    playSound(ModSounds.RISE.get(), 1, kind.isBoss() ? 0.9F : 1.1F);
   }
 
   private void enrage() {
@@ -673,6 +786,10 @@ public class RealmMob extends Monster implements GeoEntity {
     if (level().isClientSide || !isDeadOrDying()) return;
     stopAttack();
     triggerAnim("main", "death");
+    // The fall of a boss is part of its film.
+    if (kind.rank == Rank.MINI_BOSS) {
+      playSound(ModSounds.FALL.get(), 1, 1.3F);
+    }
   }
 
   @Override
@@ -707,44 +824,19 @@ public class RealmMob extends Monster implements GeoEntity {
   @Override
   protected SoundEvent getAmbientSound() {
     if (isDormant()) return null;
-    if (kind.bandit) return SoundEvents.PILLAGER_AMBIENT;
-    return switch (kind.realm) {
-      case HOLD, SUN -> SoundEvents.WITHER_SKELETON_AMBIENT;
-      case EMBER -> SoundEvents.BLAZE_AMBIENT;
-      case TIDE -> SoundEvents.DROWNED_AMBIENT;
-      case FROST -> SoundEvents.STRAY_AMBIENT;
-      case BRIAR -> SoundEvents.RAVAGER_AMBIENT;
-      case STORM -> SoundEvents.PHANTOM_AMBIENT;
-      case VOID -> SoundEvents.ENDERMAN_AMBIENT;
-    };
+    return kind.bandit
+      ? SoundEvents.PILLAGER_AMBIENT
+      : kind.voice().ambient.get();
   }
 
   @Override
   protected SoundEvent getHurtSound(DamageSource source) {
-    if (kind.bandit) return SoundEvents.PILLAGER_HURT;
-    return switch (kind.realm) {
-      case HOLD, SUN -> SoundEvents.WITHER_SKELETON_HURT;
-      case EMBER -> SoundEvents.BLAZE_HURT;
-      case TIDE -> SoundEvents.DROWNED_HURT;
-      case FROST -> SoundEvents.STRAY_HURT;
-      case BRIAR -> SoundEvents.RAVAGER_HURT;
-      case STORM -> SoundEvents.PHANTOM_HURT;
-      case VOID -> SoundEvents.ENDERMAN_HURT;
-    };
+    return kind.bandit ? SoundEvents.PILLAGER_HURT : kind.voice().hurt.get();
   }
 
   @Override
   protected SoundEvent getDeathSound() {
-    if (kind.bandit) return SoundEvents.PILLAGER_DEATH;
-    return switch (kind.realm) {
-      case HOLD, SUN -> SoundEvents.WITHER_SKELETON_DEATH;
-      case EMBER -> SoundEvents.BLAZE_DEATH;
-      case TIDE -> SoundEvents.DROWNED_DEATH;
-      case FROST -> SoundEvents.STRAY_DEATH;
-      case BRIAR -> SoundEvents.RAVAGER_DEATH;
-      case STORM -> SoundEvents.PHANTOM_DEATH;
-      case VOID -> SoundEvents.ENDERMAN_DEATH;
-    };
+    return kind.bandit ? SoundEvents.PILLAGER_DEATH : kind.voice().death.get();
   }
 
   @Override
@@ -842,12 +934,18 @@ public class RealmMob extends Monster implements GeoEntity {
 
   @Override
   protected void playStepSound(BlockPos pos, BlockState state) {
-    playSound(
-      kind.rank == Rank.MOB
-        ? SoundEvents.SKELETON_STEP
-        : SoundEvents.IRON_GOLEM_STEP,
-      kind.isBoss() ? 0.8F : 0.25F,
-      kind.isBoss() ? 0.6F : 1
-    );
+    if (kind.rank != Rank.MOB) {
+      playSound(
+        ModSounds.HEAVY_STEP.get(),
+        kind.isBoss() ? 1 : 0.45F,
+        kind.isBoss() ? 0.85F : 1.15F
+      );
+      return;
+    }
+    switch (kind.voice()) {
+      case UNDEAD -> playSound(SoundEvents.SKELETON_STEP, 0.25F, 1);
+      case INSECT -> playSound(SoundEvents.SPIDER_STEP, 0.25F, 0.8F);
+      default -> super.playStepSound(pos, state);
+    }
   }
 }

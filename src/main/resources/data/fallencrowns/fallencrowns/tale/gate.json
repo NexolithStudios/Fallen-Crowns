@@ -1,0 +1,36 @@
+{
+  "chapter": 10,
+  "after": "fallencrowns:void",
+  "steps": [
+    {
+      "goal": "talk",
+      "who": "hermit",
+      "at": "fallencrowns:hermit_hut",
+      "near": "fallencrowns:crownrest",
+      "say": 5
+    },
+    {
+      "goal": "own",
+      "what": "fallencrowns:crown_gate"
+    },
+    {
+      "goal": "deed",
+      "what": "crownfall"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:healing_flask",
+      "count": 4
+    },
+    {
+      "id": "fallencrowns:kings_roast",
+      "count": 1
+    },
+    {
+      "id": "fallencrowns:stamina_tonic",
+      "count": 2
+    }
+  ],
+  "xp": 300
+}

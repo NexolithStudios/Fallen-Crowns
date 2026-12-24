@@ -1,7 +1,15 @@
 {
   "values": [
+    "fallencrowns:ashen_wastes",
     "fallencrowns:golden_dunes",
+    "fallencrowns:kings_vale",
     "minecraft:badlands",
-    "minecraft:desert"
+    "minecraft:desert",
+    "minecraft:eroded_badlands",
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "minecraft:wooded_badlands"
   ]
 }

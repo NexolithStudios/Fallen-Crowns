@@ -4,10 +4,10 @@ import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.combat.MeleeWeapon;
 import com.nexolith.fallencrowns.combat.Move;
 import com.nexolith.fallencrowns.combat.Swing;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -78,7 +78,7 @@ public final class SwingClient {
     Move active = Swing.active(player);
     if (active.isCharge()) {
       if (Swing.age(player) == active.next) {
-        player.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.0F, 1.4F);
+        player.playSound(ModSounds.CHARGED.get(), 1, 1);
       }
       if (held == 0 && !request(player, weapon.charged())) {
         request(player, Move.NONE);

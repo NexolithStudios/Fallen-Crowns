@@ -4,7 +4,9 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.entity.RealmMob;
+import com.nexolith.fallencrowns.item.ModItems;
 import com.nexolith.fallencrowns.loot.Quality.Source;
+import com.nexolith.fallencrowns.world.age.WorldAge;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
@@ -55,8 +57,13 @@ public class LootQuality extends LootModifier {
     ) return loot;
     Source source = source(context);
     float fortune = fortune(context);
+    int age = WorldAge.of(context.getLevel());
     for (ItemStack stack : loot) {
-      improve(stack, source, fortune, context.getRandom());
+      improve(stack, source, fortune, age, context.getRandom());
+    }
+    // The old kings took some of his light with them into the new age.
+    if (source == Source.BOSS && age > 0) {
+      loot.add(new ItemStack(ModItems.get("crownlight"), 1 + age / 3));
     }
     return loot;
   }
@@ -95,16 +102,19 @@ public class LootQuality extends LootModifier {
     ItemStack stack,
     Source source,
     float fortune,
+    int age,
     RandomSource random
   ) {
     if (
       Bonus.Kind.of(stack.getItem()) == null || Find.of(stack) != null
     ) return;
-    // The weapons of the eight bosses are always as good as it gets.
+    // The weapons of the bosses are always as good as it gets.
     Quality quality =
       stack.getRarity() == Rarity.EPIC
-        ? Quality.LEGENDARY
-        : Quality.roll(random, source, fortune);
+        ? random.nextFloat() < age * 0.15F
+          ? Quality.MYTHIC
+          : Quality.LEGENDARY
+        : Quality.roll(random, source, fortune, age);
     if (quality != null) Find.roll(stack, quality, random);
   }
 

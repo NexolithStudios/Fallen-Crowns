@@ -7,6 +7,8 @@ import com.nexolith.fallencrowns.effect.ModEffects;
 import com.nexolith.fallencrowns.entity.MobKind;
 import com.nexolith.fallencrowns.entity.MobKinds;
 import com.nexolith.fallencrowns.entity.ModEntities;
+import com.nexolith.fallencrowns.mount.DragonBreed;
+import com.nexolith.fallencrowns.mount.ModMounts;
 import com.nexolith.fallencrowns.trinket.SealedRelicItem;
 import com.nexolith.fallencrowns.trinket.Trinket;
 import com.nexolith.fallencrowns.trinket.TrinketItem;
@@ -54,6 +56,20 @@ public final class ModItems {
     legendary("dawnsplitter", WeaponType.SWORD, Realm.SUN);
     legendary("thunderlance", WeaponType.SPEAR, Realm.STORM);
     legendary("crownsplitter", WeaponType.GREATSWORD, Realm.VOID);
+    ITEMS.register("eightfold_crown", () -> new EightfoldCrownItem(props()));
+    ITEMS.register("kingmaker", () ->
+      new KingmakerItem(
+        new SimpleTier(
+          BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+          4000,
+          10,
+          12.5F,
+          22,
+          () -> Ingredient.of(get("crownlight"))
+        ),
+        props().rarity(Rarity.EPIC).fireResistant()
+      )
+    );
   }
 
   public static final DeferredItem<GreatswordItem> IRON_GREATSWORD =
@@ -63,7 +79,7 @@ public final class ModItems {
 
   static {
     gear("iron", null, () -> Tiers.IRON);
-    armor("wayfarer", null, 14);
+    armor(ArmorSets.WAYFARER, null, 14);
     for (Realm realm : Realm.values()) {
       Tier tier = tier(realm);
       ITEMS.register(realm.metal + "_greatsword", () ->
@@ -76,10 +92,21 @@ public final class ModItems {
       ITEMS.register(realm.metal + "_tome", () -> new TomeItem(realm, props()));
       armor(realm.metal, realm, 26 + realm.tier() * 3);
     }
+    armor(ArmorSets.CROWNFORGED, null, 56);
 
     for (Trinket trinket : Trinket.values()) {
       ITEMS.register(trinket.id, () -> new TrinketItem(trinket, props()));
     }
+    ITEMS.register("riding_saddle", () -> new Item(props().stacksTo(1)));
+    for (DragonBreed breed : DragonBreed.values()) {
+      ITEMS.register(breed.id + "_dragon_scale", () ->
+        new Item(props().rarity(Rarity.UNCOMMON))
+      );
+    }
+    ITEMS.register("waterskin", () -> new WaterskinItem(props().stacksTo(1)));
+    ITEMS.register("torn_page", () ->
+      new TornPageItem(props().stacksTo(16).rarity(Rarity.UNCOMMON))
+    );
     ITEMS.register("sealed_relic", () ->
       new SealedRelicItem(props().stacksTo(16).rarity(Rarity.RARE))
     );
@@ -117,6 +144,7 @@ public final class ModItems {
       "rift_dust",
       "hollow_mask_shard",
       "crown_shard",
+      "crownlight",
       "awakening_dust",
       "crown_coin",
       "silver_coin",
@@ -180,7 +208,7 @@ public final class ModItems {
         new DeferredSpawnEggItem(
           ModEntities.MOBS.get(kind.id),
           0x2A2A32,
-          kind.realm.color,
+          kind.color(),
           props()
         )
       );
@@ -201,6 +229,14 @@ public final class ModItems {
         )
       );
     }
+    ITEMS.register("dragon_spawn_egg", () ->
+      new DeferredSpawnEggItem(ModMounts.DRAGON, 0x5A1A1C, 0xFF7A18, props())
+    );
+    ModMounts.BEASTS.forEach((id, type) ->
+      ITEMS.register(id + "_spawn_egg", () ->
+        new DeferredSpawnEggItem(type, 0x6B4A2F, 0xE8D9B0, props())
+      )
+    );
     ITEMS.register("npc_guard_spawn_egg", () ->
       new DeferredSpawnEggItem(ModEntities.GUARD, 0x24407A, 0xD8B04A, props())
     );
@@ -282,8 +318,8 @@ public final class ModItems {
     )) {
       ITEMS.register(set + "_" + type.getName(), () ->
         new RealmArmorItem(
+          set,
           realm,
-          ArmorSets.of(realm),
           type,
           props().durability(type.getDurability(durability))
         )

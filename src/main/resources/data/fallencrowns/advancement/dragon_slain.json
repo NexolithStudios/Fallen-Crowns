@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:root",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:ember_dragon_scale",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.dragon_slain.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.dragon_slain.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "after": "fallencrowns:road",
+  "level": 3,
+  "giver": "merchant",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "deed",
+      "what": "waystone",
+      "count": 3
+    },
+    {
+      "goal": "talk",
+      "who": "merchant",
+      "at": "fallencrowns:crownrest",
+      "say": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:recall_scroll",
+      "count": 3
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 14
+    }
+  ],
+  "xp": 200
+}

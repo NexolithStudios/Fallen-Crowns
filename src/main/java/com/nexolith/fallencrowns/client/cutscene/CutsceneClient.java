@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns.client.cutscene;
 
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.client.ClientSettings;
+import com.nexolith.fallencrowns.client.music.MusicDirector;
 import com.nexolith.fallencrowns.cutscene.Film.Shot;
 import com.nexolith.fallencrowns.cutscene.Film.View;
 import com.nexolith.fallencrowns.cutscene.Film.Walk;
@@ -75,6 +76,7 @@ public final class CutsceneClient {
     skipping = 0;
     walkedFrom = Double.NaN;
     CutsceneCues.reset();
+    MusicDirector.startFilm(payload);
     // The ones from a moment ago belong to the same event.
     if (Util.getMillis() - lastToast > 1500) TOASTS.clear();
     else mc.getToasts().clear();
@@ -90,6 +92,7 @@ public final class CutsceneClient {
     Minecraft mc = Minecraft.getInstance();
     show = null;
     CutsceneCues.reset();
+    MusicDirector.endFilm();
     mc.gameRenderer.setRenderHand(true);
     List<Toast> toasts = List.copyOf(TOASTS);
     TOASTS.clear();

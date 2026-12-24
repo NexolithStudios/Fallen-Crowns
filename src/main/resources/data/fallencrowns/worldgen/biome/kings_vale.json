@@ -9,6 +9,7 @@
   "downfall": 0.5,
   "effects": {
     "fog_color": 15392702,
+    "ambient_sound": "fallencrowns:air.kings_vale",
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -122,6 +123,12 @@
         "weight": 8,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "fallencrowns:royal_elk",
+        "weight": 9,
+        "minCount": 2,
+        "maxCount": 3
       }
     ],
     "misc": [],

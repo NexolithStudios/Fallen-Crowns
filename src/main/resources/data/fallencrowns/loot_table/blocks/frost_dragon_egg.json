@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:frost_dragon_egg"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "fallencrowns:blocks/frost_dragon_egg"
+}

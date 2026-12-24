@@ -10,5 +10,6 @@
   "cellar": 9,
   "foundation": {
     "Name": "minecraft:packed_ice"
-  }
+  },
+  "beside": "fallencrowns:winterkeep"
 }

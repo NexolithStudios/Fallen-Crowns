@@ -1,0 +1,37 @@
+{
+  "parent": "fallencrowns:first_king",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:crownforged_chestplate",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.crownforged.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.crownforged.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "worn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fallencrowns:crownforged_chestplate"]
+          },
+          {
+            "items": ["fallencrowns:crownforged_leggings"]
+          },
+          {
+            "items": ["fallencrowns:crownforged_boots"]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -18,12 +18,12 @@ import com.nexolith.fallencrowns.net.ModNetwork;
 import com.nexolith.fallencrowns.particle.ModParticles;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.SkillEffects;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -103,7 +103,7 @@ final class Arts {
       0
     );
     SpellEntity.show(Spell.SHOCKWAVE, Realm.HOLD, player, player.position());
-    PowerUses.play(player, SoundEvents.ANVIL_LAND, 0.6F);
+    PowerUses.play(player, ModSounds.hit(Realm.HOLD), 0.9F);
     for (LivingEntity friend : player
       .level()
       .getEntitiesOfClass(
@@ -137,7 +137,7 @@ final class Arts {
   }
 
   private static void rain(ServerPlayer player) {
-    PowerUses.play(player, SoundEvents.ARROW_SHOOT, 0.6F);
+    PowerUses.play(player, ModSounds.BOW.get(), 0.7F);
     RAINS.put(
       player,
       new Rain(Casting.aim(player, 36), player.tickCount + RAIN_TICKS)
@@ -199,7 +199,7 @@ final class Arts {
     player.resetFallDistance();
     smoke(player);
     ModNetwork.animate(player, "art_shadowstep", 12, true);
-    PowerUses.play(player, SoundEvents.ENDERMAN_TELEPORT, 1.5F);
+    PowerUses.play(player, ModSounds.cast(Realm.VOID), 1.4F);
     SkillEffects.sureHit(player);
     return true;
   }
@@ -266,7 +266,7 @@ final class Arts {
       default -> Realm.STORM;
     };
     SpellEntity.show(Spell.MAGIC_CIRCLE, realm, player, player.position());
-    PowerUses.play(player, SoundEvents.BEACON_ACTIVATE, 1.6F);
+    PowerUses.play(player, ModSounds.ALTAR_DONE.get(), 1.3F);
     player.addEffect(
       new MobEffectInstance(ModEffects.OVERLOAD, OVERLOAD_TICKS)
     );
@@ -274,7 +274,7 @@ final class Arts {
   }
 
   private static void callBeasts(ServerPlayer player) {
-    PowerUses.play(player, SoundEvents.WOLF_HOWL, 1);
+    PowerUses.play(player, ModSounds.HOWL.get(), 1);
     SpiritWolf.call(player);
   }
 

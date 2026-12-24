@@ -10,6 +10,8 @@ import com.nexolith.fallencrowns.item.WeaponType;
 import com.nexolith.fallencrowns.loot.Bonus;
 import com.nexolith.fallencrowns.loot.Gear;
 import com.nexolith.fallencrowns.magic.SpellEntity;
+import com.nexolith.fallencrowns.sound.ModSounds;
+import com.nexolith.fallencrowns.story.Bestiary;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -154,6 +156,7 @@ public final class SkillEffects {
     if (target.hasEffect(Stagger.STAGGERED)) {
       bonus += percent(player, Skill.BREAKER);
     }
+    bonus += Bestiary.bonus(player, target.getType());
     if (isWeak(target)) bonus += percent(player, Skill.EXECUTIONER);
     if (isWeak(player)) bonus += percent(player, Skill.LAST_STAND);
     if (!isCritical(player, target)) return 1 + bonus;
@@ -194,7 +197,7 @@ public final class SkillEffects {
     ) return false;
 
     player.crit(target);
-    play(target, SoundEvents.PLAYER_ATTACK_CRIT, 1);
+    play(target, ModSounds.CRIT.get(), 1);
     int bleeding = Heroes.bonus(player, Skill.DEEP_CUTS);
     if (bleeding > 0) {
       target.addEffect(
@@ -350,7 +353,7 @@ public final class SkillEffects {
     if (stamina == 0) return;
     Stamina.give(player, stamina);
     sureHit(player);
-    play(player, SoundEvents.PLAYER_ATTACK_NODAMAGE, 1.8F);
+    play(player, ModSounds.DODGE.get(), 1.3F);
   }
 
   // ---- bows ----

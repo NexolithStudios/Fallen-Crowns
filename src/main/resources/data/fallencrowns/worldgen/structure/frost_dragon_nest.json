@@ -1,0 +1,18 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/frost_dragon_nest",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:frost_dragon_nest",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 16,
+  "foundation": {
+    "Name": "minecraft:packed_ice"
+  }
+}

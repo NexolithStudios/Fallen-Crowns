@@ -1,5 +1,6 @@
 package com.nexolith.fallencrowns.quest;
 
+import com.nexolith.fallencrowns.sound.ModSounds;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -117,7 +118,7 @@ public class TownGuard extends PathfinderMob implements GeoEntity {
       "main",
       random.nextInt(3) == 0 ? "attack_slash" : "attack_thrust"
     );
-    playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F, 0.8F);
+    playSound(ModSounds.SWING.get(), 0.8F, 0.9F);
     return true;
   }
 

@@ -8,6 +8,7 @@ import com.nexolith.fallencrowns.magic.Spell.Kind;
 import com.nexolith.fallencrowns.particle.ModParticles;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -18,8 +19,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -244,7 +243,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     refreshDimensions();
     entityData.set(PHASE, firstPhase());
     level().addFreshEntity(this);
-    if (spell().kind != Kind.VISUAL) playSound(castSound(), 1, 1);
+    if (spell().kind != Kind.VISUAL) playSound(ModSounds.cast(realm()), 1, 1);
   }
 
   private int firstPhase() {
@@ -422,7 +421,7 @@ public class SpellEntity extends Entity implements GeoEntity {
     setDeltaMovement(Vec3.ZERO);
     setPhase(END);
     sparks(12, 0.3);
-    playSound(landSound(), 1, 1.1F);
+    playSound(ModSounds.hit(realm()), 1, 1.1F);
   }
 
   private void burst(float radius, float amount, double lift) {
@@ -433,7 +432,7 @@ public class SpellEntity extends Entity implements GeoEntity {
       target.hurtMarked = true;
     }
     sparks(40, radius * 0.5);
-    playSound(landSound(), 1.4F, 0.8F);
+    playSound(ModSounds.hit(realm()), 1.4F, 0.8F);
   }
 
   private void field(int phase) {
@@ -563,7 +562,7 @@ public class SpellEntity extends Entity implements GeoEntity {
       traveler.setPortalCooldown(40);
       traveler.teleportTo(exit.x, exit.y, exit.z);
       traveler.resetFallDistance();
-      playSound(SoundEvents.ENDERMAN_TELEPORT, 1, 0.8F);
+      playSound(ModSounds.cast(Realm.VOID), 1, 1);
     }
   }
 
@@ -668,31 +667,6 @@ public class SpellEntity extends Entity implements GeoEntity {
       at.move(0, -1, 0);
     }
     return new Vec3(from.x, at.getY(), from.z);
-  }
-
-  private SoundEvent castSound() {
-    return switch (realm()) {
-      case HOLD -> SoundEvents.ILLUSIONER_CAST_SPELL;
-      case EMBER -> SoundEvents.BLAZE_SHOOT;
-      case TIDE -> SoundEvents.PLAYER_SPLASH_HIGH_SPEED;
-      case FROST -> SoundEvents.PLAYER_HURT_FREEZE;
-      case BRIAR -> SoundEvents.AZALEA_LEAVES_BREAK;
-      case SUN -> SoundEvents.FIRECHARGE_USE;
-      case STORM -> SoundEvents.TRIDENT_RIPTIDE_1.value();
-      case VOID -> SoundEvents.ENDERMAN_TELEPORT;
-    };
-  }
-
-  private SoundEvent landSound() {
-    return switch (realm()) {
-      case HOLD -> SoundEvents.ANVIL_LAND;
-      case EMBER, SUN -> SoundEvents.GENERIC_EXPLODE.value();
-      case TIDE -> SoundEvents.GENERIC_SPLASH;
-      case FROST -> SoundEvents.GLASS_BREAK;
-      case BRIAR -> SoundEvents.CROP_BREAK;
-      case STORM -> SoundEvents.LIGHTNING_BOLT_IMPACT;
-      case VOID -> SoundEvents.WARDEN_SONIC_BOOM;
-    };
   }
 
   @Override

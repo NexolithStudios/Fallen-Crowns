@@ -4,7 +4,10 @@ import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.entity.MobKind;
 import com.nexolith.fallencrowns.entity.RealmMob;
+import com.nexolith.fallencrowns.mount.Dragon;
 import com.nexolith.fallencrowns.net.PlacePayload;
+import com.nexolith.fallencrowns.sound.Surroundings;
+import com.nexolith.fallencrowns.story.Tales;
 import com.nexolith.fallencrowns.world.land.Land;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +46,9 @@ public final class HeroXp {
   }
 
   private static int kill(LivingEntity enemy) {
+    if (enemy instanceof Dragon dragon) {
+      return 200 + dragon.breed().realm.tier() * 50;
+    }
     if (!(enemy instanceof RealmMob mob)) {
       float health = enemy.getMaxHealth();
       return health >= 150 ? 250 : Mth.clamp(Math.round(health / 6), 1, 40);
@@ -80,7 +86,7 @@ public final class HeroXp {
   static void onDeath(LivingDeathEvent event) {
     LivingEntity enemy = event.getEntity();
     if (
-      !(enemy instanceof Enemy) ||
+      !(enemy instanceof Enemy || isWildDragon(enemy)) ||
       !(enemy.level() instanceof ServerLevel level) ||
       !(enemy.getKillCredit() instanceof ServerPlayer)
     ) return;
@@ -89,6 +95,10 @@ public final class HeroXp {
         Heroes.addXp(player, kill(enemy));
       }
     }
+  }
+
+  private static boolean isWildDragon(LivingEntity enemy) {
+    return enemy instanceof Dragon dragon && dragon.isWild();
   }
 
   @SubscribeEvent
@@ -113,7 +123,10 @@ public final class HeroXp {
     StructureStart start = level
       .structureManager()
       .getStructureWithPieceAt(player.blockPosition(), PLACES);
-    if (!start.isValid()) return;
+    if (!start.isValid()) {
+      Surroundings.tell(player, null);
+      return;
+    }
 
     long place =
       start.getChunkPos().toLong() * 31 +
@@ -122,7 +135,9 @@ public final class HeroXp {
       .registryAccess()
       .registryOrThrow(Registries.STRUCTURE)
       .getKey(start.getStructure());
+    Surroundings.tell(player, id);
     discover(player, place, id.toLanguageKey("structure"), place(id), 0);
+    Tales.visit(player, id);
   }
 
   private static void discover(

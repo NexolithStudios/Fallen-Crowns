@@ -70,6 +70,7 @@ public class RealmParticle extends TextureSheetParticle {
     SLASH(0.9F, 7, 0, 0, true),
     IMPACT(0.7F, 8, 0, 0, true),
     RUNE(0.2F, 26, 0.02, -0.05F, true),
+    BREATH(0.62F, 15, 0.02, -0.01F, true),
     DUST(0.3F, 18, 0.05, 0.02F, false),
     LEAF(0.13F, 50, 0.04, 0.06F, false),
     FLAKE(0.1F, 55, 0.03, 0.05F, true),

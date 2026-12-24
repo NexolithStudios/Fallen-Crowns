@@ -4,11 +4,11 @@ import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.block.entity.BossGateBlockEntity;
 import com.nexolith.fallencrowns.cutscene.Cutscenes;
 import com.nexolith.fallencrowns.item.ModItems;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -175,11 +175,17 @@ public class BossGateBlock extends RealmBlock {
     level.playSound(
       null,
       pos,
-      open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.ANVIL_LAND,
+      open ? ModSounds.GATE_OPEN.get() : ModSounds.GATE_CLOSE.get(),
       SoundSource.BLOCKS,
-      2,
-      0.5F
+      1,
+      1
     );
+  }
+
+  /** A new age begins, so somebody needs a key again. */
+  public static void shut(ServerLevel level, BlockPos pos) {
+    BlockState state = level.getBlockState(pos);
+    if (state.getValue(OPEN)) setOpen(level, pos, state, false);
   }
 
   // Never shuts on somebody, and never before its boss is beaten.

@@ -8,13 +8,13 @@ import com.nexolith.fallencrowns.item.RealmShieldItem;
 import com.nexolith.fallencrowns.item.WeaponItem;
 import com.nexolith.fallencrowns.menu.AltarMenu;
 import com.nexolith.fallencrowns.particle.ModParticles;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
@@ -132,7 +132,7 @@ public class AltarBlockEntity
     }
     if (altar.progress == 0) {
       altar.triggerAnim("main", "awaken");
-      altar.play(SoundEvents.BEACON_ACTIVATE, 1);
+      altar.play(ModSounds.ALTAR_START.get());
     }
     altar.progress++;
     if (altar.progress == FLASH_TICK && level instanceof ServerLevel server) {
@@ -163,11 +163,11 @@ public class AltarBlockEntity
         .is(ModItems.get("awakening_dust"));
       items.extractItem(slot, dust ? 1 : ORE_PER_SLOT, false);
     }
-    play(SoundEvents.PLAYER_LEVELUP, 0.7F);
+    play(ModSounds.ALTAR_DONE.get());
   }
 
-  private void play(SoundEvent sound, float pitch) {
-    level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 1, pitch);
+  private void play(SoundEvent sound) {
+    level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 1, 1);
   }
 
   public void dropContents() {

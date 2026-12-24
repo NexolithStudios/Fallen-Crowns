@@ -1,0 +1,44 @@
+{
+  "after": "fallencrowns:hold",
+  "level": 10,
+  "giver": "captain",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "deed",
+      "what": "town_saved",
+      "at": "fallencrowns:crownrest"
+    },
+    {
+      "goal": "talk",
+      "who": "captain",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:rimesteel_shield",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "ward": 3,
+            "thorns": 2,
+            "crushing": 15
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.quiet_night\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.quiet_night.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 30
+    }
+  ],
+  "xp": 600
+}

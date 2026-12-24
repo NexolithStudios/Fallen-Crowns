@@ -6,11 +6,11 @@ import com.nexolith.fallencrowns.combat.Stagger;
 import com.nexolith.fallencrowns.net.ModNetwork;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -55,10 +55,10 @@ public class RealmShieldItem extends ShieldItem {
       .playSound(
         null,
         player.blockPosition(),
-        SoundEvents.ANVIL_LAND,
+        ModSounds.PARRY.get(),
         SoundSource.PLAYERS,
-        0.8F,
-        1.8F
+        1,
+        1
       );
     if (
       event.getDamageSource().getDirectEntity() instanceof LivingEntity attacker

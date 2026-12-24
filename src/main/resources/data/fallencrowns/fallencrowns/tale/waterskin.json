@@ -1,0 +1,36 @@
+{
+  "after": "fallencrowns:road",
+  "giver": "innkeeper",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "own",
+      "what": "fallencrowns:waterskin"
+    },
+    {
+      "goal": "deed",
+      "what": "boil"
+    },
+    {
+      "goal": "talk",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:spiced_tea",
+      "count": 4
+    },
+    {
+      "id": "fallencrowns:frostberry_pie",
+      "count": 2
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 4
+    }
+  ],
+  "xp": 60
+}

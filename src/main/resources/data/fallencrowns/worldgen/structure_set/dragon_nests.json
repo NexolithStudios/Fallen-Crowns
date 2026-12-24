@@ -1,0 +1,56 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:royal_dragon_nest",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:ember_dragon_nest",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:tide_dragon_nest",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:frost_dragon_nest",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:briar_dragon_nest",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:sun_dragon_nest",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:storm_dragon_nest",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:void_dragon_nest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "fallencrowns:spaced",
+    "salt": 71040240,
+    "spacing": 26,
+    "separation": 12,
+    "away_from": [
+      {
+        "set": "fallencrowns:realms",
+        "chunks": 6
+      },
+      {
+        "set": "minecraft:villages",
+        "chunks": 6
+      },
+      {
+        "set": "fallencrowns:places",
+        "chunks": 4
+      }
+    ]
+  }
+}

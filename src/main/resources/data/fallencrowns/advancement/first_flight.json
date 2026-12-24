@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:dragon_grown",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:storm_dragon_egg",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.first_flight.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.first_flight.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

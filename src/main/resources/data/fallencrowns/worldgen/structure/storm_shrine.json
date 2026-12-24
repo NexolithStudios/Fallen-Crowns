@@ -6,8 +6,9 @@
   "terrain_adaptation": "beard_thin",
   "start_pool": "fallencrowns:storm_shrine",
   "ground": "WORLD_SURFACE_WG",
-  "max_slope": 20,
+  "max_slope": 28,
   "foundation": {
     "Name": "minecraft:stone"
-  }
+  },
+  "beside": "fallencrowns:stormspire"
 }

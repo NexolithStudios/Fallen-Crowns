@@ -1,0 +1,211 @@
+{
+  "values": {
+    "minecraft:leather_helmet": {
+      "warm": 1
+    },
+    "minecraft:leather_chestplate": {
+      "warm": 2
+    },
+    "minecraft:leather_leggings": {
+      "warm": 1.5
+    },
+    "minecraft:leather_boots": {
+      "warm": 1
+    },
+    "minecraft:netherite_helmet": {
+      "cool": 0.5
+    },
+    "minecraft:netherite_chestplate": {
+      "cool": 1
+    },
+    "minecraft:netherite_leggings": {
+      "cool": 0.5
+    },
+    "minecraft:netherite_boots": {
+      "cool": 0.5
+    },
+    "minecraft:turtle_helmet": {
+      "cool": 1
+    },
+    "fallencrowns:wayfarer_helmet": {
+      "warm": 0.5,
+      "cool": 0.5
+    },
+    "fallencrowns:wayfarer_chestplate": {
+      "warm": 1,
+      "cool": 0.75
+    },
+    "fallencrowns:wayfarer_leggings": {
+      "warm": 0.75,
+      "cool": 0.5
+    },
+    "fallencrowns:wayfarer_boots": {
+      "warm": 0.5,
+      "cool": 0.25
+    },
+    "fallencrowns:kingsteel_helmet": {
+      "warm": 0.5
+    },
+    "fallencrowns:kingsteel_chestplate": {
+      "warm": 1
+    },
+    "fallencrowns:kingsteel_leggings": {
+      "warm": 0.5
+    },
+    "fallencrowns:kingsteel_boots": {
+      "warm": 0.5
+    },
+    "fallencrowns:cindersteel_helmet": {
+      "cool": 1.5
+    },
+    "fallencrowns:cindersteel_chestplate": {
+      "cool": 2.5
+    },
+    "fallencrowns:cindersteel_leggings": {
+      "cool": 2
+    },
+    "fallencrowns:cindersteel_boots": {
+      "cool": 1.5
+    },
+    "fallencrowns:tidesilver_helmet": {
+      "warm": 0.25,
+      "cool": 0.5
+    },
+    "fallencrowns:tidesilver_chestplate": {
+      "warm": 0.5,
+      "cool": 1
+    },
+    "fallencrowns:tidesilver_leggings": {
+      "warm": 0.25,
+      "cool": 0.75
+    },
+    "fallencrowns:tidesilver_boots": {
+      "warm": 0.25,
+      "cool": 0.5
+    },
+    "fallencrowns:rimesteel_helmet": {
+      "warm": 1.5
+    },
+    "fallencrowns:rimesteel_chestplate": {
+      "warm": 2.5
+    },
+    "fallencrowns:rimesteel_leggings": {
+      "warm": 2
+    },
+    "fallencrowns:rimesteel_boots": {
+      "warm": 1.5
+    },
+    "fallencrowns:thornsteel_helmet": {
+      "warm": 0.5,
+      "cool": 0.5
+    },
+    "fallencrowns:thornsteel_chestplate": {
+      "warm": 1,
+      "cool": 1
+    },
+    "fallencrowns:thornsteel_leggings": {
+      "warm": 0.5,
+      "cool": 0.5
+    },
+    "fallencrowns:thornsteel_boots": {
+      "warm": 0.5,
+      "cool": 0.5
+    },
+    "fallencrowns:sunsteel_helmet": {
+      "cool": 0.75
+    },
+    "fallencrowns:sunsteel_chestplate": {
+      "cool": 1.5
+    },
+    "fallencrowns:sunsteel_leggings": {
+      "cool": 1
+    },
+    "fallencrowns:sunsteel_boots": {
+      "cool": 0.75
+    },
+    "fallencrowns:stormsteel_helmet": {
+      "warm": 0.75
+    },
+    "fallencrowns:stormsteel_chestplate": {
+      "warm": 1.5
+    },
+    "fallencrowns:stormsteel_leggings": {
+      "warm": 1
+    },
+    "fallencrowns:stormsteel_boots": {
+      "warm": 0.75
+    },
+    "fallencrowns:voidsteel_helmet": {
+      "warm": 0.75,
+      "cool": 0.75
+    },
+    "fallencrowns:voidsteel_chestplate": {
+      "warm": 1.25,
+      "cool": 1.25
+    },
+    "fallencrowns:voidsteel_leggings": {
+      "warm": 1,
+      "cool": 1
+    },
+    "fallencrowns:voidsteel_boots": {
+      "warm": 0.75,
+      "cool": 0.75
+    },
+    "fallencrowns:crownforged_helmet": {
+      "warm": 2,
+      "cool": 2
+    },
+    "fallencrowns:crownforged_chestplate": {
+      "warm": 2.5,
+      "cool": 2.5
+    },
+    "fallencrowns:crownforged_leggings": {
+      "warm": 2,
+      "cool": 2
+    },
+    "fallencrowns:crownforged_boots": {
+      "warm": 1.5,
+      "cool": 1.5
+    },
+    "fallencrowns:wayfarer_cloak": {
+      "warm": 2.5
+    },
+    "fallencrowns:dragonscale_cloak": {
+      "warm": 2,
+      "cool": 2
+    },
+    "fallencrowns:hold_cloak": {
+      "warm": 2.5
+    },
+    "fallencrowns:ember_cloak": {
+      "cool": 3.5
+    },
+    "fallencrowns:tide_cloak": {
+      "warm": 1,
+      "cool": 1.5
+    },
+    "fallencrowns:frost_cloak": {
+      "warm": 4
+    },
+    "fallencrowns:briar_cloak": {
+      "warm": 1.5,
+      "cool": 1.5
+    },
+    "fallencrowns:sun_cloak": {
+      "cool": 3
+    },
+    "fallencrowns:storm_cloak": {
+      "warm": 3
+    },
+    "fallencrowns:void_cloak": {
+      "warm": 2,
+      "cool": 2
+    },
+    "fallencrowns:ember_amulet": {
+      "cool": 1.5
+    },
+    "fallencrowns:frost_amulet": {
+      "warm": 1.5
+    }
+  }
+}

@@ -3,15 +3,20 @@ package com.nexolith.fallencrowns.block.entity;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.block.RealmChestBlock;
 import com.nexolith.fallencrowns.menu.RealmChestMenu;
+import com.nexolith.fallencrowns.sound.ModSounds;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -21,6 +26,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -41,6 +50,12 @@ public class RealmChestBlockEntity
     ItemStack.EMPTY
   );
   private boolean locked;
+
+  // What it was like on the first day, for the next age.
+  @Nullable
+  private ResourceKey<LootTable> origin;
+
+  private boolean wasLocked;
   private int viewers;
 
   public RealmChestBlockEntity(BlockPos pos, BlockState state) {
@@ -59,6 +74,36 @@ public class RealmChestBlockEntity
 
   public void unlock() {
     locked = false;
+    changed();
+  }
+
+  /** A new age: full again, and locked again if it was. */
+  public void refill() {
+    if (origin == null || !(level instanceof ServerLevel server)) return;
+    if (items.stream().allMatch(ItemStack::isEmpty)) {
+      setLootTable(origin, server.random.nextLong());
+    } else {
+      // Somebody keeps things in here. They stay where they are.
+      LootParams params = new LootParams.Builder(server)
+        .withParameter(LootContextParams.ORIGIN, worldPosition.getCenter())
+        .create(LootContextParamSets.CHEST);
+      server
+        .getServer()
+        .reloadableRegistries()
+        .getLootTable(origin)
+        .fill(this, params, server.random.nextLong());
+    }
+    locked = wasLocked;
+    changed();
+  }
+
+  @Override
+  public void unpackLootTable(@Nullable Player player) {
+    if (getLootTable() != null) origin = getLootTable();
+    super.unpackLootTable(player);
+  }
+
+  private void changed() {
     setChanged();
     if (level != null) {
       level.sendBlockUpdated(
@@ -108,10 +153,10 @@ public class RealmChestBlockEntity
     level.playSound(
       null,
       worldPosition,
-      SoundEvents.CHEST_OPEN,
+      ModSounds.CHEST_OPEN.get(),
       SoundSource.BLOCKS,
-      0.7F,
-      0.8F
+      1,
+      1
     );
   }
 
@@ -124,10 +169,10 @@ public class RealmChestBlockEntity
     level.playSound(
       null,
       worldPosition,
-      SoundEvents.CHEST_CLOSE,
+      ModSounds.CHEST_CLOSE.get(),
       SoundSource.BLOCKS,
-      0.7F,
-      0.8F
+      1,
+      1
     );
   }
 
@@ -141,6 +186,9 @@ public class RealmChestBlockEntity
       ContainerHelper.saveAllItems(tag, items, registries);
     }
     tag.putBoolean("Locked", locked);
+    if (origin == null) return;
+    tag.putString("Origin", origin.location().toString());
+    tag.putBoolean("WasLocked", wasLocked);
   }
 
   @Override
@@ -154,6 +202,16 @@ public class RealmChestBlockEntity
       ContainerHelper.loadAllItems(tag, items, registries);
     }
     locked = tag.getBoolean("Locked");
+    if (tag.contains("Origin")) {
+      origin = ResourceKey.create(
+        Registries.LOOT_TABLE,
+        ResourceLocation.parse(tag.getString("Origin"))
+      );
+      wasLocked = tag.getBoolean("WasLocked");
+    } else if (getLootTable() != null) {
+      origin = getLootTable();
+      wasLocked = locked;
+    }
   }
 
   // The client only has to know about the lock.

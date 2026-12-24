@@ -9,12 +9,13 @@ import com.nexolith.fallencrowns.loot.Quality;
 import com.nexolith.fallencrowns.particle.ModParticles;
 import com.nexolith.fallencrowns.power.Power;
 import com.nexolith.fallencrowns.power.Powers;
+import com.nexolith.fallencrowns.sound.ModSounds;
+import com.nexolith.fallencrowns.world.age.WorldAge;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -57,6 +58,7 @@ public class SealedRelicItem extends Item {
       found,
       Quality.Source.TREASURE,
       Gear.percent(player, Bonus.FORTUNE),
+      WorldAge.of(player.level()),
       player.getRandom()
     );
     player.displayClientMessage(found.getHoverName(), true);
@@ -66,10 +68,10 @@ public class SealedRelicItem extends Item {
       .playSound(
         null,
         player.blockPosition(),
-        SoundEvents.VAULT_OPEN_SHUTTER,
+        ModSounds.RELIC.get(),
         SoundSource.PLAYERS,
         1,
-        1.2F
+        1
       );
     player
       .serverLevel()

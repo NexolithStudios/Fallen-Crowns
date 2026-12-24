@@ -1,0 +1,53 @@
+{
+  "structures": [
+    {
+      "structure": "fallencrowns:hold_barrow",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:frost_crypt",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:briar_circle",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:sun_obelisk",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:storm_shrine",
+      "weight": 1
+    },
+    {
+      "structure": "fallencrowns:hermit_hut",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "fallencrowns:beside",
+    "sites": "fallencrowns:realms",
+    "min": 7,
+    "max": 11,
+    "salt": 71040250,
+    "away_from": [
+      {
+        "set": "fallencrowns:realms",
+        "chunks": 5
+      },
+      {
+        "set": "fallencrowns:places",
+        "chunks": 4
+      },
+      {
+        "set": "fallencrowns:dragon_nests",
+        "chunks": 5
+      },
+      {
+        "set": "minecraft:villages",
+        "chunks": 6
+      }
+    ]
+  }
+}

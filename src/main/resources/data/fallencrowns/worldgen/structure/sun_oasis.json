@@ -14,5 +14,6 @@
   "max_slope": 7,
   "foundation": {
     "Name": "minecraft:sandstone"
-  }
+  },
+  "beside": "fallencrowns:sunken_tomb"
 }

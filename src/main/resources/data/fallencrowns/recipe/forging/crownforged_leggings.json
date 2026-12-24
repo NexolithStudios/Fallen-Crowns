@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:voidsteel_leggings",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:crownlight",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:awakening_dust",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:crownforged_leggings",
+    "count": 1
+  },
+  "time": 400
+}

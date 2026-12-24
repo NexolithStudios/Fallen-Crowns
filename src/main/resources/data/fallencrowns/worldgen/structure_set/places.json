@@ -49,14 +49,6 @@
       "weight": 6
     },
     {
-      "structure": "fallencrowns:hermit_hut",
-      "weight": 7
-    },
-    {
-      "structure": "fallencrowns:hold_barrow",
-      "weight": 6
-    },
-    {
       "structure": "fallencrowns:ember_kiln",
       "weight": 14
     },
@@ -69,23 +61,7 @@
       "weight": 7
     },
     {
-      "structure": "fallencrowns:frost_crypt",
-      "weight": 6
-    },
-    {
       "structure": "fallencrowns:briar_treehouse",
-      "weight": 8
-    },
-    {
-      "structure": "fallencrowns:briar_circle",
-      "weight": 7
-    },
-    {
-      "structure": "fallencrowns:sun_oasis",
-      "weight": 9
-    },
-    {
-      "structure": "fallencrowns:sun_obelisk",
       "weight": 8
     },
     {

@@ -1,0 +1,54 @@
+{
+  "after": "fallencrowns:hold",
+  "level": 2,
+  "giver": "scholar",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "pages",
+      "count": 12
+    },
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    },
+    {
+      "goal": "pages",
+      "count": 24
+    },
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:voidsteel_tome",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "legendary",
+          "bonuses": {
+            "magic": 13,
+            "focus": 8,
+            "might": 10,
+            "slaying": 13
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.whole_story\", \"color\": \"#FFB43C\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.whole_story.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 60
+    }
+  ],
+  "xp": 1500
+}

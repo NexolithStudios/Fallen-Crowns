@@ -1,16 +1,18 @@
 package com.nexolith.fallencrowns.entity;
 
+import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.effect.ModEffects;
+import com.nexolith.fallencrowns.entity.MobKind.Rank;
 import com.nexolith.fallencrowns.item.ModItems;
 import com.nexolith.fallencrowns.magic.Spell;
 import com.nexolith.fallencrowns.magic.SpellEntity;
 import com.nexolith.fallencrowns.net.ToastPayload;
 import com.nexolith.fallencrowns.particle.ModParticles;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,9 +34,11 @@ final class MobActions {
 
   static void hit(RealmMob mob, double range, float arc, float power) {
     mob.playSound(
-      SoundEvents.PLAYER_ATTACK_SWEEP,
+      mob.kind().rank == Rank.MOB
+        ? ModSounds.SWING.get()
+        : ModSounds.SWING_HEAVY.get(),
       1,
-      mob.kind().isBoss() ? 0.5F : 0.8F
+      mob.kind().isBoss() ? 0.8F : 1
     );
     Vec3 look = mob.facing();
     double limit = Math.cos(Math.toRadians(arc / 2));
@@ -51,8 +55,14 @@ final class MobActions {
     Vec3 center = mob
       .position()
       .add(mob.facing().scale(mob.getBbWidth() / 2 + radius * 0.4));
-    SpellEntity.show(Spell.SHOCKWAVE, mob.kind().realm, mob, center);
-    mob.playSound(SoundEvents.GENERIC_EXPLODE.value(), 1, 0.7F);
+    SpellEntity.show(Spell.SHOCKWAVE, mob.realm(), mob, center);
+    mob.playSound(
+      mob.kind().rank == Rank.MOB
+        ? ModSounds.HIT_HEAVY.get()
+        : ModSounds.SLAM.get(),
+      1,
+      mob.kind().isBoss() ? 0.9F : 1.1F
+    );
     for (LivingEntity target : near(mob, radius * 1.5 + mob.getBbWidth())) {
       double distance = target.position().subtract(center).horizontalDistance();
       if (distance > radius + target.getBbWidth() / 2) continue;
@@ -103,7 +113,7 @@ final class MobActions {
       float turn = (i - (count - 1) / 2F) * spread * Mth.DEG_TO_RAD;
       SpellEntity.shoot(
         spell,
-        mob.kind().realm,
+        mob.realm(),
         mob,
         aim.yRot(turn),
         mob.damage(power)
@@ -133,7 +143,7 @@ final class MobActions {
       arrow.shoot(aim.x, aim.y + lift, aim.z, ARROW_SPEED, 5);
       mob.level().addFreshEntity(arrow);
     }
-    mob.playSound(SoundEvents.SKELETON_SHOOT, 1, 1);
+    mob.playSound(ModSounds.BOW.get(), 1, 1);
   }
 
   static void mark(RealmMob mob, int count) {
@@ -148,7 +158,7 @@ final class MobActions {
         center.add(Math.cos(angle) * away, 1, Math.sin(angle) * away)
       );
       mob.marks.add(at);
-      SpellEntity.show(Spell.MAGIC_CIRCLE, mob.kind().realm, mob, at);
+      SpellEntity.show(Spell.MAGIC_CIRCLE, mob.realm(), mob, at);
     }
   }
 
@@ -157,7 +167,7 @@ final class MobActions {
       SpellEntity.place(
         mob.level(),
         spell,
-        mob.kind().realm,
+        mob.realm(),
         mob,
         at,
         mob.damage(power)
@@ -173,7 +183,7 @@ final class MobActions {
         Vec3 at = mouth.add(look.scale(far)).subtract(0, far * 0.18, 0);
         double wide = far * Math.tan(Math.toRadians(arc / 2)) * 0.5;
         level.sendParticles(
-          ModParticles.of(mob.kind().realm, "wisp"),
+          ModParticles.of(mob.realm(), "wisp"),
           at.x,
           at.y,
           at.z,
@@ -185,7 +195,6 @@ final class MobActions {
         );
       }
     }
-    mob.playSound(SoundEvents.BLAZE_SHOOT, 0.6F, 0.6F);
     double limit = Math.cos(Math.toRadians(arc / 2));
     for (LivingEntity target : near(mob, range)) {
       Vec3 way = target.position().subtract(mob.position()).multiply(1, 0, 1);
@@ -203,11 +212,7 @@ final class MobActions {
   }
 
   static void roar(RealmMob mob, double strength) {
-    mob.playSound(
-      SoundEvents.RAVAGER_ROAR,
-      2,
-      mob.kind().isBoss() ? 0.6F : 0.8F
-    );
+    mob.playSound(ModSounds.ROAR.get(), 1, mob.kind().isBoss() ? 0.85F : 1.1F);
     for (LivingEntity target : near(mob, 7)) {
       target.knockback(
         strength,
@@ -232,7 +237,7 @@ final class MobActions {
         level,
         mob.position().add(Math.cos(angle) * 4, 1.5, Math.sin(angle) * 4)
       );
-      SpellEntity.show(Spell.MAGIC_CIRCLE, mob.kind().realm, mob, at);
+      SpellEntity.show(Spell.MAGIC_CIRCLE, mob.realm(), mob, at);
       RealmMob helper = ModEntities.mob(id).create(level);
       if (helper == null) continue;
       helper.moveTo(at.x, at.y, at.z, mob.getYRot(), 0);
@@ -257,7 +262,7 @@ final class MobActions {
       Vec3 look = Vec3.directionFromRotation(0, target.getYRot());
       spot = target.position().subtract(look.scale(3));
     }
-    mob.playSound(SoundEvents.ENDERMAN_TELEPORT, 1, 0.8F);
+    mob.playSound(ModSounds.cast(Realm.VOID), 1, 1);
     if (
       !isOpen(target, spot) || !mob.randomTeleport(spot.x, spot.y, spot.z, true)
     ) {
@@ -295,7 +300,7 @@ final class MobActions {
     }
     if (mob.level() instanceof ServerLevel level) {
       level.sendParticles(
-        ModParticles.of(mob.kind().realm, "wisp"),
+        ModParticles.of(mob.realm(), "wisp"),
         mob.getX(),
         mob.getY(0.6),
         mob.getZ(),
@@ -310,7 +315,7 @@ final class MobActions {
 
   /** The Horn Knight's horn: the whole castle hears where you are. */
   static void horn(RealmMob mob) {
-    mob.playSound(SoundEvents.RAID_HORN.value(), 6, 0.8F);
+    mob.playSound(ModSounds.HORN.get(), 1, 1);
     for (Player player : mob
       .level()
       .getEntitiesOfClass(Player.class, mob.getBoundingBox().inflate(40))) {
@@ -318,16 +323,21 @@ final class MobActions {
       if (player instanceof ServerPlayer server) {
         PacketDistributor.sendToPlayer(
           server,
-          new ToastPayload("horn_sounded", mob.kind().realm.id)
+          new ToastPayload("horn_sounded", mob.realm().id)
         );
       }
     }
-    rally(mob);
+    gather(mob);
   }
 
   static void rally(RealmMob mob) {
+    if (mob.kind().bandit) mob.playSound(ModSounds.HORN.get(), 1, 1.25F);
+    else mob.playSound(ModSounds.HOWL.get(), 1, 1);
+    gather(mob);
+  }
+
+  private static void gather(RealmMob mob) {
     LivingEntity target = mob.getTarget();
-    mob.playSound(SoundEvents.WOLF_HOWL, 2, 0.7F);
     for (RealmMob friend : mob
       .level()
       .getEntitiesOfClass(RealmMob.class, mob.getBoundingBox().inflate(32))) {

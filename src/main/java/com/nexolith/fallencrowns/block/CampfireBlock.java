@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns.block;
 
 import com.nexolith.fallencrowns.block.entity.StationBlockEntity;
 import com.nexolith.fallencrowns.net.ModNetwork;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
@@ -64,7 +65,7 @@ public class CampfireBlock extends ForgeBlock {
       level.playSound(
         null,
         pos,
-        SoundEvents.FLINTANDSTEEL_USE,
+        ModSounds.IGNITE.get(),
         SoundSource.BLOCKS,
         1,
         1

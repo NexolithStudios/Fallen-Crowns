@@ -9,6 +9,7 @@
   "downfall": 0.0,
   "effects": {
     "fog_color": 15916196,
+    "ambient_sound": "fallencrowns:air.golden_dunes",
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,

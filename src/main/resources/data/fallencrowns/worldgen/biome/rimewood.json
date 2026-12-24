@@ -9,6 +9,7 @@
   "downfall": 0.7,
   "effects": {
     "fog_color": 14478330,
+    "ambient_sound": "fallencrowns:air.rimewood",
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -118,6 +119,12 @@
         "weight": 4,
         "minCount": 1,
         "maxCount": 3
+      },
+      {
+        "type": "fallencrowns:frost_bear",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],

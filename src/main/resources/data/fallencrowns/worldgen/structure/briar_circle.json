@@ -9,5 +9,6 @@
   "max_slope": 9,
   "foundation": {
     "Name": "minecraft:dirt"
-  }
+  },
+  "beside": "fallencrowns:briar_court"
 }

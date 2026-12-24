@@ -130,7 +130,7 @@ public final class ModEntities {
 
   private static EntityType<RealmMob> build(MobKind kind) {
     EntityType.Builder<RealmMob> builder = EntityType.Builder.<RealmMob>of(
-      RealmMob::new,
+      kind.id.equals("first_king") ? FirstKing::new : RealmMob::new,
       MobCategory.MONSTER
     )
       .sized(kind.width, kind.height)

@@ -1,0 +1,51 @@
+{
+  "after": "fallencrowns:hold",
+  "level": 15,
+  "giver": "scholar",
+  "offer": 3,
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:royal_dragon_nest"
+    },
+    {
+      "goal": "deed",
+      "what": "dragon_hatched"
+    },
+    {
+      "goal": "deed",
+      "what": "first_flight"
+    },
+    {
+      "goal": "talk",
+      "who": "scholar",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:storm_amulet",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "magic": 10,
+            "might": 8,
+            "fortune": 10
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.nine_fingers\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.nine_fingers.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 40
+    }
+  ],
+  "xp": 1000
+}

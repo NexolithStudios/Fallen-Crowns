@@ -5,9 +5,9 @@ import com.nexolith.fallencrowns.entity.RealmMob;
 import com.nexolith.fallencrowns.net.ModNetwork;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -101,10 +101,12 @@ public final class Stagger {
       .playSound(
         null,
         target.blockPosition(),
-        SoundEvents.SHIELD_BREAK,
+        target.getMaxHealth() > 100
+          ? ModSounds.GUARD_BREAK.get()
+          : ModSounds.STAGGER.get(),
         SoundSource.PLAYERS,
-        1.0F,
-        0.7F
+        1,
+        1
       );
   }
 

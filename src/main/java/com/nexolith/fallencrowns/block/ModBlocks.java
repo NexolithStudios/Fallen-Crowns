@@ -3,6 +3,7 @@ package com.nexolith.fallencrowns.block;
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.item.ModItems;
+import com.nexolith.fallencrowns.mount.DragonBreed;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -80,6 +81,22 @@ public final class ModBlocks {
           .noOcclusion()
       )
   );
+  public static final DeferredBlock<CrownGateBlock> CROWN_GATE = add(
+    "crown_gate",
+    () ->
+      new CrownGateBlock(
+        stone()
+          .strength(6, 1200)
+          .lightLevel(state -> state.getValue(CrownGateBlock.OPEN) ? 15 : 6)
+          .noOcclusion()
+      )
+  );
+  public static final DeferredBlock<CrownGatePartBlock> CROWN_GATE_PART =
+    BLOCKS.register("crown_gate_part", () ->
+      new CrownGatePartBlock(
+        stone().strength(6, 1200).noOcclusion().noLootTable()
+      )
+    );
   public static final DeferredBlock<DecorBlock> ARCANE_LECTERN = decor(
     "arcane_lectern",
     wood().lightLevel(state -> 6),
@@ -123,7 +140,27 @@ public final class ModBlocks {
   public static final Map<Realm, DeferredBlock<RealmChestBlock>> CHESTS =
     new EnumMap<>(Realm.class);
 
+  public static final Map<
+    DragonBreed,
+    DeferredBlock<DragonEggBlock>
+  > DRAGON_EGGS = new EnumMap<>(DragonBreed.class);
+
   static {
+    for (DragonBreed breed : DragonBreed.values()) {
+      DRAGON_EGGS.put(
+        breed,
+        add(breed.id + "_dragon_egg", () ->
+          new DragonEggBlock(
+            breed,
+            stone()
+              .strength(0.8F, 1200)
+              .sound(SoundType.BONE_BLOCK)
+              .lightLevel(state -> DragonEggBlock.glow(breed, state))
+              .noOcclusion()
+          )
+        )
+      );
+    }
     for (Realm realm : Realm.values()) {
       CHESTS.put(
         realm,

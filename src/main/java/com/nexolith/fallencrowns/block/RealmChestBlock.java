@@ -3,6 +3,7 @@ package com.nexolith.fallencrowns.block;
 import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.block.entity.RealmChestBlockEntity;
 import com.nexolith.fallencrowns.item.ModItems;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -71,10 +72,10 @@ public class RealmChestBlock extends RealmBlock {
       level.playSound(
         null,
         pos,
-        SoundEvents.IRON_TRAPDOOR_OPEN,
+        ModSounds.UNLOCK.get(),
         SoundSource.BLOCKS,
         1,
-        1.4F
+        1
       );
     }
     return ItemInteractionResult.sidedSuccess(level.isClientSide);

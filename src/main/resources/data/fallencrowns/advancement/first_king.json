@@ -1,0 +1,24 @@
+{
+  "parent": "fallencrowns:crownfall",
+  "display": {
+    "icon": {
+      "id": "fallencrowns:eightfold_crown",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.fallencrowns.first_king.title"
+    },
+    "description": {
+      "translate": "advancement.fallencrowns.first_king.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

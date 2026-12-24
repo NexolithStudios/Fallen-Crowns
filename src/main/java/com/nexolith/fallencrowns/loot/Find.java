@@ -3,6 +3,7 @@ package com.nexolith.fallencrowns.loot;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.nexolith.fallencrowns.Realm;
+import com.nexolith.fallencrowns.item.KingmakerItem;
 import com.nexolith.fallencrowns.item.ModComponents;
 import com.nexolith.fallencrowns.item.RealmArmorItem;
 import com.nexolith.fallencrowns.item.RealmBowItem;
@@ -102,8 +103,12 @@ public record Find(Quality quality, Map<Bonus, Integer> bonuses) {
     );
   }
 
-  /** From 1 to 8, or 0 for things without a realm. */
+  /** From 1 to 8, or 0 for things without a realm. His own things are 9. */
   public static int tier(Item item) {
+    if (
+      item instanceof KingmakerItem ||
+      (item instanceof RealmArmorItem armor && armor.isCrownforged())
+    ) return 9;
     Realm realm = realm(item);
     return realm == null ? 0 : realm.tier();
   }

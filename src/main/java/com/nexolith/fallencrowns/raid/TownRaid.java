@@ -10,6 +10,7 @@ import com.nexolith.fallencrowns.power.Powers;
 import com.nexolith.fallencrowns.quest.TownGuard;
 import com.nexolith.fallencrowns.quest.Townsfolk;
 import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +20,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -78,10 +78,10 @@ public final class TownRaid {
     level.playSound(
       null,
       town.square(),
-      SoundEvents.BELL_BLOCK,
+      ModSounds.ALARM.get(),
       SoundSource.BLOCKS,
-      8,
-      0.8F
+      2,
+      1
     );
     tell(Component.translatable("raid.fallencrowns.warning"));
   }
@@ -299,7 +299,7 @@ public final class TownRaid {
     level.playSound(
       null,
       town.square(),
-      SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,
+      ModSounds.VICTORY.get(),
       SoundSource.PLAYERS,
       4,
       1
@@ -366,7 +366,7 @@ public final class TownRaid {
     return town.radius() + FIELD;
   }
 
-  private boolean isNear(ServerPlayer player) {
+  boolean isNear(ServerPlayer player) {
     return (
       player.serverLevel() == level &&
       player.blockPosition().closerThan(town.square(), field())
@@ -383,14 +383,7 @@ public final class TownRaid {
   }
 
   private void horn(BlockPos pos) {
-    level.playSound(
-      null,
-      pos,
-      SoundEvents.RAID_HORN.value(),
-      SoundSource.HOSTILE,
-      10,
-      1
-    );
+    level.playSound(null, pos, ModSounds.HORN.get(), SoundSource.HOSTILE, 2, 1);
   }
 
   private Component side(BlockPos camp) {

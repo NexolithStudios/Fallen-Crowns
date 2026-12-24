@@ -1,0 +1,43 @@
+{
+  "chapter": 8,
+  "after": "fallencrowns:sun",
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:storm_shrine",
+      "near": "fallencrowns:stormspire",
+      "page": "storm_1"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:storm_valkyrie",
+      "at": "fallencrowns:stormspire"
+    },
+    {
+      "goal": "crown",
+      "what": "storm",
+      "at": "fallencrowns:stormspire"
+    },
+    {
+      "goal": "talk",
+      "who": "captain",
+      "at": "fallencrowns:crownrest",
+      "say": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 38
+    },
+    {
+      "id": "fallencrowns:recall_scroll",
+      "count": 3
+    },
+    {
+      "id": "fallencrowns:charged_core",
+      "count": 2
+    }
+  ],
+  "xp": 750
+}

@@ -1,0 +1,18 @@
+{
+  "type": "fallencrowns:castle",
+  "biomes": "#fallencrowns:has_structure/royal_dragon_nest",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "fallencrowns:royal_dragon_nest",
+  "ground": "WORLD_SURFACE_WG",
+  "max_slope": 11,
+  "foundation": {
+    "Name": "minecraft:dirt"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "after": "fallencrowns:briar",
+  "level": 20,
+  "giver": "cousin",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "slay",
+      "what": "#fallencrowns:realm/sun",
+      "count": 8
+    },
+    {
+      "goal": "talk",
+      "who": "cousin",
+      "at": "fallencrowns:sun_oasis",
+      "say": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:sun_ring",
+      "count": 1
+    },
+    {
+      "id": "fallencrowns:golden_tart",
+      "count": 3
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 24
+    }
+  ],
+  "xp": 600
+}

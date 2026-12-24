@@ -162,6 +162,18 @@ public final class ModEffects {
     EFFECTS.register("rested", () ->
       new TickEffect(MobEffectCategory.BENEFICIAL, 0xF2C879, entity -> {})
     );
+  /** A hot meal against the cold, a cold one against the heat. See Climate. */
+  public static final DeferredHolder<MobEffect, MobEffect> WARMED =
+    EFFECTS.register("warmed", () ->
+      new TickEffect(MobEffectCategory.BENEFICIAL, 0xFF9A3C, entity -> {})
+    );
+  public static final DeferredHolder<MobEffect, MobEffect> REFRESHED =
+    EFFECTS.register("refreshed", () ->
+      new TickEffect(MobEffectCategory.BENEFICIAL, 0x6CC8FF, entity -> {})
+    );
+  /** That's what raw water does. Makes thirsty, see Survival. */
+  public static final DeferredHolder<MobEffect, MobEffect> UPSET_STOMACH =
+    harmful("upset_stomach", 0x8EAA48, entity -> {});
   /** Staves and tomes recharge at once. See SkillEffects. */
   public static final DeferredHolder<MobEffect, MobEffect> OVERLOAD =
     EFFECTS.register("overload", () ->

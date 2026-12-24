@@ -9,6 +9,7 @@
   "downfall": 0.5,
   "effects": {
     "fog_color": 12905712,
+    "ambient_sound": "fallencrowns:air.pearl_reef",
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -197,6 +198,12 @@
         "maxCount": 2,
         "minCount": 1,
         "weight": 2
+      },
+      {
+        "type": "fallencrowns:hippocamp",
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 3
       }
     ]
   },

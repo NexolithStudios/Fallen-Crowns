@@ -6,10 +6,10 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/** Client to server: what the player picked in the talk screen. */
+/** Client to server: the topic that the hero picked. */
 public record DialogueChoicePayload(
   int entityId,
-  int choice
+  String choice
 ) implements CustomPacketPayload {
   public static final Type<DialogueChoicePayload> TYPE = new Type<>(
     FallenCrowns.id("dialogue_choice")
@@ -21,7 +21,7 @@ public record DialogueChoicePayload(
   > CODEC = StreamCodec.composite(
     ByteBufCodecs.VAR_INT,
     DialogueChoicePayload::entityId,
-    ByteBufCodecs.VAR_INT,
+    ByteBufCodecs.STRING_UTF8,
     DialogueChoicePayload::choice,
     DialogueChoicePayload::new
   );

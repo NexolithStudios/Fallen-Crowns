@@ -4,11 +4,11 @@ import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.magic.Casting;
 import com.nexolith.fallencrowns.magic.Spell;
 import com.nexolith.fallencrowns.skill.SkillEffects;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -40,7 +40,7 @@ public class TomeItem extends GeoMagicItem {
     ItemStack stack = player.getItemInHand(hand);
     if (player.isShiftKeyDown()) {
       stack.set(ModComponents.PAGE.get(), 1 - page(stack));
-      player.playSound(SoundEvents.BOOK_PAGE_TURN, 1, 1);
+      player.playSound(ModSounds.PAGE.get(), 1, 1);
       player.displayClientMessage(name(spell(stack)), true);
       return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

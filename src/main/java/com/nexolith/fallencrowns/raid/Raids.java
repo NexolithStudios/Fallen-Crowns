@@ -40,6 +40,13 @@ public final class Raids {
     return RUNNING.get(town.square());
   }
 
+  /** Does this hero stand in the middle of an attack? */
+  public static boolean isAround(ServerPlayer player) {
+    return RUNNING.values()
+      .stream()
+      .anyMatch(raid -> raid.isNear(player));
+  }
+
   /** After a raid the enemy needs a day before anyone can challenge it. */
   public static boolean canStart(ServerLevel level, Town town) {
     return (

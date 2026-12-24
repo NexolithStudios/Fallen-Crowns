@@ -10,5 +10,6 @@
   "cellar": 10,
   "foundation": {
     "Name": "minecraft:sandstone"
-  }
+  },
+  "beside": "fallencrowns:sunken_tomb"
 }

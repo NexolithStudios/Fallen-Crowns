@@ -7,6 +7,7 @@ import com.nexolith.fallencrowns.loot.Gear;
 import com.nexolith.fallencrowns.net.StaminaPayload;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.Skill;
+import com.nexolith.fallencrowns.survival.Survival;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -47,7 +48,9 @@ public final class Stamina {
   public static float get(Player player) {
     Used used = player.getData(USED);
     long refilling = player.level().getGameTime() - used.time() - REFILL_DELAY;
-    float missing = used.amount() - Math.max(0, refilling) * REFILL_PER_TICK;
+    float refilled =
+      Math.max(0, refilling) * REFILL_PER_TICK * Survival.breath(player);
+    float missing = used.amount() - refilled;
     return max(player) - Math.max(0, missing);
   }
 
@@ -63,6 +66,7 @@ public final class Stamina {
       USED,
       new Used(max(player) - left + amount, player.level().getGameTime())
     );
+    if (player instanceof ServerPlayer server) Survival.tire(server, amount);
     return true;
   }
 

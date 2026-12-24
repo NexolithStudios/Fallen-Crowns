@@ -9,6 +9,7 @@
   "downfall": 0.9,
   "effects": {
     "fog_color": 9674940,
+    "ambient_sound": "fallencrowns:air.stormreach",
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -107,6 +108,12 @@
         "weight": 8,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "fallencrowns:gryphon",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],

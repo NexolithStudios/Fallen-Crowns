@@ -1,0 +1,69 @@
+{
+  "chapter": 4,
+  "after": "fallencrowns:ember",
+  "steps": [
+    {
+      "goal": "talk",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 4,
+      "gives": [
+        {
+          "id": "minecraft:potion",
+          "count": 1,
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:long_water_breathing"
+            }
+          }
+        },
+        {
+          "id": "minecraft:potion",
+          "count": 1,
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:long_water_breathing"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "goal": "visit",
+      "at": "fallencrowns:tide_wreck",
+      "near": "fallencrowns:sunken_palace",
+      "page": "tide_1"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:tidebreaker",
+      "at": "fallencrowns:sunken_palace"
+    },
+    {
+      "goal": "crown",
+      "what": "tide",
+      "at": "fallencrowns:sunken_palace"
+    },
+    {
+      "goal": "talk",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 22
+    },
+    {
+      "id": "fallencrowns:hunters_stew",
+      "count": 4
+    },
+    {
+      "id": "fallencrowns:awakening_dust",
+      "count": 3
+    }
+  ],
+  "xp": 350
+}

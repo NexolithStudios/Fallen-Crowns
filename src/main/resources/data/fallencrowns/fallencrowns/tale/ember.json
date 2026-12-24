@@ -1,0 +1,69 @@
+{
+  "chapter": 3,
+  "after": "fallencrowns:hold",
+  "steps": [
+    {
+      "goal": "talk",
+      "who": "blacksmith",
+      "at": "fallencrowns:crownrest",
+      "say": 3,
+      "gives": [
+        {
+          "id": "minecraft:potion",
+          "count": 1,
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:fire_resistance"
+            }
+          }
+        },
+        {
+          "id": "minecraft:potion",
+          "count": 1,
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:fire_resistance"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "goal": "visit",
+      "at": "fallencrowns:ember_watch",
+      "near": "fallencrowns:ashen_forge",
+      "page": "ember_1"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:forgemaster",
+      "at": "fallencrowns:ashen_forge"
+    },
+    {
+      "goal": "crown",
+      "what": "ember",
+      "at": "fallencrowns:ashen_forge"
+    },
+    {
+      "goal": "talk",
+      "who": "blacksmith",
+      "at": "fallencrowns:crownrest",
+      "say": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 18
+    },
+    {
+      "id": "fallencrowns:fine_whetstone",
+      "count": 2
+    },
+    {
+      "id": "fallencrowns:awakening_dust",
+      "count": 2
+    }
+  ],
+  "xp": 250
+}

@@ -1,0 +1,49 @@
+{
+  "chapter": 6,
+  "after": "fallencrowns:frost",
+  "steps": [
+    {
+      "goal": "talk",
+      "who": "merchant",
+      "at": "fallencrowns:crownrest",
+      "say": 4
+    },
+    {
+      "goal": "visit",
+      "at": "fallencrowns:briar_circle",
+      "near": "fallencrowns:briar_court",
+      "page": "briar_1"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:elderwood_guardian",
+      "at": "fallencrowns:briar_court"
+    },
+    {
+      "goal": "crown",
+      "what": "briar",
+      "at": "fallencrowns:briar_court"
+    },
+    {
+      "goal": "talk",
+      "who": "merchant",
+      "at": "fallencrowns:crownrest",
+      "say": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 30
+    },
+    {
+      "id": "fallencrowns:purifying_draught",
+      "count": 3
+    },
+    {
+      "id": "fallencrowns:crown_shard",
+      "count": 1
+    }
+  ],
+  "xp": 550
+}

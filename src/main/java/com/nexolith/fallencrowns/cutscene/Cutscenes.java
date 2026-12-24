@@ -2,11 +2,11 @@ package com.nexolith.fallencrowns.cutscene;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.nexolith.fallencrowns.FallenCrowns;
-import com.nexolith.fallencrowns.Realm;
+import com.nexolith.fallencrowns.entity.MobKind;
+import com.nexolith.fallencrowns.entity.MobKinds;
 import com.nexolith.fallencrowns.entity.ModEntities;
 import com.nexolith.fallencrowns.entity.RealmMob;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -220,7 +220,10 @@ public final class Cutscenes {
             Commands.argument("boss", StringArgumentType.word())
               .suggests((context, builder) ->
                 SharedSuggestionProvider.suggest(
-                  Arrays.stream(Realm.values()).map(realm -> realm.boss),
+                  MobKinds.all()
+                    .stream()
+                    .filter(MobKind::isBoss)
+                    .map(kind -> kind.id),
                   builder
                 )
               )

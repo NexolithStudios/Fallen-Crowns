@@ -1,0 +1,27 @@
+{
+  "after": "fallencrowns:road",
+  "level": 5,
+  "giver": "merchant",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "deed",
+      "what": "tamed_mount"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:riding_saddle",
+      "count": 1
+    },
+    {
+      "id": "minecraft:apple",
+      "count": 12
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 10
+    }
+  ],
+  "xp": 200
+}

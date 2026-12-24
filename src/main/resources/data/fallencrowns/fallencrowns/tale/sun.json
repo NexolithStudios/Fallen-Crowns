@@ -1,0 +1,50 @@
+{
+  "chapter": 7,
+  "after": "fallencrowns:briar",
+  "steps": [
+    {
+      "goal": "talk",
+      "who": "cousin",
+      "at": "fallencrowns:sun_oasis",
+      "near": "fallencrowns:sunken_tomb",
+      "say": 4
+    },
+    {
+      "goal": "visit",
+      "at": "fallencrowns:sun_obelisk",
+      "near": "fallencrowns:sunken_tomb",
+      "page": "sun_1"
+    },
+    {
+      "goal": "slay",
+      "what": "fallencrowns:tomb_warden",
+      "at": "fallencrowns:sunken_tomb"
+    },
+    {
+      "goal": "crown",
+      "what": "sun",
+      "at": "fallencrowns:sunken_tomb"
+    },
+    {
+      "goal": "talk",
+      "who": "captain",
+      "at": "fallencrowns:crownrest",
+      "say": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 34
+    },
+    {
+      "id": "fallencrowns:stamina_tonic",
+      "count": 3
+    },
+    {
+      "id": "fallencrowns:sun_gem",
+      "count": 2
+    }
+  ],
+  "xp": 650
+}

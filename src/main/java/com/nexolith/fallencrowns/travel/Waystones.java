@@ -8,6 +8,7 @@ import com.nexolith.fallencrowns.net.WaystonesPayload;
 import com.nexolith.fallencrowns.particle.ModParticles;
 import com.nexolith.fallencrowns.skill.HeroXp;
 import com.nexolith.fallencrowns.skill.Heroes;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -81,10 +81,10 @@ public final class Waystones {
     level.playSound(
       null,
       pos,
-      SoundEvents.BEACON_ACTIVATE,
+      ModSounds.WAYSTONE.get(),
       SoundSource.BLOCKS,
       1,
-      1.3F
+      1
     );
     glow(level, Vec3.atCenterOf(pos));
     player.displayClientMessage(
@@ -165,10 +165,10 @@ public final class Waystones {
       pos.x,
       pos.y,
       pos.z,
-      SoundEvents.ILLUSIONER_MIRROR_MOVE,
+      ModSounds.TRAVEL.get(),
       SoundSource.PLAYERS,
       1,
-      0.8F
+      1
     );
     glow(level, pos.add(0, 1, 0));
   }

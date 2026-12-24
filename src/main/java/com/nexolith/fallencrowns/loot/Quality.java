@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns.loot;
 
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
+import java.util.Arrays;
 import java.util.Locale;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -16,7 +17,8 @@ public enum Quality implements StringRepresentable {
   UNCOMMON(0x7BD66B, 1, 1.0F, 0),
   RARE(0x5AA6FF, 2, 1.2F, 1),
   EPIC(0xC77BFF, 3, 1.45F, 2),
-  LEGENDARY(0xFFB43C, 4, 1.75F, 5);
+  LEGENDARY(0xFFB43C, 4, 1.75F, 5),
+  MYTHIC(0xFF5548, 5, 2.15F, 12);
 
   /** Where a find comes from, and the odds from nothing to legendary. */
   public enum Source {
@@ -31,6 +33,9 @@ public enum Quality implements StringRepresentable {
       this.odds = odds;
     }
   }
+
+  /** How much more likely the better ones are in every new age. */
+  private static final float LUCK_PER_AGE = 0.25F;
 
   public static final Codec<Quality> CODEC = StringRepresentable.fromEnum(
     Quality::values
@@ -53,13 +58,22 @@ public enum Quality implements StringRepresentable {
     this.dust = dust;
   }
 
-  /** Null means it stays a plain one. Fortune makes the better ones likelier. */
+  /**
+   * Null means it stays a plain one. Fortune makes the better ones likelier, and
+   * so does the age of the world. Mythic ones only exist from the second age on.
+   */
   @Nullable
-  static Quality roll(RandomSource random, Source source, float fortune) {
-    float[] odds = source.odds.clone();
+  static Quality roll(
+    RandomSource random,
+    Source source,
+    float fortune,
+    int age
+  ) {
+    float[] odds = Arrays.copyOf(source.odds, values().length + 1);
+    odds[MYTHIC.ordinal() + 1] = odds[LEGENDARY.ordinal() + 1] * age * 0.25F;
     float sum = 0;
     for (int i = 0; i < odds.length; i++) {
-      odds[i] *= 1 + fortune * i;
+      odds[i] *= 1 + (fortune + age * LUCK_PER_AGE) * i;
       sum += odds[i];
     }
     float at = random.nextFloat() * sum;
@@ -75,9 +89,17 @@ public enum Quality implements StringRepresentable {
     return bonuses;
   }
 
-  /** Crown shards for the next better quality. */
+  public boolean isBest() {
+    return this == MYTHIC;
+  }
+
+  /** What an altar wants for the next better quality. */
+  public String upgradeItem() {
+    return this == LEGENDARY ? "crownlight" : "crown_shard";
+  }
+
   public int upgradePrice() {
-    return 1 << ordinal();
+    return this == LEGENDARY ? 3 : 1 << ordinal();
   }
 
   public MutableComponent title() {

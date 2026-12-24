@@ -1,5 +1,6 @@
 package com.nexolith.fallencrowns.block;
 
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -47,7 +48,7 @@ public class BrazierBlock extends DecorBlock {
       level.playSound(
         null,
         pos,
-        lit ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRE_EXTINGUISH,
+        lit ? ModSounds.IGNITE.get() : SoundEvents.FIRE_EXTINGUISH,
         SoundSource.BLOCKS,
         0.8F,
         1

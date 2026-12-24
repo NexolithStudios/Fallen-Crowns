@@ -1,0 +1,31 @@
+{
+  "chapter": 1,
+  "opening": "intro",
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:crownrest"
+    },
+    {
+      "goal": "talk",
+      "who": "captain",
+      "at": "fallencrowns:crownrest",
+      "say": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:compass_of_crowns",
+      "count": 1
+    },
+    {
+      "id": "fallencrowns:healing_flask",
+      "count": 3
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 8
+    }
+  ],
+  "xp": 60
+}

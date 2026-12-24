@@ -1,14 +1,16 @@
 package com.nexolith.fallencrowns;
 
+import com.mojang.serialization.Codec;
 import com.nexolith.fallencrowns.combat.Stagger;
 import com.nexolith.fallencrowns.effect.ModEffects;
 import net.minecraft.core.Holder;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 
 /** The eight fallen realms, from easiest to hardest. */
-public enum Realm {
+public enum Realm implements StringRepresentable {
   // @formatter:off
   HOLD("hold", "hold", "kingsteel", "crown_fallen", "fallen_king", "fallen_hold", 0xD8B04A),
   EMBER("ember", "ember", "cindersteel", "crown_ashen", "ashen_dragon", "ashen_forge", 0xFF7A1A),
@@ -20,6 +22,10 @@ public enum Realm {
   VOID("void", "hollow", "voidsteel", "crown_hollow", "hollow_sovereign", "hollow_throne", 0xC65BFF);
 
   // @formatter:on
+
+  public static final Codec<Realm> CODEC = StringRepresentable.fromEnum(
+    Realm::values
+  );
 
   public final String id;
   public final String blocks; // what its bricks and chest are called
@@ -47,8 +53,22 @@ public enum Realm {
     this.color = color;
   }
 
+  @Override
+  public String getSerializedName() {
+    return id;
+  }
+
   public static Realm byIndex(int index) {
     return values()[Math.floorMod(index, values().length)];
+  }
+
+  /** The color of its lamps, its spire and its light behind the First King. */
+  public int light() {
+    return switch (this) {
+      case HOLD -> 0x86C4FF;
+      case BRIAR -> 0xA4E65E;
+      default -> color;
+    };
   }
 
   /** 1 for the Hold up to 8 for the Hollow. */

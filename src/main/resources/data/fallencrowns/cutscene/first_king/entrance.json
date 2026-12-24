@@ -1,0 +1,608 @@
+{
+  "length": 13.6,
+  "mark": 10.5,
+  "shots": [
+    {
+      "from": 0,
+      "to": 3.2,
+      "soft": true,
+      "views": [
+        {
+          "eye": [0, 1.7, 21],
+          "look": [0, 7.4, -9],
+          "fov": 66
+        },
+        {
+          "eye": [0, 1.4, 14.5],
+          "look": [0, 8.2, -9],
+          "fov": 58
+        }
+      ]
+    },
+    {
+      "from": 3.2,
+      "to": 5.7,
+      "soft": true,
+      "views": [
+        {
+          "eye": [2.2, 7.4, -3.4],
+          "look": [0, 7.9, -8.2],
+          "fov": 52
+        },
+        {
+          "eye": [1.3, 7.9, -4.2],
+          "look": [0, 8.3, -8.2],
+          "fov": 47
+        }
+      ]
+    },
+    {
+      "from": 5.7,
+      "to": 8.8,
+      "soft": true,
+      "views": [
+        {
+          "eye": [0, 4.4, 5.4],
+          "look": [0, 11.2, -7.4],
+          "fov": 70
+        },
+        {
+          "eye": [0, 5.2, 3.2],
+          "look": [0, 12.0, -7],
+          "fov": 66
+        }
+      ]
+    },
+    {
+      "from": 8.8,
+      "to": 9.95,
+      "soft": true,
+      "views": [
+        {
+          "eye": [5.0, 9.6, -1.8],
+          "look": [0, 10.8, -6.4],
+          "fov": 60
+        },
+        {
+          "eye": [4.2, 8.4, -0.4],
+          "look": [0, 10.2, -5.6],
+          "fov": 62
+        }
+      ]
+    },
+    {
+      "from": 9.95,
+      "to": 11.7,
+      "soft": true,
+      "views": [
+        {
+          "eye": [-4.8, 0.8, 6.6],
+          "look": [0, 2.6, -1.4],
+          "fov": 68
+        },
+        {
+          "eye": [-3.6, 1.2, 5.6],
+          "look": [0, 3.1, 0],
+          "fov": 62
+        }
+      ]
+    },
+    {
+      "from": 11.7,
+      "to": 13.6,
+      "home": true,
+      "views": [
+        {
+          "eye": [-1.9, 2.6, 13.9],
+          "look": [0, 3.2, 0],
+          "fov": 60
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "at": 0,
+      "do": "fade_in",
+      "until": 0.6
+    },
+    {
+      "at": 0.4,
+      "do": "sound",
+      "id": "fallencrowns:world.altar_start",
+      "size": 1.6,
+      "pitch": 0.6
+    },
+    {
+      "at": 0,
+      "do": "particles",
+      "id": "golden_leaf",
+      "pos": [0, 5, 2],
+      "count": 0.6,
+      "spread": [12, 4, 12],
+      "speed": 0.01,
+      "until": 13.4,
+      "to": [0, -0.02, 0]
+    },
+    {
+      "at": 3.2,
+      "do": "boss",
+      "id": "entrance"
+    },
+    {
+      "at": 3.62,
+      "do": "sound",
+      "id": "fallencrowns:body.heart",
+      "size": 2,
+      "pitch": 0.9
+    },
+    {
+      "at": 4.32,
+      "do": "sound",
+      "id": "fallencrowns:body.heart",
+      "size": 2,
+      "pitch": 0.9
+    },
+    {
+      "at": 4.87,
+      "do": "sound",
+      "id": "fallencrowns:world.ignite",
+      "size": 1.8,
+      "pitch": 0.6
+    },
+    {
+      "at": 4.92,
+      "do": "flash",
+      "until": 5.17,
+      "size": 0.35
+    },
+    {
+      "at": 4.92,
+      "do": "shake",
+      "size": 0.5,
+      "until": 5.52
+    },
+    {
+      "at": 4.92,
+      "do": "particles",
+      "id": "flame",
+      "pos": [0, 9.4, -8.1],
+      "count": 30,
+      "spread": [0.3, 0.3, 0.3],
+      "speed": 0.06
+    },
+    {
+      "at": 5.32,
+      "do": "sound",
+      "id": "fallencrowns:mob.undead.ambient",
+      "size": 1.8,
+      "pitch": 0.5
+    },
+    {
+      "at": 6.02,
+      "do": "sound",
+      "id": "fallencrowns:combat.stagger",
+      "size": 1.4,
+      "pitch": 0.65
+    },
+    {
+      "at": 6.42,
+      "do": "sound",
+      "id": "fallencrowns:world.altar_start",
+      "size": 1.4,
+      "pitch": 0.9
+    },
+    {
+      "at": 6.42,
+      "do": "shake",
+      "size": 0.4,
+      "until": 7.42
+    },
+    {
+      "at": 6.42,
+      "do": "particles",
+      "id": "sun_spark",
+      "pos": [0, 5.4, -7.6],
+      "count": 3,
+      "spread": [1.2, 0.6, 0.8],
+      "speed": 0.05,
+      "until": 8.82
+    },
+    {
+      "at": 7.12,
+      "do": "sound",
+      "id": "fallencrowns:world.light",
+      "size": 1.6,
+      "pos": [-6.51, 1, 27.71]
+    },
+    {
+      "at": 7.12,
+      "do": "spell",
+      "id": "magic_circle.hold",
+      "until": 13.02,
+      "pos": [-6.51, 0.06, 27.71],
+      "size": 2.6
+    },
+    {
+      "at": 7.12,
+      "do": "particles",
+      "id": "hold_spark",
+      "pos": [-6.51, 0.4, 27.71],
+      "count": 40,
+      "spread": [1.6, 0.2, 1.6],
+      "speed": 0.18
+    },
+    {
+      "at": 7.12,
+      "do": "particles",
+      "id": "hold_wisp",
+      "pos": [-6.51, 0.3, 27.71],
+      "count": 1.6,
+      "spread": [1.4, 0.1, 1.4],
+      "speed": 0.01,
+      "until": 11.42,
+      "to": [0, 0.16, 0]
+    },
+    {
+      "at": 7.32,
+      "do": "sound",
+      "id": "fallencrowns:world.light",
+      "size": 1.6,
+      "pitch": 1.122,
+      "pos": [-15.71, 1, 18.51]
+    },
+    {
+      "at": 7.32,
+      "do": "spell",
+      "id": "magic_circle.ember",
+      "until": 13.02,
+      "pos": [-15.71, 0.06, 18.51],
+      "size": 2.6
+    },
+    {
+      "at": 7.32,
+      "do": "particles",
+      "id": "ember_spark",
+      "pos": [-15.71, 0.4, 18.51],
+      "count": 40,
+      "spread": [1.6, 0.2, 1.6],
+      "speed": 0.18
+    },
+    {
+      "at": 7.32,
+      "do": "particles",
+      "id": "ember_wisp",
+      "pos": [-15.71, 0.3, 18.51],
+      "count": 1.6,
+      "spread": [1.4, 0.1, 1.4],
+      "speed": 0.01,
+      "until": 11.42,
+      "to": [0, 0.16, 0]
+    },
+    {
+      "at": 7.52,
+      "do": "sound",
+      "id": "fallencrowns:world.light",
+      "size": 1.6,
+      "pitch": 1.189,
+      "pos": [-15.71, 1, 5.49]
+    },
+    {
+      "at": 7.52,
+      "do": "spell",
+      "id": "magic_circle.tide",
+      "until": 13.02,
+      "pos": [-15.71, 0.06, 5.49],
+      "size": 2.6
+    },
+    {
+      "at": 7.52,
+      "do": "particles",
+      "id": "tide_spark",
+      "pos": [-15.71, 0.4, 5.49],
+      "count": 40,
+      "spread": [1.6, 0.2, 1.6],
+      "speed": 0.18
+    },
+    {
+      "at": 7.52,
+      "do": "particles",
+      "id": "tide_wisp",
+      "pos": [-15.71, 0.3, 5.49],
+      "count": 1.6,
+      "spread": [1.4, 0.1, 1.4],
+      "speed": 0.01,
+      "until": 11.42,
+      "to": [0, 0.16, 0]
+    },
+    {
+      "at": 7.72,
+      "do": "sound",
+      "id": "fallencrowns:world.light",
+      "size": 1.6,
+      "pitch": 1.498,
+      "pos": [-6.51, 1, -3.71]
+    },
+    {
+      "at": 7.72,
+      "do": "spell",
+      "id": "magic_circle.frost",
+      "until": 13.02,
+      "pos": [-6.51, 0.06, -3.71],
+      "size": 2.6
+    },
+    {
+      "at": 7.72,
+      "do": "particles",
+      "id": "frost_spark",
+      "pos": [-6.51, 0.4, -3.71],
+      "count": 40,
+      "spread": [1.6, 0.2, 1.6],
+      "speed": 0.18
+    },
+    {
+      "at": 7.72,
+      "do": "particles",
+      "id": "frost_wisp",
+      "pos": [-6.51, 0.3, -3.71],
+      "count": 1.6,
+      "spread": [1.4, 0.1, 1.4],
+      "speed": 0.01,
+      "until": 11.42,
+      "to": [0, 0.16, 0]
+    },
+    {
+      "at": 7.92,
+      "do": "sound",
+      "id": "fallencrowns:world.light",
+      "size": 1.6,
+      "pitch": 1.335,
+      "pos": [6.51, 1, -3.71]
+    },
+    {
+      "at": 7.92,
+      "do": "spell",
+      "id": "magic_circle.briar",
+      "until": 13.02,
+      "pos": [6.51, 0.06, -3.71],
+      "size": 2.6
+    },
+    {
+      "at": 7.92,
+      "do": "particles",
+      "id": "briar_spark",
+      "pos": [6.51, 0.4, -3.71],
+      "count": 40,
+      "spread": [1.6, 0.2, 1.6],
+      "speed": 0.18
+    },
+    {
+      "at": 7.92,
+      "do": "particles",
+      "id": "briar_wisp",
+      "pos": [6.51, 0.3, -3.71],
+      "count": 1.6,
+      "spread": [1.4, 0.1, 1.4],
+      "speed": 0.01,
+      "until": 11.42,
+      "to": [0, 0.16, 0]
+    },
+    {
+      "at": 8.12,
+      "do": "sound",
+      "id": "fallencrowns:world.light",
+      "size": 1.6,
+      "pitch": 1.189,
+      "pos": [15.71, 1, 5.49]
+    },
+    {
+      "at": 8.12,
+      "do": "spell",
+      "id": "magic_circle.sun",
+      "until": 13.02,
+      "pos": [15.71, 0.06, 5.49],
+      "size": 2.6
+    },
+    {
+      "at": 8.12,
+      "do": "particles",
+      "id": "sun_spark",
+      "pos": [15.71, 0.4, 5.49],
+      "count": 40,
+      "spread": [1.6, 0.2, 1.6],
+      "speed": 0.18
+    },
+    {
+      "at": 8.12,
+      "do": "particles",
+      "id": "sun_wisp",
+      "pos": [15.71, 0.3, 5.49],
+      "count": 1.6,
+      "spread": [1.4, 0.1, 1.4],
+      "speed": 0.01,
+      "until": 11.42,
+      "to": [0, 0.16, 0]
+    },
+    {
+      "at": 8.32,
+      "do": "sound",
+      "id": "fallencrowns:world.light",
+      "size": 1.6,
+      "pitch": 1.122,
+      "pos": [15.71, 1, 18.51]
+    },
+    {
+      "at": 8.32,
+      "do": "spell",
+      "id": "magic_circle.storm",
+      "until": 13.02,
+      "pos": [15.71, 0.06, 18.51],
+      "size": 2.6
+    },
+    {
+      "at": 8.32,
+      "do": "particles",
+      "id": "storm_spark",
+      "pos": [15.71, 0.4, 18.51],
+      "count": 40,
+      "spread": [1.6, 0.2, 1.6],
+      "speed": 0.18
+    },
+    {
+      "at": 8.32,
+      "do": "particles",
+      "id": "storm_wisp",
+      "pos": [15.71, 0.3, 18.51],
+      "count": 1.6,
+      "spread": [1.4, 0.1, 1.4],
+      "speed": 0.01,
+      "until": 11.42,
+      "to": [0, 0.16, 0]
+    },
+    {
+      "at": 8.52,
+      "do": "sound",
+      "id": "fallencrowns:world.light",
+      "size": 1.6,
+      "pitch": 2.0,
+      "pos": [6.51, 1, 27.71]
+    },
+    {
+      "at": 8.52,
+      "do": "spell",
+      "id": "magic_circle.void",
+      "until": 13.02,
+      "pos": [6.51, 0.06, 27.71],
+      "size": 2.6
+    },
+    {
+      "at": 8.52,
+      "do": "particles",
+      "id": "void_spark",
+      "pos": [6.51, 0.4, 27.71],
+      "count": 40,
+      "spread": [1.6, 0.2, 1.6],
+      "speed": 0.18
+    },
+    {
+      "at": 8.52,
+      "do": "particles",
+      "id": "void_wisp",
+      "pos": [6.51, 0.3, 27.71],
+      "count": 1.6,
+      "spread": [1.4, 0.1, 1.4],
+      "speed": 0.01,
+      "until": 11.42,
+      "to": [0, 0.16, 0]
+    },
+    {
+      "at": 8.97,
+      "do": "sound",
+      "id": "fallencrowns:world.altar_done",
+      "size": 1.4,
+      "pitch": 0.8
+    },
+    {
+      "at": 9.02,
+      "do": "flash",
+      "until": 9.37,
+      "size": 0.55
+    },
+    {
+      "at": 9.02,
+      "do": "shake",
+      "size": 0.7,
+      "until": 9.62
+    },
+    {
+      "at": 9.02,
+      "do": "particles",
+      "id": "sun_spark",
+      "pos": [0, 11, -6.4],
+      "count": 60,
+      "spread": [1.6, 1.6, 0.6],
+      "speed": 0.16
+    },
+    {
+      "at": 9.72,
+      "do": "sound",
+      "id": "fallencrowns:combat.swing_heavy",
+      "size": 1.5,
+      "pitch": 0.65
+    },
+    {
+      "at": 10.3,
+      "do": "sound",
+      "id": "fallencrowns:boss.slam",
+      "pitch": 0.75
+    },
+    {
+      "at": 10.32,
+      "do": "sound",
+      "id": "fallencrowns:gate.close",
+      "pitch": 0.8
+    },
+    {
+      "at": 10.32,
+      "do": "flash",
+      "until": 10.62,
+      "size": 0.5
+    },
+    {
+      "at": 10.32,
+      "do": "shake",
+      "size": 1.7,
+      "until": 11.22
+    },
+    {
+      "at": 10.32,
+      "do": "spell",
+      "id": "shockwave.sun",
+      "until": 11.82,
+      "pos": [0, 0.06, -0.4],
+      "size": 1.45
+    },
+    {
+      "at": 10.32,
+      "do": "particles",
+      "id": "slam_dust",
+      "pos": [0, 0.2, -0.6],
+      "count": 26,
+      "spread": [2.2, 0.1, 1.6],
+      "speed": 0.06
+    },
+    {
+      "at": 10.32,
+      "do": "particles",
+      "id": "sun_spark",
+      "pos": [0, 0.3, 0],
+      "count": 50,
+      "spread": [2.0, 0.2, 1.6],
+      "speed": 0.16
+    },
+    {
+      "at": 10.37,
+      "do": "player",
+      "id": "brace",
+      "until": 11.82
+    },
+    {
+      "at": 10.92,
+      "do": "sound",
+      "id": "fallencrowns:boss.roar",
+      "pitch": 0.7
+    },
+    {
+      "at": 11.72,
+      "do": "sound",
+      "id": "fallencrowns:magic.hold.cast",
+      "size": 1.3,
+      "pitch": 0.6
+    },
+    {
+      "at": 11.02,
+      "do": "title",
+      "until": 13.52
+    }
+  ]
+}

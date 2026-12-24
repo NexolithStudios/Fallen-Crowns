@@ -5,13 +5,13 @@ import com.nexolith.fallencrowns.client.DodgeClient;
 import com.nexolith.fallencrowns.skill.Heroes;
 import com.nexolith.fallencrowns.skill.Skill;
 import com.nexolith.fallencrowns.skill.SkillEffects;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import com.nexolith.fallencrowns.trinket.TrinketEffects;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -99,10 +99,10 @@ public final class Dodge {
       .playSound(
         player,
         player.blockPosition(),
-        SoundEvents.PLAYER_ATTACK_NODAMAGE,
+        ModSounds.DODGE.get(),
         SoundSource.PLAYERS,
-        1.0F,
-        1.4F
+        1,
+        1
       );
   }
 

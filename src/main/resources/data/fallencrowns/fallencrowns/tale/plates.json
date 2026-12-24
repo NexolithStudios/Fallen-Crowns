@@ -1,0 +1,68 @@
+{
+  "after": "fallencrowns:bed",
+  "level": 6,
+  "giver": "innkeeper",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "bring",
+      "what": "fallencrowns:ember_chili",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 1
+    },
+    {
+      "goal": "bring",
+      "what": "fallencrowns:tide_chowder",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 1
+    },
+    {
+      "goal": "bring",
+      "what": "fallencrowns:frostberry_pie",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 1
+    },
+    {
+      "goal": "bring",
+      "what": "fallencrowns:forest_skewer",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 1
+    },
+    {
+      "goal": "bring",
+      "what": "fallencrowns:kings_roast",
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:cindersteel_warhammer",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "might": 5,
+            "crushing": 13,
+            "leech": 2
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.good_ladle\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.good_ladle.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 20
+    }
+  ],
+  "xp": 400
+}

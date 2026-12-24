@@ -92,7 +92,7 @@ final class CutsceneOverlay {
         name +
         (CutsceneClient.show.victory() ? ".defeat" : "")
     );
-    int color = boss.kind().realm.color;
+    int color = boss.kind().color();
     int middle = graphics.guiWidth() / 2;
     int y = (int) (graphics.guiHeight() * 0.68);
     float scale = Math.min(3, graphics.guiWidth() / 160F);

@@ -10,5 +10,6 @@
   "cellar": 9,
   "foundation": {
     "Name": "minecraft:dirt"
-  }
+  },
+  "beside": "fallencrowns:fallen_hold"
 }

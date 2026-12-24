@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns.item;
 
 import com.mojang.serialization.Codec;
 import com.nexolith.fallencrowns.FallenCrowns;
+import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.loot.Find;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -45,6 +46,23 @@ public final class ModComponents {
     DataComponentType<Integer>
   > PAGE = number("page");
 
+  /** How much water is left in a waterskin. */
+  public static final DeferredHolder<
+    DataComponentType<?>,
+    DataComponentType<Integer>
+  > SIPS = number("sips");
+
+  /** Water that nobody boiled. */
+  public static final DeferredHolder<
+    DataComponentType<?>,
+    DataComponentType<Boolean>
+  > RAW = COMPONENTS.register("raw", () ->
+    DataComponentType.<Boolean>builder()
+      .persistent(Codec.BOOL)
+      .networkSynchronized(ByteBufCodecs.BOOL)
+      .build()
+  );
+
   /** The quality and bonuses of a find. */
   public static final DeferredHolder<
     DataComponentType<?>,
@@ -53,6 +71,19 @@ public final class ModComponents {
     DataComponentType.<Find>builder()
       .persistent(Find.CODEC)
       .networkSynchronized(Find.STREAM_CODEC)
+      .build()
+  );
+
+  /** Whose lost page this is. */
+  public static final DeferredHolder<
+    DataComponentType<?>,
+    DataComponentType<Realm>
+  > REALM = COMPONENTS.register("realm", () ->
+    DataComponentType.<Realm>builder()
+      .persistent(Realm.CODEC)
+      .networkSynchronized(
+        ByteBufCodecs.VAR_INT.map(Realm::byIndex, Realm::ordinal)
+      )
       .build()
   );
 

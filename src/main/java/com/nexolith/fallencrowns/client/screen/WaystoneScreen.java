@@ -2,6 +2,7 @@ package com.nexolith.fallencrowns.client.screen;
 
 import com.nexolith.fallencrowns.FallenCrowns;
 import com.nexolith.fallencrowns.net.TravelPayload;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import com.nexolith.fallencrowns.travel.Waystone;
 import com.nexolith.fallencrowns.travel.Waystones;
 import java.util.ArrayList;
@@ -16,7 +17,6 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -277,7 +277,7 @@ public class WaystoneScreen extends Screen {
     );
     minecraft
       .getSoundManager()
-      .play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 0.8F));
+      .play(SimpleSoundInstance.forUI(ModSounds.TOAST.get(), 1));
     onClose();
     return true;
   }

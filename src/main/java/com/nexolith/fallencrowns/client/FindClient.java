@@ -8,6 +8,7 @@ import com.nexolith.fallencrowns.item.ModItems;
 import com.nexolith.fallencrowns.loot.Bonus;
 import com.nexolith.fallencrowns.loot.Find;
 import com.nexolith.fallencrowns.loot.Quality;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -17,7 +18,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -58,8 +58,14 @@ public final class FindClient {
     Quality quality = find.quality();
     lines.add(hint("forge"));
     lines.add(hint("altar", quality.rerollPrice()));
-    if (quality != Quality.LEGENDARY) {
-      lines.add(hint("shards", quality.upgradePrice()));
+    if (!quality.isBest()) {
+      lines.add(
+        hint(
+          "upgrade",
+          quality.upgradePrice(),
+          Component.translatable("item.fallencrowns." + quality.upgradeItem())
+        )
+      );
     }
   }
 
@@ -171,8 +177,8 @@ public final class FindClient {
       }
       float pitch = find.quality() == Quality.EPIC ? 1.2F : 0.8F;
       item.playSound(
-        SoundEvents.AMETHYST_BLOCK_RESONATE,
-        2,
+        ModSounds.FIND.get(),
+        1,
         pitch + Mth.randomBetween(item.getRandom(), 0, 0.1F)
       );
     }

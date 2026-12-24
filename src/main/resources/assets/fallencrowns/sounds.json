@@ -1,0 +1,1169 @@
+{
+  "air.ashen_wastes": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/ashen_wastes",
+        "stream": true
+      }
+    ]
+  },
+  "air.crownfall": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/crownfall",
+        "stream": true
+      }
+    ]
+  },
+  "air.golden_dunes": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/golden_dunes",
+        "stream": true
+      }
+    ]
+  },
+  "air.hollow_marches": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/hollow_marches",
+        "stream": true
+      }
+    ]
+  },
+  "air.kings_vale": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/kings_vale",
+        "stream": true
+      }
+    ]
+  },
+  "air.palm_shore": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/palm_shore",
+        "stream": true
+      }
+    ]
+  },
+  "air.pearl_reef": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/pearl_reef",
+        "stream": true
+      }
+    ]
+  },
+  "air.rimewood": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/rimewood",
+        "stream": true
+      }
+    ]
+  },
+  "air.rosethorn_wilds": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/rosethorn_wilds",
+        "stream": true
+      }
+    ]
+  },
+  "air.stormreach": {
+    "sounds": [
+      {
+        "name": "fallencrowns:air/stormreach",
+        "stream": true
+      }
+    ]
+  },
+  "body.breath": {
+    "subtitle": "subtitles.fallencrowns.body.breath",
+    "sounds": ["fallencrowns:body/breath1", "fallencrowns:body/breath2"]
+  },
+  "body.heart": {
+    "subtitle": "subtitles.fallencrowns.body.heart",
+    "sounds": ["fallencrowns:body/heart"]
+  },
+  "body.shiver": {
+    "subtitle": "subtitles.fallencrowns.body.shiver",
+    "sounds": ["fallencrowns:body/shiver1", "fallencrowns:body/shiver2"]
+  },
+  "boss.fall": {
+    "subtitle": "subtitles.fallencrowns.boss.fall",
+    "sounds": [
+      {
+        "name": "fallencrowns:boss/fall",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "boss.horn": {
+    "subtitle": "subtitles.fallencrowns.boss.horn",
+    "sounds": [
+      {
+        "name": "fallencrowns:boss/horn",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "boss.rise": {
+    "subtitle": "subtitles.fallencrowns.boss.rise",
+    "sounds": [
+      {
+        "name": "fallencrowns:boss/rise",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "boss.roar": {
+    "subtitle": "subtitles.fallencrowns.boss.roar",
+    "sounds": [
+      {
+        "name": "fallencrowns:boss/roar1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "fallencrowns:boss/roar2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "boss.slam": {
+    "subtitle": "subtitles.fallencrowns.boss.slam",
+    "sounds": [
+      {
+        "name": "fallencrowns:boss/slam1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "fallencrowns:boss/slam2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "combat.block": {
+    "subtitle": "subtitles.fallencrowns.combat.block",
+    "sounds": ["fallencrowns:combat/block1", "fallencrowns:combat/block2"]
+  },
+  "combat.bow": {
+    "subtitle": "subtitles.fallencrowns.combat.bow",
+    "sounds": ["fallencrowns:combat/bow1", "fallencrowns:combat/bow2"]
+  },
+  "combat.crit": {
+    "subtitle": "subtitles.fallencrowns.combat.crit",
+    "sounds": [
+      {
+        "name": "fallencrowns:combat/crit1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:combat/crit2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "combat.dodge": {
+    "subtitle": "subtitles.fallencrowns.combat.dodge",
+    "sounds": ["fallencrowns:combat/dodge1", "fallencrowns:combat/dodge2"]
+  },
+  "combat.guard_break": {
+    "subtitle": "subtitles.fallencrowns.combat.guard_break",
+    "sounds": [
+      {
+        "name": "fallencrowns:combat/guard_break",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "combat.hit": {
+    "subtitle": "subtitles.fallencrowns.combat.hit",
+    "sounds": [
+      "fallencrowns:combat/hit1",
+      "fallencrowns:combat/hit2",
+      "fallencrowns:combat/hit3",
+      "fallencrowns:combat/hit4"
+    ]
+  },
+  "combat.hit_heavy": {
+    "subtitle": "subtitles.fallencrowns.combat.hit_heavy",
+    "sounds": [
+      {
+        "name": "fallencrowns:combat/hit_heavy1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:combat/hit_heavy2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:combat/hit_heavy3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "combat.parry": {
+    "subtitle": "subtitles.fallencrowns.combat.parry",
+    "sounds": [
+      {
+        "name": "fallencrowns:combat/parry1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:combat/parry2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "combat.ready": {
+    "subtitle": "subtitles.fallencrowns.combat.ready",
+    "sounds": ["fallencrowns:combat/ready"]
+  },
+  "combat.stagger": {
+    "subtitle": "subtitles.fallencrowns.combat.stagger",
+    "sounds": ["fallencrowns:combat/stagger1", "fallencrowns:combat/stagger2"]
+  },
+  "combat.swing": {
+    "subtitle": "subtitles.fallencrowns.combat.swing",
+    "sounds": [
+      "fallencrowns:combat/swing1",
+      "fallencrowns:combat/swing2",
+      "fallencrowns:combat/swing3",
+      "fallencrowns:combat/swing4"
+    ]
+  },
+  "combat.swing_heavy": {
+    "subtitle": "subtitles.fallencrowns.combat.swing_heavy",
+    "sounds": [
+      "fallencrowns:combat/swing_heavy1",
+      "fallencrowns:combat/swing_heavy2",
+      "fallencrowns:combat/swing_heavy3"
+    ]
+  },
+  "eruption": {
+    "subtitle": "subtitles.fallencrowns.eruption",
+    "sounds": [
+      {
+        "name": "fallencrowns:eruption1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "fallencrowns:eruption2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gate.close": {
+    "subtitle": "subtitles.fallencrowns.gate.close",
+    "sounds": [
+      {
+        "name": "fallencrowns:gate/close",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "gate.open": {
+    "subtitle": "subtitles.fallencrowns.gate.open",
+    "sounds": [
+      {
+        "name": "fallencrowns:gate/open",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "item.boil": {
+    "subtitle": "subtitles.fallencrowns.item.boil",
+    "sounds": ["fallencrowns:item/boil"]
+  },
+  "item.coin": {
+    "subtitle": "subtitles.fallencrowns.item.coin",
+    "sounds": [
+      "fallencrowns:item/coin1",
+      "fallencrowns:item/coin2",
+      "fallencrowns:item/coin3"
+    ]
+  },
+  "item.crown": {
+    "subtitle": "subtitles.fallencrowns.item.crown",
+    "sounds": ["fallencrowns:item/crown"]
+  },
+  "item.fill": {
+    "subtitle": "subtitles.fallencrowns.item.fill",
+    "sounds": ["fallencrowns:item/fill"]
+  },
+  "item.page": {
+    "subtitle": "subtitles.fallencrowns.item.page",
+    "sounds": [
+      "fallencrowns:item/page1",
+      "fallencrowns:item/page2",
+      "fallencrowns:item/page3"
+    ]
+  },
+  "item.relic": {
+    "subtitle": "subtitles.fallencrowns.item.relic",
+    "sounds": ["fallencrowns:item/relic"]
+  },
+  "item.sip": {
+    "subtitle": "subtitles.fallencrowns.item.sip",
+    "sounds": ["fallencrowns:item/sip1", "fallencrowns:item/sip2"]
+  },
+  "jingle.chapter": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/chapter",
+        "stream": true,
+        "volume": 0.72
+      }
+    ]
+  },
+  "jingle.doom": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/doom",
+        "stream": true,
+        "volume": 0.72
+      }
+    ]
+  },
+  "jingle.fallen": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/fallen",
+        "stream": true,
+        "volume": 0.72
+      }
+    ]
+  },
+  "jingle.inn": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/inn",
+        "stream": true,
+        "volume": 0.72
+      }
+    ]
+  },
+  "jingle.level": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/level",
+        "volume": 0.72
+      }
+    ]
+  },
+  "jingle.page": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/page",
+        "volume": 0.72
+      }
+    ]
+  },
+  "jingle.quest": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/quest",
+        "volume": 0.72
+      }
+    ]
+  },
+  "jingle.skill": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/skill",
+        "volume": 0.72
+      }
+    ]
+  },
+  "jingle.victory": {
+    "sounds": [
+      {
+        "name": "fallencrowns:jingle/victory",
+        "stream": true,
+        "volume": 0.72
+      }
+    ]
+  },
+  "loot.find": {
+    "subtitle": "subtitles.fallencrowns.loot.find",
+    "sounds": ["fallencrowns:loot/find"]
+  },
+  "magic.briar.cast": {
+    "subtitle": "subtitles.fallencrowns.magic.briar.cast",
+    "sounds": [
+      "fallencrowns:magic/briar/cast1",
+      "fallencrowns:magic/briar/cast2"
+    ]
+  },
+  "magic.briar.hit": {
+    "subtitle": "subtitles.fallencrowns.magic.briar.hit",
+    "sounds": [
+      {
+        "name": "fallencrowns:magic/briar/hit1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:magic/briar/hit2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "magic.ember.cast": {
+    "subtitle": "subtitles.fallencrowns.magic.ember.cast",
+    "sounds": [
+      "fallencrowns:magic/ember/cast1",
+      "fallencrowns:magic/ember/cast2"
+    ]
+  },
+  "magic.ember.hit": {
+    "subtitle": "subtitles.fallencrowns.magic.ember.hit",
+    "sounds": [
+      {
+        "name": "fallencrowns:magic/ember/hit1",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "fallencrowns:magic/ember/hit2",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "magic.frost.cast": {
+    "subtitle": "subtitles.fallencrowns.magic.frost.cast",
+    "sounds": [
+      "fallencrowns:magic/frost/cast1",
+      "fallencrowns:magic/frost/cast2"
+    ]
+  },
+  "magic.frost.hit": {
+    "subtitle": "subtitles.fallencrowns.magic.frost.hit",
+    "sounds": [
+      {
+        "name": "fallencrowns:magic/frost/hit1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:magic/frost/hit2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "magic.hold.cast": {
+    "subtitle": "subtitles.fallencrowns.magic.hold.cast",
+    "sounds": ["fallencrowns:magic/hold/cast1", "fallencrowns:magic/hold/cast2"]
+  },
+  "magic.hold.hit": {
+    "subtitle": "subtitles.fallencrowns.magic.hold.hit",
+    "sounds": [
+      {
+        "name": "fallencrowns:magic/hold/hit1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:magic/hold/hit2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "magic.storm.cast": {
+    "subtitle": "subtitles.fallencrowns.magic.storm.cast",
+    "sounds": [
+      "fallencrowns:magic/storm/cast1",
+      "fallencrowns:magic/storm/cast2"
+    ]
+  },
+  "magic.storm.hit": {
+    "subtitle": "subtitles.fallencrowns.magic.storm.hit",
+    "sounds": [
+      {
+        "name": "fallencrowns:magic/storm/hit1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "fallencrowns:magic/storm/hit2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "magic.sun.cast": {
+    "subtitle": "subtitles.fallencrowns.magic.sun.cast",
+    "sounds": ["fallencrowns:magic/sun/cast1", "fallencrowns:magic/sun/cast2"]
+  },
+  "magic.sun.hit": {
+    "subtitle": "subtitles.fallencrowns.magic.sun.hit",
+    "sounds": [
+      {
+        "name": "fallencrowns:magic/sun/hit1",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "fallencrowns:magic/sun/hit2",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "magic.tide.cast": {
+    "subtitle": "subtitles.fallencrowns.magic.tide.cast",
+    "sounds": ["fallencrowns:magic/tide/cast1", "fallencrowns:magic/tide/cast2"]
+  },
+  "magic.tide.hit": {
+    "subtitle": "subtitles.fallencrowns.magic.tide.hit",
+    "sounds": [
+      {
+        "name": "fallencrowns:magic/tide/hit1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:magic/tide/hit2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "magic.void.cast": {
+    "subtitle": "subtitles.fallencrowns.magic.void.cast",
+    "sounds": ["fallencrowns:magic/void/cast1", "fallencrowns:magic/void/cast2"]
+  },
+  "magic.void.hit": {
+    "subtitle": "subtitles.fallencrowns.magic.void.hit",
+    "sounds": [
+      {
+        "name": "fallencrowns:magic/void/hit1",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "fallencrowns:magic/void/hit2",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "mob.beast.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.beast.ambient",
+    "sounds": [
+      "fallencrowns:mob/beast/ambient1",
+      "fallencrowns:mob/beast/ambient2",
+      "fallencrowns:mob/beast/ambient3"
+    ]
+  },
+  "mob.beast.death": {
+    "subtitle": "subtitles.fallencrowns.mob.beast.death",
+    "sounds": ["fallencrowns:mob/beast/death1", "fallencrowns:mob/beast/death2"]
+  },
+  "mob.beast.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.beast.hurt",
+    "sounds": [
+      "fallencrowns:mob/beast/hurt1",
+      "fallencrowns:mob/beast/hurt2",
+      "fallencrowns:mob/beast/hurt3"
+    ]
+  },
+  "mob.dragon.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.dragon.ambient",
+    "sounds": [
+      "fallencrowns:mob/dragon/ambient1",
+      "fallencrowns:mob/dragon/ambient2",
+      "fallencrowns:mob/dragon/ambient3"
+    ]
+  },
+  "mob.dragon.death": {
+    "subtitle": "subtitles.fallencrowns.mob.dragon.death",
+    "sounds": [
+      "fallencrowns:mob/dragon/death1",
+      "fallencrowns:mob/dragon/death2"
+    ]
+  },
+  "mob.dragon.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.dragon.hurt",
+    "sounds": [
+      "fallencrowns:mob/dragon/hurt1",
+      "fallencrowns:mob/dragon/hurt2",
+      "fallencrowns:mob/dragon/hurt3"
+    ]
+  },
+  "mob.drowned.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.drowned.ambient",
+    "sounds": [
+      "fallencrowns:mob/drowned/ambient1",
+      "fallencrowns:mob/drowned/ambient2",
+      "fallencrowns:mob/drowned/ambient3"
+    ]
+  },
+  "mob.drowned.death": {
+    "subtitle": "subtitles.fallencrowns.mob.drowned.death",
+    "sounds": [
+      "fallencrowns:mob/drowned/death1",
+      "fallencrowns:mob/drowned/death2"
+    ]
+  },
+  "mob.drowned.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.drowned.hurt",
+    "sounds": [
+      "fallencrowns:mob/drowned/hurt1",
+      "fallencrowns:mob/drowned/hurt2",
+      "fallencrowns:mob/drowned/hurt3"
+    ]
+  },
+  "mob.elk.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.elk.ambient",
+    "sounds": [
+      "fallencrowns:mob/elk/ambient1",
+      "fallencrowns:mob/elk/ambient2",
+      "fallencrowns:mob/elk/ambient3"
+    ]
+  },
+  "mob.elk.death": {
+    "subtitle": "subtitles.fallencrowns.mob.elk.death",
+    "sounds": ["fallencrowns:mob/elk/death1", "fallencrowns:mob/elk/death2"]
+  },
+  "mob.elk.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.elk.hurt",
+    "sounds": [
+      "fallencrowns:mob/elk/hurt1",
+      "fallencrowns:mob/elk/hurt2",
+      "fallencrowns:mob/elk/hurt3"
+    ]
+  },
+  "mob.fire.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.fire.ambient",
+    "sounds": [
+      "fallencrowns:mob/fire/ambient1",
+      "fallencrowns:mob/fire/ambient2",
+      "fallencrowns:mob/fire/ambient3"
+    ]
+  },
+  "mob.fire.death": {
+    "subtitle": "subtitles.fallencrowns.mob.fire.death",
+    "sounds": ["fallencrowns:mob/fire/death1", "fallencrowns:mob/fire/death2"]
+  },
+  "mob.fire.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.fire.hurt",
+    "sounds": [
+      "fallencrowns:mob/fire/hurt1",
+      "fallencrowns:mob/fire/hurt2",
+      "fallencrowns:mob/fire/hurt3"
+    ]
+  },
+  "mob.gryphon.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.gryphon.ambient",
+    "sounds": [
+      "fallencrowns:mob/gryphon/ambient1",
+      "fallencrowns:mob/gryphon/ambient2",
+      "fallencrowns:mob/gryphon/ambient3"
+    ]
+  },
+  "mob.gryphon.death": {
+    "subtitle": "subtitles.fallencrowns.mob.gryphon.death",
+    "sounds": [
+      "fallencrowns:mob/gryphon/death1",
+      "fallencrowns:mob/gryphon/death2"
+    ]
+  },
+  "mob.gryphon.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.gryphon.hurt",
+    "sounds": [
+      "fallencrowns:mob/gryphon/hurt1",
+      "fallencrowns:mob/gryphon/hurt2",
+      "fallencrowns:mob/gryphon/hurt3"
+    ]
+  },
+  "mob.howl": {
+    "subtitle": "subtitles.fallencrowns.mob.howl",
+    "sounds": [
+      {
+        "name": "fallencrowns:mob/howl1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "fallencrowns:mob/howl2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "mob.insect.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.insect.ambient",
+    "sounds": [
+      "fallencrowns:mob/insect/ambient1",
+      "fallencrowns:mob/insect/ambient2",
+      "fallencrowns:mob/insect/ambient3"
+    ]
+  },
+  "mob.insect.death": {
+    "subtitle": "subtitles.fallencrowns.mob.insect.death",
+    "sounds": [
+      "fallencrowns:mob/insect/death1",
+      "fallencrowns:mob/insect/death2"
+    ]
+  },
+  "mob.insect.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.insect.hurt",
+    "sounds": [
+      "fallencrowns:mob/insect/hurt1",
+      "fallencrowns:mob/insect/hurt2",
+      "fallencrowns:mob/insect/hurt3"
+    ]
+  },
+  "mob.step_heavy": {
+    "subtitle": "subtitles.fallencrowns.mob.step_heavy",
+    "sounds": [
+      {
+        "name": "fallencrowns:mob/step_heavy1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:mob/step_heavy2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:mob/step_heavy3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "mob.storm.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.storm.ambient",
+    "sounds": [
+      "fallencrowns:mob/storm/ambient1",
+      "fallencrowns:mob/storm/ambient2",
+      "fallencrowns:mob/storm/ambient3"
+    ]
+  },
+  "mob.storm.death": {
+    "subtitle": "subtitles.fallencrowns.mob.storm.death",
+    "sounds": ["fallencrowns:mob/storm/death1", "fallencrowns:mob/storm/death2"]
+  },
+  "mob.storm.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.storm.hurt",
+    "sounds": [
+      "fallencrowns:mob/storm/hurt1",
+      "fallencrowns:mob/storm/hurt2",
+      "fallencrowns:mob/storm/hurt3"
+    ]
+  },
+  "mob.thorn.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.thorn.ambient",
+    "sounds": [
+      "fallencrowns:mob/thorn/ambient1",
+      "fallencrowns:mob/thorn/ambient2",
+      "fallencrowns:mob/thorn/ambient3"
+    ]
+  },
+  "mob.thorn.death": {
+    "subtitle": "subtitles.fallencrowns.mob.thorn.death",
+    "sounds": ["fallencrowns:mob/thorn/death1", "fallencrowns:mob/thorn/death2"]
+  },
+  "mob.thorn.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.thorn.hurt",
+    "sounds": [
+      "fallencrowns:mob/thorn/hurt1",
+      "fallencrowns:mob/thorn/hurt2",
+      "fallencrowns:mob/thorn/hurt3"
+    ]
+  },
+  "mob.undead.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.undead.ambient",
+    "sounds": [
+      "fallencrowns:mob/undead/ambient1",
+      "fallencrowns:mob/undead/ambient2",
+      "fallencrowns:mob/undead/ambient3"
+    ]
+  },
+  "mob.undead.death": {
+    "subtitle": "subtitles.fallencrowns.mob.undead.death",
+    "sounds": [
+      "fallencrowns:mob/undead/death1",
+      "fallencrowns:mob/undead/death2"
+    ]
+  },
+  "mob.undead.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.undead.hurt",
+    "sounds": [
+      "fallencrowns:mob/undead/hurt1",
+      "fallencrowns:mob/undead/hurt2",
+      "fallencrowns:mob/undead/hurt3"
+    ]
+  },
+  "mob.void.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.void.ambient",
+    "sounds": [
+      "fallencrowns:mob/void/ambient1",
+      "fallencrowns:mob/void/ambient2",
+      "fallencrowns:mob/void/ambient3"
+    ]
+  },
+  "mob.void.death": {
+    "subtitle": "subtitles.fallencrowns.mob.void.death",
+    "sounds": ["fallencrowns:mob/void/death1", "fallencrowns:mob/void/death2"]
+  },
+  "mob.void.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.void.hurt",
+    "sounds": [
+      "fallencrowns:mob/void/hurt1",
+      "fallencrowns:mob/void/hurt2",
+      "fallencrowns:mob/void/hurt3"
+    ]
+  },
+  "mob.wraith.ambient": {
+    "subtitle": "subtitles.fallencrowns.mob.wraith.ambient",
+    "sounds": [
+      "fallencrowns:mob/wraith/ambient1",
+      "fallencrowns:mob/wraith/ambient2",
+      "fallencrowns:mob/wraith/ambient3"
+    ]
+  },
+  "mob.wraith.death": {
+    "subtitle": "subtitles.fallencrowns.mob.wraith.death",
+    "sounds": [
+      "fallencrowns:mob/wraith/death1",
+      "fallencrowns:mob/wraith/death2"
+    ]
+  },
+  "mob.wraith.hurt": {
+    "subtitle": "subtitles.fallencrowns.mob.wraith.hurt",
+    "sounds": [
+      "fallencrowns:mob/wraith/hurt1",
+      "fallencrowns:mob/wraith/hurt2",
+      "fallencrowns:mob/wraith/hurt3"
+    ]
+  },
+  "mount.breath": {
+    "subtitle": "subtitles.fallencrowns.mount.breath",
+    "sounds": [
+      {
+        "name": "fallencrowns:mount/breath",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "mount.flap": {
+    "subtitle": "subtitles.fallencrowns.mount.flap",
+    "sounds": [
+      {
+        "name": "fallencrowns:mount/flap1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "fallencrowns:mount/flap2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "fallencrowns:mount/flap3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "mount.whistle": {
+    "subtitle": "subtitles.fallencrowns.mount.whistle",
+    "sounds": [
+      {
+        "name": "fallencrowns:mount/whistle",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "music.battle": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/battle",
+        "stream": true,
+        "volume": 0.62
+      }
+    ]
+  },
+  "music.briar": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/briar",
+        "stream": true,
+        "volume": 0.64
+      }
+    ]
+  },
+  "music.castle": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/castle",
+        "stream": true,
+        "volume": 0.62
+      }
+    ]
+  },
+  "music.crownrest": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/crownrest",
+        "stream": true,
+        "volume": 0.56
+      }
+    ]
+  },
+  "music.ember": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/ember",
+        "stream": true,
+        "volume": 0.64
+      }
+    ]
+  },
+  "music.first_king": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/first_king",
+        "stream": true,
+        "volume": 0.68
+      }
+    ]
+  },
+  "music.frost": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/frost",
+        "stream": true,
+        "volume": 0.64
+      }
+    ]
+  },
+  "music.golden_dunes": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/golden_dunes",
+        "stream": true,
+        "volume": 0.56
+      }
+    ]
+  },
+  "music.hold": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/hold",
+        "stream": true,
+        "volume": 0.64
+      }
+    ]
+  },
+  "music.hollow_marches": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/hollow_marches",
+        "stream": true,
+        "volume": 0.56
+      }
+    ]
+  },
+  "music.kings_vale": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/kings_vale",
+        "stream": true,
+        "volume": 0.56
+      }
+    ]
+  },
+  "music.pearl_reef": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/pearl_reef",
+        "stream": true,
+        "volume": 0.56
+      }
+    ]
+  },
+  "music.rimewood": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/rimewood",
+        "stream": true,
+        "volume": 0.56
+      }
+    ]
+  },
+  "music.rosethorn_wilds": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/rosethorn_wilds",
+        "stream": true,
+        "volume": 0.56
+      }
+    ]
+  },
+  "music.storm": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/storm",
+        "stream": true,
+        "volume": 0.64
+      }
+    ]
+  },
+  "music.stormreach": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/stormreach",
+        "stream": true,
+        "volume": 0.56
+      }
+    ]
+  },
+  "music.story": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/story",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "music.sun": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/sun",
+        "stream": true,
+        "volume": 0.64
+      }
+    ]
+  },
+  "music.tide": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/tide",
+        "stream": true,
+        "volume": 0.64
+      }
+    ]
+  },
+  "music.title": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/title",
+        "stream": true,
+        "volume": 0.7
+      }
+    ]
+  },
+  "music.void": {
+    "sounds": [
+      {
+        "name": "fallencrowns:music/void",
+        "stream": true,
+        "volume": 0.64
+      }
+    ]
+  },
+  "ui.toast": {
+    "sounds": ["fallencrowns:ui/toast"]
+  },
+  "world.alarm": {
+    "subtitle": "subtitles.fallencrowns.world.alarm",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/alarm",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "world.altar_done": {
+    "subtitle": "subtitles.fallencrowns.world.altar_done",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/altar_done",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "world.altar_start": {
+    "subtitle": "subtitles.fallencrowns.world.altar_start",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/altar_start",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "world.chest_close": {
+    "subtitle": "subtitles.fallencrowns.world.chest_close",
+    "sounds": ["fallencrowns:world/chest_close"]
+  },
+  "world.chest_open": {
+    "subtitle": "subtitles.fallencrowns.world.chest_open",
+    "sounds": ["fallencrowns:world/chest_open"]
+  },
+  "world.crown_set": {
+    "subtitle": "subtitles.fallencrowns.world.crown_set",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/crown_set",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "world.forge": {
+    "subtitle": "subtitles.fallencrowns.world.forge",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/forge1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "fallencrowns:world/forge2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "world.grave": {
+    "subtitle": "subtitles.fallencrowns.world.grave",
+    "sounds": ["fallencrowns:world/grave"]
+  },
+  "world.ignite": {
+    "subtitle": "subtitles.fallencrowns.world.ignite",
+    "sounds": ["fallencrowns:world/ignite"]
+  },
+  "world.light": {
+    "subtitle": "subtitles.fallencrowns.world.light",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/light",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "world.portal": {
+    "subtitle": "subtitles.fallencrowns.world.portal",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/portal",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "world.spikes_in": {
+    "subtitle": "subtitles.fallencrowns.world.spikes_in",
+    "sounds": ["fallencrowns:world/spikes_in"]
+  },
+  "world.spikes_out": {
+    "subtitle": "subtitles.fallencrowns.world.spikes_out",
+    "sounds": ["fallencrowns:world/spikes_out"]
+  },
+  "world.travel": {
+    "subtitle": "subtitles.fallencrowns.world.travel",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/travel",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "world.unlock": {
+    "subtitle": "subtitles.fallencrowns.world.unlock",
+    "sounds": ["fallencrowns:world/unlock"]
+  },
+  "world.waystone": {
+    "subtitle": "subtitles.fallencrowns.world.waystone",
+    "sounds": [
+      {
+        "name": "fallencrowns:world/waystone",
+        "attenuation_distance": 24
+      }
+    ]
+  }
+}

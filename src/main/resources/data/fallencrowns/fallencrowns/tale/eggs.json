@@ -1,0 +1,30 @@
+{
+  "after": "fallencrowns:bed",
+  "giver": "innkeeper",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:farmstead"
+    },
+    {
+      "goal": "bring",
+      "what": "minecraft:egg",
+      "count": 6,
+      "who": "innkeeper",
+      "at": "fallencrowns:crownrest",
+      "say": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:honey_bread",
+      "count": 6
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 6
+    }
+  ],
+  "xp": 80
+}

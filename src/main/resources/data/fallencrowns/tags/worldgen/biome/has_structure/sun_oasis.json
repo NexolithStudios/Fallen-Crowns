@@ -1,3 +1,12 @@
 {
-  "values": ["fallencrowns:golden_dunes", "minecraft:desert"]
+  "values": [
+    "fallencrowns:golden_dunes",
+    "minecraft:badlands",
+    "minecraft:desert",
+    "minecraft:eroded_badlands",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "minecraft:wooded_badlands"
+  ]
 }

@@ -10,6 +10,7 @@ import com.nexolith.fallencrowns.magic.Casting;
 import com.nexolith.fallencrowns.power.Power;
 import com.nexolith.fallencrowns.power.Powers;
 import com.nexolith.fallencrowns.quest.Quests;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -52,7 +53,7 @@ final class ItemUses {
   }
 
   private static void inspire(ServerPlayer player) {
-    play(player, SoundEvents.RAID_HORN.value(), 4, 1);
+    play(player, ModSounds.HORN.get(), 1, 1.1F);
     for (Player friend : player
       .level()
       .getEntitiesOfClass(Player.class, player.getBoundingBox().inflate(24))) {
@@ -81,9 +82,9 @@ final class ItemUses {
       true,
       DimensionTransition.DO_NOTHING
     );
-    play(player, SoundEvents.ENDERMAN_TELEPORT, 1, 0.8F);
+    play(player, ModSounds.TRAVEL.get(), 1, 1);
     player.changeDimension(home);
-    play(player, SoundEvents.ENDERMAN_TELEPORT, 1, 1.2F);
+    play(player, ModSounds.TRAVEL.get(), 1, 1.2F);
     return true;
   }
 
@@ -111,7 +112,7 @@ final class ItemUses {
       ),
       false
     );
-    play(player, SoundEvents.AMETHYST_BLOCK_CHIME, 1, 1);
+    play(player, ModSounds.LIGHT.get(), 1, 1);
     return true;
   }
 
@@ -139,7 +140,7 @@ final class ItemUses {
     );
     map.set(DataComponents.ITEM_NAME, name(found.getSecond()));
     if (!player.getInventory().add(map)) player.drop(map, false);
-    play(player, SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, 1, 1);
+    play(player, ModSounds.PAGE.get(), 1, 1);
     return true;
   }
 

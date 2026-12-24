@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fallencrowns:briar_dragon_egg"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "fallencrowns:blocks/briar_dragon_egg"
+}

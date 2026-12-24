@@ -1,12 +1,21 @@
 package com.nexolith.fallencrowns.quest;
 
 import com.nexolith.fallencrowns.entity.ModEntities;
+import com.nexolith.fallencrowns.item.ModComponents;
 import com.nexolith.fallencrowns.item.ModItems;
+import com.nexolith.fallencrowns.item.WaterskinItem;
 import com.nexolith.fallencrowns.raid.Raids;
 import com.nexolith.fallencrowns.raid.Town;
+import com.nexolith.fallencrowns.skill.HeroXp;
+import com.nexolith.fallencrowns.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,6 +45,7 @@ import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -53,10 +63,14 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
   private static final int GUARDS = 5;
 
   /** Goes up whenever they sell something new, so old worlds get it too. */
-  private static final int STOCK_VERSION = 2;
+  private static final int STOCK_VERSION = 4;
 
   private final AnimatableInstanceCache cache =
     GeckoLibUtil.createInstanceCache(this);
+
+  /** The kind of place they live in, or a dash for none. */
+  private static final EntityDataAccessor<String> PLACE =
+    SynchedEntityData.defineId(Townsfolk.class, EntityDataSerializers.STRING);
 
   @Nullable
   private BlockPos home;
@@ -64,6 +78,12 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
   public Townsfolk(EntityType<? extends Townsfolk> type, Level level) {
     super(type, level);
     setPersistenceRequired();
+  }
+
+  @Override
+  protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    super.defineSynchedData(builder);
+    builder.define(PLACE, "");
   }
 
   public static AttributeSupplier.Builder attributes() {
@@ -75,6 +95,25 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
   /** captain, blacksmith, innkeeper, merchant or scholar. */
   public String role() {
     return EntityType.getKey(getType()).getPath().substring("npc_".length());
+  }
+
+  /** Who they are in the story. Some of them live alone for a reason. */
+  public String person() {
+    return switch (entityData.get(PLACE)) {
+      case "hermit_hut" -> "hermit";
+      case "sun_oasis" -> "cousin";
+      default -> role();
+    };
+  }
+
+  @Override
+  protected Component getTypeName() {
+    return Component.translatable("entity.fallencrowns.npc_" + person());
+  }
+
+  /** The hermit has soup, but he doesn't sell it. */
+  boolean isTrader() {
+    return !person().equals("hermit") && !getOffers().isEmpty();
   }
 
   private String work() {
@@ -105,6 +144,11 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
     if (home == null) home = blockPosition();
     if (tickCount % 100 == 1) restrictTo(home, HOME_RANGE);
     if (
+      entityData.get(PLACE).isEmpty() && level() instanceof ServerLevel here
+    ) {
+      entityData.set(PLACE, place(here, home));
+    }
+    if (
       tickCount % RECRUIT_TICKS == 0 &&
       role().equals("captain") &&
       level() instanceof ServerLevel server
@@ -115,9 +159,21 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
     if (tickCount % 500 == 250 && !isTrading() && getNavigation().isDone()) {
       triggerAnim("main", work());
       if (role().equals("blacksmith")) {
-        playSound(SoundEvents.ANVIL_USE, 0.4F, 1.2F);
+        playSound(ModSounds.FORGE.get(), 0.5F, 1.1F);
       }
     }
+  }
+
+  private static String place(ServerLevel level, BlockPos home) {
+    StructureStart start = level
+      .structureManager()
+      .getStructureWithPieceAt(home, HeroXp.PLACES);
+    if (!start.isValid()) return "-";
+    return level
+      .registryAccess()
+      .registryOrThrow(Registries.STRUCTURE)
+      .getKey(start.getStructure())
+      .getPath();
   }
 
   @Override
@@ -136,7 +192,7 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
   }
 
   void trade(ServerPlayer player) {
-    if (isTrading() || getOffers().isEmpty()) return;
+    if (isTrading()) return;
     setTradingPlayer(player);
     openTradingScreen(player, getDisplayName(), 1);
   }
@@ -202,6 +258,7 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
       }
       case "innkeeper" -> {
         sell("honey_bread", 3, "silver_coin", 5);
+        sell("waterskin", 1, "crown_coin", 2);
         sell("spiced_tea", 2, "silver_coin", 6);
         sell("hunters_stew", 2, "crown_coin", 2);
         sell("kings_roast", 1, "crown_coin", 5);
@@ -211,6 +268,7 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
         buy("minecraft:beef", 12, 1);
       }
       case "merchant" -> {
+        if (person().equals("cousin")) sellWater();
         sell("crown_coin", 1, "silver_coin", 9);
         sell("silver_coin", 8, "crown_coin", 1);
         sell("travelers_rations", 4, "silver_coin", 4);
@@ -233,10 +291,18 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
         sell("kingsteel_tome", 1, "crown_coin", 26);
         buy("spectral_essence", 4, 3);
         buy("wraith_silk", 3, 5);
+        buy("torn_page", 2, 1);
       }
       default -> {
       }
     }
+  }
+
+  /** Water is two silver. */
+  private void sellWater() {
+    ItemStack full = item("waterskin", 1);
+    full.set(ModComponents.SIPS, WaterskinItem.SIPS);
+    offer(new ItemCost(ModItems.get("silver_coin"), 2), full);
   }
 
   private void sell(String item, int count, String coin, int price) {
@@ -264,7 +330,9 @@ public class Townsfolk extends AbstractVillager implements GeoEntity {
   }
 
   @Override
-  protected void rewardTradeXp(MerchantOffer offer) {}
+  protected void rewardTradeXp(MerchantOffer offer) {
+    playSound(ModSounds.COIN.get(), 1, 1);
+  }
 
   @Override
   public boolean showProgressBar() {

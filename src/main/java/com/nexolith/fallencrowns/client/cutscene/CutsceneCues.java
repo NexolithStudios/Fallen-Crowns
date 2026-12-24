@@ -1,6 +1,7 @@
 package com.nexolith.fallencrowns.client.cutscene;
 
 import com.mojang.math.Transformation;
+import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.client.ClientSettings;
 import com.nexolith.fallencrowns.client.PlayerAnimations;
 import com.nexolith.fallencrowns.cutscene.Film.Cue;
@@ -144,12 +145,15 @@ final class CutsceneCues {
       : ParticleTypes.POOF;
   }
 
+  // "shockwave" has the color of the boss, "shockwave.sun" the one of the sun.
   private static void spell(ClientLevel level, Cue cue) {
     RealmMob boss = CutsceneClient.boss();
+    String[] name = cue.id().toUpperCase(Locale.ROOT).split("\\.");
+    Realm realm = boss == null ? null : boss.kind().realm;
     SpellEntity prop = SpellEntity.prop(
       level,
-      Spell.valueOf(cue.id().toUpperCase(Locale.ROOT)),
-      boss == null ? null : boss.kind().realm,
+      Spell.valueOf(name[0]),
+      name.length > 1 ? Realm.valueOf(name[1]) : realm,
       CutsceneClient.show.stage().at(cue.pos()),
       CutsceneClient.show.stage().yaw() + (float) cue.to().y,
       cue.size(),

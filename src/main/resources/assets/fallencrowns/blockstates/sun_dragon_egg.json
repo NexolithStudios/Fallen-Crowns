@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "cracks=0": [
+      { "model": "fallencrowns:block/sun_dragon_egg" },
+      { "model": "fallencrowns:block/sun_dragon_egg", "y": 90 },
+      { "model": "fallencrowns:block/sun_dragon_egg", "y": 180 },
+      { "model": "fallencrowns:block/sun_dragon_egg", "y": 270 }
+    ],
+    "cracks=1": [
+      { "model": "fallencrowns:block/sun_dragon_egg_1" },
+      { "model": "fallencrowns:block/sun_dragon_egg_1", "y": 90 },
+      { "model": "fallencrowns:block/sun_dragon_egg_1", "y": 180 },
+      { "model": "fallencrowns:block/sun_dragon_egg_1", "y": 270 }
+    ],
+    "cracks=2": [
+      { "model": "fallencrowns:block/sun_dragon_egg_2" },
+      { "model": "fallencrowns:block/sun_dragon_egg_2", "y": 90 },
+      { "model": "fallencrowns:block/sun_dragon_egg_2", "y": 180 },
+      { "model": "fallencrowns:block/sun_dragon_egg_2", "y": 270 }
+    ]
+  }
+}

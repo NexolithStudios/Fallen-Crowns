@@ -16,6 +16,18 @@ public final class ClientSettings {
     "How much the camera shakes in films. 0 turns it off."
   ).defineInRange("cameraShake", 1.0, 0, 1);
 
+  public static final ModConfigSpec.BooleanValue MOUNT_CAMERA = BUILDER.comment(
+    "Switch to third person while you ride a dragon."
+  ).define("mountCamera", true);
+
+  public static final ModConfigSpec.BooleanValue MUSIC = BUILDER.comment(
+    "Play the music of Fallen Crowns in its lands, towns and fights."
+  ).define("music", true);
+
+  public static final ModConfigSpec.BooleanValue TRACKER = BUILDER.comment(
+    "Show the current quest and the way to it on the right."
+  ).define("tracker", true);
+
   public static final ModConfigSpec SPEC = BUILDER.build();
 
   private ClientSettings() {}

@@ -16,6 +16,7 @@ public enum Trinket {
   WAYFARER_RING(Slot.RING, null, Map.of(Bonus.STAMINA, 10)),
   WAYFARER_AMULET(Slot.AMULET, null, Map.of(Bonus.FORTUNE, 10)),
   WAYFARER_CLOAK(Slot.CLOAK, null, Map.of(Bonus.STAMINA, 8, Bonus.HEALTH, 2)),
+  DRAGONSCALE_CLOAK(Slot.CLOAK, null, Map.of(Bonus.WARD, 8, Bonus.HEALTH, 6)),
 
   HOLD_RING(Slot.RING, Realm.HOLD, Map.of(Bonus.WARD, 4)),
   HOLD_AMULET(Slot.AMULET, Realm.HOLD, Map.of()),

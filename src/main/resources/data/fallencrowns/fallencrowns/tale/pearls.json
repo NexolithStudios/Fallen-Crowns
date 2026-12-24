@@ -1,0 +1,45 @@
+{
+  "after": "fallencrowns:tide",
+  "level": 14,
+  "giver": "merchant",
+  "offer": 2,
+  "steps": [
+    {
+      "goal": "visit",
+      "at": "fallencrowns:tide_lighthouse"
+    },
+    {
+      "goal": "bring",
+      "what": "fallencrowns:black_pearl",
+      "count": 4,
+      "who": "merchant",
+      "at": "fallencrowns:crownrest",
+      "say": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fallencrowns:tidesilver_spear",
+      "count": 1,
+      "components": {
+        "fallencrowns:find": {
+          "quality": "epic",
+          "bonuses": {
+            "might": 6,
+            "leech": 2,
+            "precision": 4
+          }
+        },
+        "minecraft:item_name": "{\"translate\": \"item.fallencrowns.named.low_tide\", \"color\": \"#C77BFF\"}",
+        "minecraft:lore": [
+          "{\"translate\": \"item.fallencrowns.named.low_tide.lore\", \"color\": \"gray\"}"
+        ]
+      }
+    },
+    {
+      "id": "fallencrowns:crown_coin",
+      "count": 30
+    }
+  ],
+  "xp": 700
+}

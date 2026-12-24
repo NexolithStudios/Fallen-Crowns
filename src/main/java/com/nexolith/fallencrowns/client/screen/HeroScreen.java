@@ -1,6 +1,7 @@
 package com.nexolith.fallencrowns.client.screen;
 
 import com.nexolith.fallencrowns.FallenCrowns;
+import com.nexolith.fallencrowns.client.screen.journal.JournalScreen;
 import com.nexolith.fallencrowns.combat.Stamina;
 import com.nexolith.fallencrowns.loot.Bonus;
 import com.nexolith.fallencrowns.loot.Gear;
@@ -49,7 +50,7 @@ public class HeroScreen extends AbstractContainerScreen<HeroMenu> {
     super.init();
     addPage(0, "gui.fallencrowns.skills", SkillScreen::new);
     addPage(1, "gui.fallencrowns.powers.short", PowerScreen::new);
-    addPage(2, "gui.fallencrowns.quests", QuestScreen::new);
+    addPage(2, "gui.fallencrowns.journal", JournalScreen::new);
   }
 
   private void addPage(int row, String name, Supplier<Screen> screen) {

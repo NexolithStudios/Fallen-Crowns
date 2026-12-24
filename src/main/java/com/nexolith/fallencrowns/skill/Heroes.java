@@ -10,6 +10,7 @@ import com.nexolith.fallencrowns.loot.Gear;
 import com.nexolith.fallencrowns.net.SkillPayload;
 import com.nexolith.fallencrowns.particle.ModParticles;
 import com.nexolith.fallencrowns.power.Powers;
+import com.nexolith.fallencrowns.story.Tales;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
@@ -100,6 +101,7 @@ public final class Heroes {
       .getAdvancements()
       .get(FallenCrowns.id(advancement));
     if (holder != null) player.getAdvancements().award(holder, "done");
+    Tales.deed(player, advancement);
   }
 
   private static void celebrate(ServerPlayer player) {
@@ -139,7 +141,6 @@ public final class Heroes {
       Powers.learn(player, skill.art);
       award(player, "first_art");
     }
-    play(player, SoundEvents.ENCHANTMENT_TABLE_USE, 1.2F);
   }
 
   private static void reset(ServerPlayer player) {

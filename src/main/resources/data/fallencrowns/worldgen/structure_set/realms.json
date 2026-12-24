@@ -39,10 +39,6 @@
     {
       "structure": "fallencrowns:briar_ruin",
       "weight": 4
-    },
-    {
-      "structure": "fallencrowns:storm_shrine",
-      "weight": 3
     }
   ],
   "placement": {

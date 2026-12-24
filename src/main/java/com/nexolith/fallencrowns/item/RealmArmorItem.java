@@ -6,13 +6,11 @@ import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import org.jetbrains.annotations.Nullable;
@@ -26,7 +24,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-/** All nine armor sets. Wayfarer armor has no realm. */
+/** All ten armor sets. The first and the last one have no realm. */
 public class RealmArmorItem extends ArmorItem implements GeoItem {
 
   private static final RawAnimation IDLE = RawAnimation.begin().thenLoop(
@@ -36,6 +34,9 @@ public class RealmArmorItem extends ArmorItem implements GeoItem {
     "move"
   );
 
+  /** What the names of its items start with. */
+  public final String set;
+
   @Nullable
   public final Realm realm;
 
@@ -43,13 +44,18 @@ public class RealmArmorItem extends ArmorItem implements GeoItem {
     GeckoLibUtil.createInstanceCache(this);
 
   public RealmArmorItem(
+    String set,
     @Nullable Realm realm,
-    Holder<ArmorMaterial> material,
     Type type,
     Properties properties
   ) {
-    super(material, type, properties);
+    super(ArmorSets.of(set), type, properties);
+    this.set = set;
     this.realm = realm;
+  }
+
+  public boolean isCrownforged() {
+    return set.equals(ArmorSets.CROWNFORGED);
   }
 
   @Override
@@ -65,7 +71,7 @@ public class RealmArmorItem extends ArmorItem implements GeoItem {
           @Nullable EquipmentSlot equipmentSlot,
           @Nullable HumanoidModel<T> original
         ) {
-          if (renderer == null) renderer = new RealmArmorRenderer(realm);
+          if (renderer == null) renderer = new RealmArmorRenderer(set);
           return renderer;
         }
       }
@@ -104,16 +110,17 @@ public class RealmArmorItem extends ArmorItem implements GeoItem {
     List<Component> lines,
     TooltipFlag flag
   ) {
-    if (realm == null) return;
+    boolean last = isCrownforged();
+    if (realm == null && !last) return;
     lines.add(
       Component.translatable("tooltip.fallencrowns.full_set").withStyle(
         ChatFormatting.GRAY
       )
     );
     lines.add(
-      Component.translatable("tooltip.fallencrowns.set." + realm.id).withColor(
-        realm.color
-      )
+      Component.translatable(
+        "tooltip.fallencrowns.set." + (last ? set : realm.id)
+      ).withColor(last ? 0xFFC860 : realm.color)
     );
   }
 }

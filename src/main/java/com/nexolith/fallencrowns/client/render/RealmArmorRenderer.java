@@ -1,23 +1,17 @@
 package com.nexolith.fallencrowns.client.render;
 
 import com.nexolith.fallencrowns.FallenCrowns;
-import com.nexolith.fallencrowns.Realm;
 import com.nexolith.fallencrowns.item.RealmArmorItem;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.model.DefaultedItemGeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class RealmArmorRenderer extends GeoArmorRenderer<RealmArmorItem> {
 
-  public RealmArmorRenderer(@Nullable Realm realm) {
+  public RealmArmorRenderer(String set) {
     super(
-      new DefaultedItemGeoModel<>(
-        FallenCrowns.id(
-          "armor/" + (realm == null ? "wayfarer" : realm.metal) + "_armor"
-        )
-      )
+      new DefaultedItemGeoModel<>(FallenCrowns.id("armor/" + set + "_armor"))
     );
     addRenderLayer(new GlowLayer<>(this));
   }

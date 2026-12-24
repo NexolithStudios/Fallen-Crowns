@@ -1,0 +1,22 @@
+{
+  "type": "fallencrowns:forging",
+  "ingredients": [
+    {
+      "item": "fallencrowns:voidsteel_chestplate",
+      "count": 1
+    },
+    {
+      "item": "fallencrowns:crownlight",
+      "count": 4
+    },
+    {
+      "item": "fallencrowns:awakening_dust",
+      "count": 5
+    }
+  ],
+  "result": {
+    "id": "fallencrowns:crownforged_chestplate",
+    "count": 1
+  },
+  "time": 400
+}

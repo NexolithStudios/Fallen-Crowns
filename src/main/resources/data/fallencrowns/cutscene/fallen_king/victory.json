@@ -7,8 +7,16 @@
       "to": 2.15,
       "soft": true,
       "views": [
-        { "eye": [7.4, 1.3, 4.6], "look": [-0.2, 2.1, 2.9], "fov": 56 },
-        { "eye": [6.3, 1.2, 4.6], "look": [-0.2, 2.0, 2.4], "fov": 52 }
+        {
+          "eye": [7.4, 1.3, 4.6],
+          "look": [-0.2, 2.1, 2.9],
+          "fov": 56
+        },
+        {
+          "eye": [6.3, 1.2, 4.6],
+          "look": [-0.2, 2.0, 2.4],
+          "fov": 52
+        }
       ]
     },
     {
@@ -16,8 +24,16 @@
       "to": 3.5,
       "soft": true,
       "views": [
-        { "eye": [1.9, 0.35, 5.1], "look": [0.2, 2.4, 1.6], "fov": 50 },
-        { "eye": [1.7, 0.3, 4.7], "look": [0.4, 0.55, 2.8], "fov": 42 }
+        {
+          "eye": [1.9, 0.35, 5.1],
+          "look": [0.2, 2.4, 1.6],
+          "fov": 50
+        },
+        {
+          "eye": [1.7, 0.3, 4.7],
+          "look": [0.4, 0.55, 2.8],
+          "fov": 42
+        }
       ]
     },
     {
@@ -25,8 +41,16 @@
       "to": 6.1,
       "soft": true,
       "views": [
-        { "eye": [-2.0, 1.1, 4.6], "look": [0, 2.6, 0.6], "fov": 48 },
-        { "eye": [-1.5, 1.9, 3.7], "look": [0.05, 2.9, 0.7], "fov": 40 }
+        {
+          "eye": [-2.0, 1.1, 4.6],
+          "look": [0, 2.6, 0.6],
+          "fov": 48
+        },
+        {
+          "eye": [-1.5, 1.9, 3.7],
+          "look": [0.05, 2.9, 0.7],
+          "fov": 40
+        }
       ]
     },
     {
@@ -68,63 +92,72 @@
       "to": 12.0,
       "home": true,
       "views": [
-        { "eye": [-1.5, 2.35, 10.0], "look": [0, 1.5, 1], "fov": 58 },
-        { "eye": [-1.1, 2.1, 9.3], "look": [0, 1.5, 1], "fov": 58 }
+        {
+          "eye": [-1.5, 2.35, 10.0],
+          "look": [0, 1.5, 1],
+          "fov": 58
+        },
+        {
+          "eye": [-1.1, 2.1, 9.3],
+          "look": [0, 1.5, 1],
+          "fov": 58
+        }
       ]
     }
   ],
   "cues": [
-    { "at": 0, "do": "flash", "until": 0.35, "size": 0.5 },
+    {
+      "at": 0,
+      "do": "flash",
+      "until": 0.35,
+      "size": 0.5
+    },
     {
       "at": 0,
       "do": "sound",
-      "id": "minecraft:entity.wither.death",
-      "size": 0.9,
-      "pitch": 0.7
+      "id": "fallencrowns:mob.undead.death",
+      "size": 2,
+      "pitch": 0.6
     },
     {
       "at": 0.05,
       "do": "sound",
-      "id": "minecraft:entity.iron_golem.damage",
-      "size": 1.4,
-      "pitch": 0.5
+      "id": "fallencrowns:combat.guard_break",
+      "size": 1.2,
+      "pitch": 0.8
     },
-    { "at": 0, "do": "shake", "size": 1.1, "until": 0.6 },
+    {
+      "at": 0,
+      "do": "shake",
+      "size": 1.1,
+      "until": 0.6
+    },
     {
       "at": 1.2,
       "do": "sound",
-      "id": "minecraft:block.anvil.land",
-      "size": 0.8,
-      "pitch": 0.5
+      "id": "fallencrowns:combat.hit_heavy",
+      "size": 1.4,
+      "pitch": 0.7
     },
     {
       "at": 1.25,
       "do": "sound",
-      "id": "minecraft:entity.iron_golem.step",
-      "size": 1.4,
-      "pitch": 0.5
+      "id": "fallencrowns:mob.step_heavy",
+      "size": 1.6,
+      "pitch": 0.8
     },
-    { "at": 1.2, "do": "shake", "size": 0.5, "until": 1.6 },
+    {
+      "at": 1.2,
+      "do": "shake",
+      "size": 0.5,
+      "until": 1.6
+    },
     {
       "at": 2.76,
       "do": "sound",
-      "id": "minecraft:block.bell.use",
-      "size": 1.4,
-      "pitch": 0.6
-    },
-    {
-      "at": 2.78,
-      "do": "sound",
-      "id": "minecraft:block.anvil.land",
-      "size": 0.5,
-      "pitch": 1.7
-    },
-    {
-      "at": 3.0,
-      "do": "sound",
-      "id": "minecraft:block.bell.resonate",
+      "id": "fallencrowns:combat.parry",
       "size": 1.2,
-      "pitch": 0.8
+      "pitch": 0.6
     },
     {
       "at": 2.78,
@@ -135,7 +168,12 @@
       "spread": [0.4, 0.1, 0.4],
       "speed": 0.1
     },
-    { "at": 2.78, "do": "shake", "size": 0.4, "until": 3.18 },
+    {
+      "at": 2.78,
+      "do": "shake",
+      "size": 0.4,
+      "until": 3.18
+    },
     {
       "at": 3.4,
       "do": "particles",
@@ -161,18 +199,21 @@
     {
       "at": 3.6,
       "do": "sound",
-      "id": "minecraft:particle.soul_escape",
-      "size": 2.0,
-      "pitch": 0.6
+      "id": "fallencrowns:world.grave",
+      "size": 1.4,
+      "pitch": 0.9
     },
     {
       "at": 4.3,
       "do": "sound",
-      "id": "minecraft:particle.soul_escape",
-      "size": 2.0,
-      "pitch": 0.5
+      "id": "fallencrowns:world.grave",
+      "size": 1.4,
+      "pitch": 0.9
     },
-    { "at": 5.0, "do": "vanish" },
+    {
+      "at": 5.0,
+      "do": "vanish"
+    },
     {
       "at": 5.0,
       "do": "particles",
@@ -214,16 +255,15 @@
     {
       "at": 5.0,
       "do": "sound",
-      "id": "minecraft:block.beacon.deactivate",
-      "size": 1.4,
-      "pitch": 0.7
+      "id": "fallencrowns:boss.fall",
+      "size": 0.8,
+      "pitch": 1.1
     },
     {
       "at": 5.0,
       "do": "sound",
-      "id": "minecraft:entity.illusioner.mirror_move",
-      "size": 1.2,
-      "pitch": 0.6
+      "id": "fallencrowns:world.travel",
+      "pitch": 0.8
     },
     {
       "at": 5.0,
@@ -238,38 +278,22 @@
     {
       "at": 6.1,
       "do": "spell",
-      "id": "magic_circle",
+      "id": "magic_circle.hold",
       "until": 10.8,
       "pos": [0, 0.04, 4.4],
       "size": 0.8
     },
     {
-      "at": 5.2,
-      "do": "sound",
-      "id": "minecraft:block.beacon.activate",
-      "size": 1.2,
-      "pitch": 1.2
-    },
-    {
       "at": 6.2,
       "do": "sound",
-      "id": "minecraft:block.beacon.power_select",
-      "size": 1.2,
-      "pitch": 1.0
-    },
-    {
-      "at": 7.4,
-      "do": "sound",
-      "id": "minecraft:ui.toast.challenge_complete",
-      "size": 0.8,
-      "pitch": 1.0
+      "id": "fallencrowns:world.light",
+      "size": 1.2
     },
     {
       "at": 7.75,
       "do": "sound",
-      "id": "minecraft:item.armor.equip_netherite",
-      "size": 1.2,
-      "pitch": 1.0
+      "id": "fallencrowns:item.crown",
+      "size": 1.2
     },
     {
       "at": 5.2,
@@ -293,7 +317,16 @@
       "until": 9.4,
       "to": [0, 0.04, 0]
     },
-    { "at": 7.15, "do": "player", "id": "victory_raise", "until": 10.55 },
-    { "at": 7.6, "do": "title", "until": 10.2 }
+    {
+      "at": 7.15,
+      "do": "player",
+      "id": "victory_raise",
+      "until": 10.55
+    },
+    {
+      "at": 7.6,
+      "do": "title",
+      "until": 10.2
+    }
   ]
 }
